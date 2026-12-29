@@ -9,6 +9,11 @@
   "exceptionsLeft": {
     "tp-mle": 6064000
   },
+  "capCharges": {
+    "capHolds": 16617337,
+    "tradeExceptions": 21385732,
+    "apronOnly": 5029158
+  },
   "players": [
     {
       "playerId": "203999",
@@ -50,6 +55,7 @@
         "2026-27": 23062500
       },
       "contractType": "standard",
+      "unlikelyBonus": 3937500,
       "guaranteed": true
     },
     {

@@ -22,12 +22,13 @@ menu, or press ⌘K / Ctrl K anywhere to jump to a player.*
 
 ### At a glance
 
-- **A pure rules engine**: `/engine` is framework-free TypeScript with 47
+- **A pure rules engine**: `/engine` is framework-free TypeScript with 64
   golden-scenario tests, dollar-exact at every apron boundary.
 - **All 30 teams, and data that can't drift**: every roster re-sums through the engine to its
   source's published total, to the dollar, or the build fails.
 - **Explanations, not red X's**: each verdict itemizes every CBA check with the
-  arithmetic in plain English.
+  arithmetic in plain English. A rule that needs data the app does not have is
+  shown as not checked, never as a pass.
 - **Shipped like a product**: CI runs typecheck, lint, tests, data validation
   and a production build; zero axe-core violations on every page and open
   panel, swept from 1440px down to 320px; works down to phone width; any trade
@@ -76,7 +77,7 @@ flowchart LR
         S["stats/players-2025-26.json"]
     end
     subgraph app["Next.js 16 (single Vercel deploy)"]
-        ENGINE["/engine · pure TS CBA rules<br/>constants · capsheet · tradeRules · picks<br/>zero UI imports, 47 unit tests"]
+        ENGINE["/engine · pure TS CBA rules<br/>constants · capsheet · tradeRules · picks<br/>zero UI imports, 64 unit tests"]
         API["/api REST routes"]
         UI["Cap Sheet · Trade Machine · Player Eval"]
     end
@@ -109,8 +110,9 @@ pages, the read date and every difference between the two sources are in
   `npm run validate:data` re-sums the seeded players through the engine;
   the build fails unless they match **to the dollar** (all 30 teams do).
 - Unknown values are shown as unknown, never invented. A contract whose future
-  salary is not settled shows "TBD" and stays out of that year's total. Cap holds
-  are excluded (see "Known gaps" in `docs/sources.md`).
+  salary is not settled shows "TBD" and stays out of that year's total. Cap
+  holds are not in team salary, but they count against cap room (see
+  `docs/sources.md`).
 - The "data as of" date matters: these are figures of one day, and rosters change
   during the season.
 
@@ -120,7 +122,7 @@ Node 22.12+ (CI runs Node 22).
 
 ```bash
 npm install
-npm test              # 47 engine tests (golden CBA scenarios) + 6 for trade links
+npm test              # 64 engine tests (golden CBA scenarios) + 6 for trade links
 npm run validate:data # schema + published-total gate (also runs pre-build)
 npm run lint          # ESLint (Next core-web-vitals + React hooks rules)
 npm run dev           # http://localhost:3000
@@ -177,26 +179,27 @@ curl -s -X POST localhost:3000/api/trade/validate \
 | Rule | Behavior |
 |---|---|
 | Salary matching below the aprons | `max(125% + $250K, min(200% + $250K, out + $9,096,000))` |
-| Cap-room absorption | teams finishing under the cap skip percentage matching |
-| First-apron teams | take back ≤ 100% of outgoing |
+| Cap-room absorption | a team skips percentage matching when salaries, cap holds, trade exceptions and unused mid-level and bi-annual money together finish under the cap; under the cap on salaries alone is a flag, not a pass |
+| First-apron teams | take back ≤ 100% of outgoing; the aprons are compared with salaries plus unlikely bonuses |
 | Second-apron teams | ≤ 100%, no aggregating two salaries, no sending cash |
 | Hard-cap triggers | >100% take-back → capped at apron 1; aggregation or cash → apron 2 (surfaced as warnings with the exact copy an analyst would want) |
 | Roster bounds | > 15 standard contracts fails; < 14 warns; ≤ 3 two-ways |
 | Two-way contracts | tradeable, but excluded from matching and team salary; the ledger calls out when counting one would have made the math work |
-| Cash | $8,495,000 annual send/receive limits, tracked separately |
-| Stepien rule | no consecutive future drafts without a first; swap-encumbered years still count as having a pick |
+| Cash | $8,495,000 annual send/receive limits, tracked separately; the app checks one trade at a time |
+| Stepien rule | no consecutive future drafts without a first; swap-encumbered years still count as having a pick; not checked for a team with no pick ledger |
 | Player restrictions | no-trade (consent warning), recently-signed (blocked until the seeded date), cannot-aggregate |
+| Trade freezes | always shown as not checked, because signing and acquisition dates are not loaded |
 
 Boundary semantics are strict-greater and tested at the dollar: a team at
 exactly $209,015,000 is *not* a first-apron team; at $209,015,001 it is.
 
 ## Known simplifications (named on purpose)
 
-Three-team trades · base-year compensation · existing TPEs · poison-pill
-provisions · aggregation waiting periods after acquisition · incentive/bonus
-cap-hit variance · sign-and-trade construction · pre-existing hard caps
-(e.g. LAL's from the Kessler S&T) · trade freezes on newly signed players ·
-future-cap projections · first-round picks for teams other than Sacramento.
+Three-team trades · base-year compensation · using an existing trade exception ·
+poison-pill provisions · aggregation waiting periods after acquisition ·
+sign-and-trade construction · hard caps from earlier moves · trade freezes on
+newly signed players · future-cap projections · first-round picks for teams
+other than Sacramento.
 The aggregation test in v1: a team aggregates when its return exceeds the
 allowance generated by its largest single outgoing salary.
 

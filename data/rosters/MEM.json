@@ -10,6 +10,11 @@
     "nt-mle": 4694000,
     "bae": 5477000
   },
+  "capCharges": {
+    "capHolds": 0,
+    "tradeExceptions": 31036092,
+    "apronOnly": 2350000
+  },
   "players": [
     {
       "playerId": "203924",
@@ -45,6 +50,7 @@
           "type": "team"
         }
       ],
+      "unlikelyBonus": 1000000,
       "guaranteed": true
     },
     {
@@ -101,6 +107,7 @@
           "type": "team"
         }
       ],
+      "unlikelyBonus": 1350000,
       "guaranteed": true
     },
     {

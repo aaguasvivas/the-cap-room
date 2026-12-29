@@ -80,8 +80,9 @@ export function loadRoster(team: TeamCode): RosterFile | null {
   return rosters().get(team.toUpperCase()) ?? null;
 }
 
+/** scripts/validate-data.ts must build its sheets with the same arguments. */
 function sheetFor(file: RosterFile): TeamCapSheet {
-  return computeCapSheet(file.team, file.players as Player[], LEAGUE_YEAR, file.exceptionsLeft);
+  return computeCapSheet(file.team, file.players as Player[], LEAGUE_YEAR, file.exceptionsLeft, file.capCharges);
 }
 
 export function loadCapSheet(team: TeamCode): TeamCapSheet | null {
@@ -100,7 +101,7 @@ export function loadAllCapSheets(): Record<TeamCode, TeamCapSheet> {
 
 let picksCache: Record<TeamCode, TeamPicks> | null = null;
 
-/** Only SAC's pick ledger is seeded in v1; other teams default to owning their firsts. */
+/** Only SAC's pick ledger is seeded in v1. The engine reports the other teams as not checked. */
 export function loadPicks(): Record<TeamCode, TeamPicks> {
   if (!picksCache) {
     const sac = PicksFileSchema.parse(SAC_PICKS);

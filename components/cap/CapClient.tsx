@@ -66,7 +66,14 @@ export function CapClient() {
                       {s.standardCount} standard · {s.twoWayCount} two-way · {usdM(s.deadMoney)} dead money
                     </p>
                   </div>
-                  <LineDistances distances={s.distances} />
+                  <div>
+                    <LineDistances distances={s.distances} />
+                    {!!s.capCharges?.apronOnly && (
+                      <p className="mt-2 text-[12px] leading-snug text-silver">
+                        Both aprons also count {usd(s.capCharges.apronOnly)} that team salary does not, such as unlikely bonuses.
+                      </p>
+                    )}
+                  </div>
                 </div>
               </div>
             </Card>

@@ -127,4 +127,17 @@ describe("exception availability follows apron status", () => {
     const sheet = computeCapSheet("MEM", [mkPlayer({ salary: 161_000_000 })], "2026-27", { "nt-mle": 4_694_000 });
     expect(sheet.exceptions.filter((e) => e.available).map((e) => e.id)).toEqual(["nt-mle"]);
   });
+
+  it("counts apron-only charges toward the two aprons and no other line", () => {
+    const sheet = computeCapSheet("TOR", [mkPlayer({ salary: 208_000_000 })], "2026-27", undefined, {
+      capHolds: 0,
+      tradeExceptions: 0,
+      apronOnly: 2_000_000,
+    });
+    const gap = (key: string) => sheet.distances.find((d) => d.key === key)?.distance;
+    expect(sheet.status).toBe("first-apron");
+    expect(gap("apron1")).toBe(FIRST_APRON - 210_000_000);
+    expect(gap("apron2")).toBe(SECOND_APRON - 210_000_000);
+    expect(gap("tax")).toBe(LUXURY_TAX - 208_000_000);
+  });
 });

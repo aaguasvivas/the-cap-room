@@ -3,7 +3,8 @@
 Build data/rosters/*.json for all 30 teams from two public sources.
 
 Source of record for money: Capsheets.com (2026-27 and 2027-28 cap hits, dead
-money, the printed team total, exceptions left). Fanspo supplies what Capsheets
+money, the printed team total, exceptions left, cap holds, trade exceptions,
+unlikely bonuses and the apron total). Fanspo supplies what Capsheets
 does not print: nba.com player ids, position, age, how the contract was signed,
 no-trade clauses, two-way players and 2028-29 salaries. The two are never mixed
 inside one season's column, and every 2026-27 row is compared across both; the
@@ -109,6 +110,10 @@ EXCEPTIONS = [
 ]
 
 
+APRON_TOTAL = "Apron Total (Salaries + Unlikely Incentives)"
+TAX_LINE = re.compile(r"Luxury Tax|Tax Variance$|Set Off$")
+
+
 class Mismatch(RuntimeError):
     """The page does not agree with itself or with what we know."""
 
@@ -186,6 +191,7 @@ def capsheet(code: str, season: str) -> dict:
     header = re.search(r"\((\d+)/15 \+ (\d+)/3\)", sheet[0][0]["text"])
     rows: dict[str, list[dict]] = {"roster": [], "dead": []}
     printed: dict[str, int] = {}
+    beyond: list[tuple[str, int]] = []  # everything the sheet prints below the salary total
     section = "roster"
     for cells in sheet[1:]:
         texts = [c["text"] for c in cells]
@@ -197,10 +203,15 @@ def capsheet(code: str, season: str) -> dict:
         elif label == "Dead Money":
             printed["dead"] = dollars(texts[-1])
         elif label == "Total Salaries":
-            printed["total"] = dollars(texts[-1])
-            break
+            printed["total"], section = dollars(texts[-1]), "beyond"
+        elif section == "beyond":
+            beyond.append((label, dollars(texts[-1])))
         else:
             rows[section].append({"name": label, "amount": dollars(texts[-1]), "bg": cells[-1]["bg"], "red": cells[-1]["fg"] in RED})
+
+    # Memphis has the end of this list in the next table.
+    for table in parser.tables[parser.tables.index(sheet) + 1 :]:
+        beyond += [(cells[0]["text"], dollars(cells[1]["text"])) for cells in table if len(cells) == 2]
 
     # The page must agree with itself before a single figure is used.
     where = f"{code} {season}"
@@ -217,13 +228,49 @@ def capsheet(code: str, season: str) -> dict:
         raise Mismatch(f"{where}: {len(rows['roster'])} contracts, header says {expected}")
 
     exceptions: dict[str, int] = {}
+    trade_exceptions = 0
     for table in parser.tables:
         for cells in table:
             if len(cells) == 3:
+                if cells[1]["text"].startswith("TPE"):
+                    month, day, year = map(int, cells[0]["text"].split("/"))
+                    if date(2000 + year, month, day) < date.fromisoformat(as_of()):
+                        raise Mismatch(f"{where}: {cells[1]['text']} expired on {cells[0]['text']}")
+                    trade_exceptions += dollars(cells[2]["text"])
                 for pattern, key in EXCEPTIONS:
                     if pattern.match(cells[1]["text"]):
                         exceptions[key] = dollars(cells[2]["text"])
-    return {**rows, "total": printed["total"], "exceptions": exceptions}
+    return {
+        **rows,
+        "total": printed["total"],
+        "exceptions": exceptions,
+        "tradeExceptions": trade_exceptions,
+        "beyond": beyond,
+    }
+
+
+def beyond_salaries(sheet: dict, where: str) -> dict:
+    """Cap holds, unlikely bonuses per player and the apron total, checked against the printed sums."""
+    lines, total = sheet["beyond"], sheet["total"]
+    named = dict(lines)
+    for needed in ("Unlikely Bonuses", APRON_TOTAL, "Cap Holds", "Total Salaries + Cap Holds"):
+        if needed not in named:
+            raise Mismatch(f"{where}: no {needed!r} line")
+    if total + named["Cap Holds"] != named["Total Salaries + Cap Holds"]:
+        raise Mismatch(f"{where}: cap holds do not add up to the printed total")
+    # The bonus rows sit between the luxury tax lines and their own sum.
+    labels = [label for label, _ in lines]
+    end = labels.index("Unlikely Bonuses")
+    start = max(i for i, label in enumerate(labels[:end]) if TAX_LINE.search(label)) + 1
+    bonuses: dict[str, int] = {}
+    for label, amount in lines[start:end]:
+        bonuses[fold(label)] = bonuses.get(fold(label), 0) + amount
+    if sum(bonuses.values()) != named["Unlikely Bonuses"]:
+        raise Mismatch(f"{where}: bonuses add up to {sum(bonuses.values()):,}, page prints {named['Unlikely Bonuses']:,}")
+    apron_only = named[APRON_TOTAL] - total
+    if apron_only < named["Unlikely Bonuses"]:
+        raise Mismatch(f"{where}: the apron total is less than salaries plus unlikely bonuses")
+    return {"capHolds": named["Cap Holds"], "bonuses": bonuses, "apronOnly": apron_only}
 
 
 # ---------------------------------------------------------------------------
@@ -300,6 +347,7 @@ def third_year(player: dict, fp: dict, player_id: str, kinds: tuple[str, ...], n
 
 def build(code: str, people: dict[str, dict], notes: list[str]) -> dict:
     now, nxt, fp = capsheet(code, "2026-2027"), capsheet(code, "2027-2028"), fanspo(code)
+    extra = beyond_salaries(now, code)
 
     def person(name: str) -> dict:
         found = people.get(fold(name))
@@ -346,6 +394,8 @@ def build(code: str, people: dict[str, dict], notes: list[str]) -> dict:
         waived = any("Waived Implicit No-Trade" in n for n in (contract or {}).get("notes", []))
         if this_year and this_year["noTradeClause"] and not waived:
             player["tradeRestrictions"] = ["no-trade"]
+        if bonus := extra["bonuses"].pop(key, 0):
+            player["unlikelyBonus"] = bonus
         player["guaranteed"] = not row["red"]
         players.append(player)
 
@@ -383,6 +433,8 @@ def build(code: str, people: dict[str, dict], notes: list[str]) -> dict:
     for r in next_roster.values():
         if not re.match(r"2027 Pick", r["name"]):
             notes.append(f"{code}: {r['name']} (${r['amount']:,}) is on the 2027-28 sheet only, not seeded")
+    if extra["bonuses"]:
+        raise Mismatch(f"{code}: unlikely bonuses for players not on the roster: {list(extra['bonuses'])}")
     if next_dead:
         raise Mismatch(f"{code}: 2027-28 dead money with no 2026-27 row: {list(next_dead)}")
 
@@ -398,6 +450,11 @@ def build(code: str, people: dict[str, dict], notes: list[str]) -> dict:
         "source": "docs/sources.md#rosters",
         "publishedTotal": {"2026-27": now["total"]},
         "exceptionsLeft": now["exceptions"],
+        "capCharges": {
+            "capHolds": extra["capHolds"],
+            "tradeExceptions": now["tradeExceptions"],
+            "apronOnly": extra["apronOnly"],
+        },
         "players": players,
     }
 

@@ -1,6 +1,8 @@
 import { computeCapSheet } from "../capsheet";
 import type {
+  CapCharges,
   ContractType,
+  ExceptionsLeft,
   Player,
   TeamCapSheet,
   TeamCode,
@@ -67,8 +69,19 @@ export function padRoster(team: TeamCode, featured: Player[], total: number, cou
   return players;
 }
 
-export function sheetFor(team: TeamCode, players: Player[]): TeamCapSheet {
-  return computeCapSheet(team, players);
+export function sheetFor(
+  team: TeamCode,
+  players: Player[],
+  exceptionsLeft?: ExceptionsLeft,
+  capCharges?: Partial<CapCharges>,
+): TeamCapSheet {
+  return computeCapSheet(
+    team,
+    players,
+    "2026-27",
+    exceptionsLeft,
+    capCharges && { capHolds: 0, tradeExceptions: 0, apronOnly: 0, ...capCharges },
+  );
 }
 
 export function ctxFor(

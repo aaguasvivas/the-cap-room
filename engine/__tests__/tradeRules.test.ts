@@ -74,7 +74,7 @@ describe("below-apron trades (R1, R6)", () => {
   it("absorbs salary into cap room without matching when the team finishes under the cap", () => {
     const filler = mkPlayer({ id: "bkn-out", name: "Bkn Filler", salary: 2_000_000 });
     const inc = mkPlayer({ id: "sac-inc", name: "Sac Salary", salary: 20_000_000 });
-    const bkn = sheetFor("BKN", padRoster("BKN", [filler], 140_000_000));
+    const bkn = sheetFor("BKN", padRoster("BKN", [filler], 140_000_000), { "room-mle": 9_366_000 }, { capHolds: 0, tradeExceptions: 0 });
     const sac = sheetFor("SAC", padRoster("SAC", [inc], 170_000_000));
 
     const v = validateTrade(propose({ team: "BKN", playerIds: ["bkn-out"] }, { team: "SAC", playerIds: ["sac-inc"] }), ctxFor([bkn, sac]));
@@ -84,6 +84,7 @@ describe("below-apron trades (R1, R6)", () => {
     expect(byId(v, "BKN", "salary-matching")?.detail).toContain("cap room");
     // Room absorption is not an expanded-TPE takeback: no hard cap for BKN.
     expect(byId(v, "BKN", "hardcap-apron1")?.status).toBe("pass");
+    expect(byId(v, "BKN", "hardcap-apron1")?.detail).toContain("into cap room");
   });
 });
 
@@ -367,5 +368,168 @@ describe("integrity and structure", () => {
     expect(v.legal).toBe(false);
     expect(v.checks[0]?.id).toBe("structure");
     expect(v.checks[0]?.status).toBe("fail");
+  });
+});
+
+describe("a line passes only on data that is loaded", () => {
+  const swap = (o: {
+    out: number;
+    back: number;
+    total: number;
+    exceptions?: Parameters<typeof sheetFor>[2];
+    charges?: Parameters<typeof sheetFor>[3];
+  }) => {
+    const mem = sheetFor("MEM", padRoster("MEM", [mkPlayer({ id: "out", salary: o.out })], o.total), o.exceptions, o.charges);
+    const sac = sheetFor("SAC", padRoster("SAC", [mkPlayer({ id: "back", salary: o.back })], 190_000_000));
+    return validateTrade(propose({ team: "MEM", playerIds: ["out"] }, { team: "SAC", playerIds: ["back"] }), ctxFor([mem, sac]));
+  };
+  const overTheCap = { "nt-mle": 4_694_000, bae: 5_477_000 };
+
+  it("does not check Stepien for a team whose picks are not loaded", () => {
+    const sac = sheetFor("SAC", padRoster("SAC", [mkPlayer({ id: "out", salary: 10_000_000 })], 170_000_000));
+    const lal = sheetFor("LAL", padRoster("LAL", [mkPlayer({ id: "back", salary: 9_000_000 })], 172_000_000));
+    const picks = { SAC: { team: "SAC", firstRound: [] } };
+    const v = validateTrade(
+      propose({ team: "SAC", playerIds: ["out"], pickIds: ["SAC-2027-1st"] }, { team: "LAL", playerIds: ["back"] }),
+      ctxFor([sac, lal], picks),
+    );
+    expect(byId(v, "SAC", "stepien")?.status).toBe("pass");
+    expect(byId(v, "LAL", "stepien")?.status).toBe("n/a");
+    expect(byId(v, "LAL", "stepien")?.headline).toContain("not checked");
+    expect(byId(v, "LAL", "stepien")?.detail).toContain("loaded for SAC only");
+    expect(v.legal).toBe(true);
+  });
+
+  it("flags a pick from a team whose picks are not loaded", () => {
+    const sac = sheetFor("SAC", padRoster("SAC", [mkPlayer({ id: "out", salary: 10_000_000 })], 170_000_000));
+    const lal = sheetFor("LAL", padRoster("LAL", [mkPlayer({ id: "back", salary: 9_000_000 })], 172_000_000));
+    const v = validateTrade(
+      propose({ team: "SAC", playerIds: ["out"] }, { team: "LAL", playerIds: ["back"], pickIds: ["LAL-2027-1st"] }),
+      ctxFor([sac, lal], { SAC: { team: "SAC", firstRound: [] } }),
+    );
+    expect(byId(v, "LAL", "pick-integrity")?.status).toBe("warning");
+    expect(byId(v, "LAL", "stepien")?.status).toBe("n/a");
+  });
+
+  it("does not give cap room to a team whose unused exceptions put it over the cap", () => {
+    // Payroll ends at 163.0M, under the 164.961M cap, but 10.171M of exceptions counts too.
+    const v = swap({ out: 2_000_000, back: 5_000_000, total: 160_000_000, exceptions: overTheCap, charges: { capHolds: 0, tradeExceptions: 0 } });
+    const line = byId(v, "MEM", "salary-matching");
+    expect(line?.status).toBe("warning");
+    expect(line?.detail).toContain("$10,171,000");
+    expect(byId(v, "MEM", "hardcap-apron1")?.status).toBe("n/a");
+  });
+
+  it("counts cap holds and trade exceptions against cap room, to the dollar", () => {
+    const room = { out: 2_000_000, back: 5_000_000, total: 160_000_000, exceptions: { "room-mle": 9_366_000 } }; // ends at 163.0M
+    expect(byId(swap({ ...room, charges: { capHolds: 1_961_000, tradeExceptions: 0 } }), "MEM", "salary-matching")?.status).toBe("pass");
+    expect(byId(swap({ ...room, charges: { capHolds: 1_961_001, tradeExceptions: 0 } }), "MEM", "salary-matching")?.status).toBe("warning");
+    expect(byId(swap({ ...room, charges: { capHolds: 0, tradeExceptions: 1_961_001 } }), "MEM", "salary-matching")?.status).toBe("warning");
+  });
+
+  it("counts unlikely bonuses toward the first apron, to the dollar", () => {
+    // Payroll ends at 205.0M, 4.015M under the first apron.
+    const trade = { out: 10_000_000, back: 15_000_000, total: 200_000_000 };
+    expect(byId(swap({ ...trade, charges: { apronOnly: 4_015_000 } }), "MEM", "salary-matching")?.status).toBe("pass");
+    const over = swap({ ...trade, charges: { apronOnly: 4_015_001 } });
+    expect(byId(over, "MEM", "salary-matching")?.status).toBe("fail");
+    expect(byId(over, "MEM", "salary-matching")?.detail).toContain("$209,015,001");
+    expect(over.legal).toBe(false);
+  });
+
+  it("moves a traded player's unlikely bonus with him", () => {
+    const run = (bonusOut: number, bonusBack: number) => {
+      const out = { ...mkPlayer({ id: "out", salary: 10_000_000 }), unlikelyBonus: bonusOut };
+      const back = { ...mkPlayer({ id: "back", salary: 15_000_000 }), unlikelyBonus: bonusBack };
+      const mem = sheetFor("MEM", padRoster("MEM", [out], 200_000_000), undefined, { apronOnly: 4_015_000 });
+      const sac = sheetFor("SAC", padRoster("SAC", [back], 190_000_000), undefined, { apronOnly: 0 });
+      return byId(validateTrade(propose({ team: "MEM", playerIds: ["out"] }, { team: "SAC", playerIds: ["back"] }), ctxFor([mem, sac])), "MEM", "salary-matching")?.status;
+    };
+    expect(run(0, 0)).toBe("pass");
+    expect(run(0, 1)).toBe("fail");
+    expect(run(1, 1)).toBe("pass");
+  });
+
+  it("gives the headroom under a new hard cap with bonuses counted, or says they are not loaded", () => {
+    const trade = { out: 10_000_000, back: 15_000_000, total: 200_000_000 };
+    expect(byId(swap({ ...trade, charges: { apronOnly: 1_000_000 } }), "MEM", "hardcap-apron1")?.detail).toContain("leaving $3,015,000");
+    expect(byId(swap(trade), "MEM", "hardcap-apron1")?.detail).toContain("not loaded");
+  });
+
+  it("does not let a pick with unchecked ownership settle the other team's Stepien check", () => {
+    const sac = sheetFor("SAC", padRoster("SAC", [mkPlayer({ id: "out", salary: 10_000_000 })], 170_000_000));
+    const lal = sheetFor("LAL", padRoster("LAL", [mkPlayer({ id: "back", salary: 9_000_000 })], 172_000_000));
+    const v = validateTrade(
+      propose(
+        { team: "SAC", playerIds: ["out"], pickIds: ["SAC-2027-1st", "SAC-2028-1st"] },
+        { team: "LAL", playerIds: ["back"], pickIds: ["LAL-2028-1st"] },
+      ),
+      ctxFor([sac, lal], { SAC: { team: "SAC", firstRound: [] } }),
+    );
+    expect(byId(v, "SAC", "stepien")?.status).toBe("warning");
+    expect(byId(v, "SAC", "stepien")?.headline).toContain("not checked");
+  });
+
+  it("names unused trade exceptions on a failed match only when one could cover the incoming player", () => {
+    const failed = { out: 5_000_000, back: 25_000_000, total: 180_000_000 };
+    const note = "holds unused trade exceptions";
+    expect(byId(swap({ ...failed, charges: { tradeExceptions: 30_000_000 } }), "MEM", "salary-matching")?.detail).toContain(note);
+    expect(byId(swap({ ...failed, charges: { tradeExceptions: 1_000_000 } }), "MEM", "salary-matching")?.detail).not.toContain(note);
+  });
+
+  it("flags cap room when cap holds are not loaded", () => {
+    const line = byId(swap({ out: 2_000_000, back: 5_000_000, total: 160_000_000 }), "MEM", "salary-matching");
+    expect(line?.status).toBe("warning");
+    expect(line?.detail).toContain("not loaded");
+  });
+
+  it("uses normal matching for that team when the salaries do match", () => {
+    const v = swap({ out: 5_000_000, back: 6_000_000, total: 160_000_000, exceptions: overTheCap, charges: { capHolds: 0, tradeExceptions: 0 } });
+    expect(byId(v, "MEM", "salary-matching")?.status).toBe("pass");
+    expect(byId(v, "MEM", "salary-matching")?.detail).not.toContain("cap room");
+    expect(byId(v, "MEM", "hardcap-apron1")?.status).toBe("warning"); // more than 100% back
+  });
+
+  it("says that trade freezes are not checked instead of calling the players clear", () => {
+    const v = swap({ out: 10_000_000, back: 10_000_000, total: 180_000_000 });
+    expect(byId(v, "MEM", "player-restrictions")?.headline).toBe("No-trade clauses: none on the players sent");
+    expect(byId(v, "MEM", "trade-freezes")?.status).toBe("n/a");
+    expect(byId(v, "MEM", "trade-freezes")?.headline).toContain("not checked");
+  });
+
+  it("does not claim that no cash has moved this season when that is not loaded", () => {
+    const run = (cash: number) => {
+      const mem = sheetFor("MEM", padRoster("MEM", [mkPlayer({ id: "out", salary: 10_000_000 })], 180_000_000));
+      const sac = sheetFor("SAC", padRoster("SAC", [mkPlayer({ id: "back", salary: 10_000_000 })], 180_000_000));
+      return byId(validateTrade(propose({ team: "MEM", playerIds: ["out"], cash }, { team: "SAC", playerIds: ["back"] }), ctxFor([mem, sac])), "MEM", "cash-limit");
+    };
+    expect(run(5_000_000)?.headline).toBe("Cash: this trade alone is within the annual limit");
+    expect(run(5_000_000)?.detail).not.toContain("already sent");
+    expect(run(5_000_000)?.detail).toContain("not loaded");
+    expect(run(0)?.detail).toContain("not loaded");
+  });
+
+  it("does not say a team takes back 100% or less when it takes back more", () => {
+    // MEM ends above the first apron and takes back more than it sends: matching fails.
+    const v = swap({ out: 10_000_000, back: 15_000_000, total: 210_000_000 });
+    expect(byId(v, "MEM", "salary-matching")?.status).toBe("fail");
+    expect(byId(v, "MEM", "hardcap-apron1")?.status).toBe("n/a");
+    expect(byId(v, "MEM", "hardcap-apron1")?.detail).not.toContain("doesn't take back more");
+  });
+
+  it("does not say a second-apron team avoids aggregation or cash when the trade has them", () => {
+    const mem = sheetFor("MEM", padRoster("MEM", [mkPlayer({ id: "a", salary: 30_000_000 }), mkPlayer({ id: "b", salary: 20_000_000 })], 230_000_000));
+    const sac = sheetFor("SAC", padRoster("SAC", [mkPlayer({ id: "back", salary: 45_000_000 })], 180_000_000));
+    const v = validateTrade(propose({ team: "MEM", playerIds: ["a", "b"] }, { team: "SAC", playerIds: ["back"] }), ctxFor([mem, sac]));
+    expect(byId(v, "MEM", "apron2-aggregation")?.status).toBe("fail");
+    expect(byId(v, "MEM", "hardcap-apron2")?.status).toBe("n/a");
+  });
+
+  it("limits the hard-cap lines to what this trade does", () => {
+    const v = swap({ out: 10_000_000, back: 10_000_000, total: 180_000_000 });
+    for (const id of ["hardcap-apron1", "hardcap-apron2"]) {
+      expect(byId(v, "MEM", id)?.headline).toContain("not created by this trade");
+      expect(byId(v, "MEM", id)?.detail).toContain("Hard caps from earlier moves are not loaded");
+    }
   });
 });

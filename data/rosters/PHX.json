@@ -9,6 +9,11 @@
   "exceptionsLeft": {
     "tp-mle": 0
   },
+  "capCharges": {
+    "capHolds": 25622106,
+    "tradeExceptions": 10514589,
+    "apronOnly": 2436001
+  },
   "players": [
     {
       "playerId": "1626164",
@@ -41,6 +46,7 @@
           "type": "player"
         }
       ],
+      "unlikelyBonus": 2436001,
       "guaranteed": true
     },
     {

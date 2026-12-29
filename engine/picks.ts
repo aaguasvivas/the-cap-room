@@ -5,9 +5,9 @@ import type { FirstRoundPick, TeamCode, TeamPicks } from "./types";
  * consecutive future drafts. "Without" means traded away outright; a pick
  * that is merely swap-encumbered still counts as having a first that year.
  *
- * Teams own their future firsts by default; the picks file records only the
- * exceptions plus any explicitly-listed owned picks. The horizon checked is
- * the next seven drafts (the farthest a team may trade ahead).
+ * Both functions need the team's own ledger. Inside it, a year with no record
+ * means the team owns its first; a team with no ledger can't be checked. The
+ * horizon is the next seven drafts (the farthest a team may trade ahead).
  */
 
 export const STEPIEN_HORIZON_YEARS = 7;
@@ -36,18 +36,18 @@ export interface StepienResult {
 /**
  * Evaluate Stepien compliance for one team after a proposed trade.
  *
- * @param picks         the team's picks file (may be undefined → all firsts owned)
+ * @param picks         the team's pick ledger
  * @param sentYears     draft years of own firsts sent out in this trade
  * @param receivedYears draft years of firsts received in this trade (any origin;
  *                      an incoming first covers that draft year)
  */
 export function checkStepien(
-  picks: TeamPicks | undefined,
+  picks: TeamPicks,
   sentYears: number[],
   receivedYears: number[],
 ): StepienResult {
   const byYear = new Map<number, FirstRoundPick>();
-  for (const p of picks?.firstRound ?? []) byYear.set(p.year, p);
+  for (const p of picks.firstRound) byYear.set(p.year, p);
 
   const horizon: number[] = [];
   for (let y = FIRST_FUTURE_DRAFT; y < FIRST_FUTURE_DRAFT + STEPIEN_HORIZON_YEARS; y++) {
@@ -81,8 +81,8 @@ export function checkStepien(
 }
 
 /** Can this team actually send this pick? (It must own it, un-traded.) */
-export function ownsPick(picks: TeamPicks | undefined, year: number): boolean {
-  const record = picks?.firstRound.find((p) => p.year === year);
+export function ownsPick(picks: TeamPicks, year: number): boolean {
+  const record = picks.firstRound.find((p) => p.year === year);
   if (!record) return true; // default ownership
   return record.status !== "traded";
 }

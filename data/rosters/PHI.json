@@ -10,6 +10,11 @@
     "nt-mle": 44000,
     "bae": 2077000
   },
+  "capCharges": {
+    "capHolds": 11189885,
+    "tradeExceptions": 8668551,
+    "apronOnly": 0
+  },
   "players": [
     {
       "playerId": "203954",

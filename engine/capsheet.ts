@@ -14,6 +14,7 @@ import {
 import { usd } from "./format";
 import type {
   ApronStatus,
+  CapCharges,
   ExceptionInfo,
   ExceptionsLeft,
   LeagueYear,
@@ -151,6 +152,7 @@ export function computeCapSheet(
   players: Player[],
   leagueYear: LeagueYear = LEAGUE_YEAR,
   exceptionsLeft?: ExceptionsLeft,
+  capCharges?: CapCharges,
 ): TeamCapSheet {
   const counted = players.filter(countsTowardCap);
   const totalSalary = counted.reduce((sum, p) => sum + salaryFor(p, leagueYear), 0);
@@ -159,7 +161,9 @@ export function computeCapSheet(
     .reduce((sum, p) => sum + salaryFor(p, leagueYear), 0);
   const standardCount = players.filter(isStandardRosterSpot).length;
   const twoWayCount = players.filter((p) => p.contractType === "two-way").length;
-  const status = classifyTotal(totalSalary);
+  const apronOnly = capCharges?.apronOnly ?? 0;
+  const apronTotal = totalSalary + apronOnly;
+  const status = classifyTotal(apronTotal > FIRST_APRON ? apronTotal : totalSalary);
 
   return {
     team,
@@ -175,9 +179,10 @@ export function computeCapSheet(
       key: line.key,
       label: line.label,
       amount: line.amount,
-      distance: line.amount - totalSalary,
+      distance: line.amount - (line.key === "apron1" || line.key === "apron2" ? apronTotal : totalSalary),
     })),
     exceptions: buildExceptions(status, exceptionsLeft),
+    ...(capCharges ? { capCharges } : {}),
     multiYear: MULTI_YEARS.map((year) => ({
       year,
       committed: counted.reduce((sum, p) => sum + salaryFor(p, year), 0),

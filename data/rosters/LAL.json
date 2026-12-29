@@ -9,6 +9,11 @@
   "exceptionsLeft": {
     "room-mle": 0
   },
+  "capCharges": {
+    "capHolds": 0,
+    "tradeExceptions": 0,
+    "apronOnly": 0
+  },
   "players": [
     {
       "playerId": "1629029",

@@ -10,6 +10,11 @@
     "nt-mle": 15044000,
     "bae": 0
   },
+  "capCharges": {
+    "capHolds": 18802453,
+    "tradeExceptions": 13863520,
+    "apronOnly": 4110173
+  },
   "players": [
     {
       "playerId": "203897",
@@ -32,6 +37,7 @@
         "2027-28": 48608000
       },
       "contractType": "standard",
+      "unlikelyBonus": 2600000,
       "guaranteed": true
     },
     {
@@ -43,6 +49,7 @@
         "2026-27": 24910714
       },
       "contractType": "standard",
+      "unlikelyBonus": 1250000,
       "guaranteed": true
     },
     {

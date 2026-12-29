@@ -32,6 +32,8 @@ export const PlayerSchema = z
       .array(z.enum(["no-trade", "recently-signed", "cannot-aggregate"]))
       .optional(),
     returnEligibleDate: z.string().optional(),
+    /** 2026-27 bonuses that count toward the aprons but not the cap. */
+    unlikelyBonus: z.number().int().positive().optional(),
     guaranteed: z.boolean(),
   })
   .strict()
@@ -63,10 +65,24 @@ export const RosterFileSchema = z
       })
       .partial()
       .strict(),
+    /** What the source counts besides salaries, 2026-27. */
+    capCharges: z
+      .object({
+        capHolds: z.number().int().nonnegative(),
+        /** Unused trade exceptions, added together. */
+        tradeExceptions: z.number().int().nonnegative(),
+        /** The source's apron total minus its salary total. */
+        apronOnly: z.number().int().nonnegative(),
+      })
+      .strict(),
     players: z.array(PlayerSchema).min(1),
   })
   .strict()
   .superRefine((file, ctx) => {
+    const bonuses = file.players.reduce((sum, p) => sum + (p.unlikelyBonus ?? 0), 0);
+    if (bonuses > file.capCharges.apronOnly) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "unlikely bonuses add up to more than apronOnly" });
+    }
     const seen = new Set<string>();
     for (const p of file.players) {
       if (seen.has(p.playerId)) {

@@ -17,7 +17,7 @@ public sources, both read on 2026-12-29:
 
 | Source | Used for | Page |
 |---|---|---|
-| [Capsheets.com](https://www.capsheets.com) (source of record) | 2026-27 and 2027-28 cap hits, dead money, the printed team totals, exceptions left | `https://www.capsheets.com/<team-slug>-cap-sheet-<season>-season/` |
+| [Capsheets.com](https://www.capsheets.com) (source of record) | 2026-27 and 2027-28 cap hits, dead money, the printed team totals, exceptions left, cap holds, trade exceptions, unlikely bonuses, the apron total | `https://www.capsheets.com/<team-slug>-cap-sheet-<season>-season/` |
 | [Fanspo](https://fanspo.com/nba/cap-sheets) | nba.com player ids, position, age, contract type, no-trade clauses, two-way players, 2028-29 cap hits | `https://fanspo.com/nba/cap-sheets/<team>/<n>` |
 
 The slugs are in the `TEAMS` table at the top of the script.
@@ -48,6 +48,11 @@ refresh comes from either one.
 3. **Second source.** Each cap hit is compared with Fanspo. The differences are
    listed below. The app shows the Capsheets figure, because that is the one
    that adds up to the printed total.
+
+4. **What counts besides salaries.** Salaries plus cap holds must equal the sum
+   that Capsheets prints. The unlikely bonuses per player must add up to the
+   printed sum, and the apron total must be at least salaries plus those
+   bonuses. The script also stops on a trade exception that has expired.
 
 `publishedTotal` is the active payroll plus dead money. Cap holds and two-way
 contracts are not in it, which matches the engine's counting rules.
@@ -151,6 +156,24 @@ Players that only one source lists as active:
 allows, then shows the amount that is left. An exception the source does not
 list for a team shows as unavailable.
 
+## What counts besides salaries
+
+`capCharges` in each roster file comes from the same Capsheets pages:
+
+- `capHolds`: the printed cap hold total.
+- `tradeExceptions`: all unused trade exceptions added together.
+- `apronOnly`: the printed apron total minus the salary total. It is mostly
+  unlikely bonuses, plus a league adjustment for some minimum contracts. The
+  bonus of each player is `unlikelyBonus` on his row, and it moves with him in a
+  trade.
+
+The aprons are compared with salaries plus `apronOnly`. A team has cap room only
+if its salaries, cap holds, trade exceptions and unused mid-level and bi-annual
+money together fit under the cap. On 2026-12-29 the salaries of Memphis and
+Brooklyn are under the cap. Brooklyn has no cap holds and only the Room MLE, so
+its room is real. Memphis has $10,171,000 of mid-level and bi-annual money and
+$31,036,092 of trade exceptions, so it operates over the cap.
+
 ## Sacramento Kings draft picks
 
 `/data/picks/SAC.json`, read on 2026-12-29. Capsheets and Fanspo agree:
@@ -191,8 +214,15 @@ teams keeps the stat row of 2025-26; the app joins by player name. On
 - **2028-29 has one source** (Fanspo), so it has no printed total to check
   against.
 - **No listed position**: Alpha Diallo (DEN) and Karim Lopez (MEM).
-- **Trade freezes** on newly signed players (three months, or until January 15)
-  are not in the data. The ledger says so.
-- **Pick ledgers** exist for Sacramento only.
-- **Hard caps already triggered**, existing trade exceptions and unlikely
-  bonuses are not modeled. Apron status counts cap hits only.
+- **Trade freezes** (newly signed players, and players acquired by trade in the
+  last two months) need dates that are not in the data. The rule ledger shows
+  them as not checked.
+- **Pick ledgers** exist for Sacramento only. The Stepien rule is shown as not
+  checked for every other team.
+- **Hard caps from earlier moves** are not loaded. The ledger says so.
+- **Cash already sent or received this season** is not loaded, so the cash check
+  covers one trade at a time. The ledger says so.
+- **Trade exceptions** count against cap room, but the engine does not use one to
+  complete a trade. A failed match says so when a team holds enough of them.
+- **The minimum-contract part of `apronOnly`** stays with its team in a trade,
+  because the source does not print it for every player.

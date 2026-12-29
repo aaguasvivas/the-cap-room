@@ -9,6 +9,11 @@
   "exceptionsLeft": {
     "room-mle": 9366000
   },
+  "capCharges": {
+    "capHolds": 0,
+    "tradeExceptions": 0,
+    "apronOnly": 2315117
+  },
   "players": [
     {
       "playerId": "1630581",
@@ -33,6 +38,7 @@
         "2027-28": 21099720
       },
       "contractType": "standard",
+      "unlikelyBonus": 542896,
       "guaranteed": true
     },
     {
@@ -81,6 +87,7 @@
         "2026-27": 11814814
       },
       "contractType": "standard",
+      "unlikelyBonus": 1772221,
       "guaranteed": true
     },
     {

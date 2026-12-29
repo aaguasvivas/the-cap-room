@@ -9,6 +9,11 @@
   "exceptionsLeft": {
     "nt-mle": 15044000
   },
+  "capCharges": {
+    "capHolds": 0,
+    "tradeExceptions": 0,
+    "apronOnly": 0
+  },
   "players": [
     {
       "playerId": "nba.com person id",
@@ -30,6 +35,7 @@
       ],
       "tradeRestrictions": ["no-trade | recently-signed | cannot-aggregate"],
       "returnEligibleDate": "YYYY-MM-DD (only with recently-signed, if known)",
+      "unlikelyBonus": 500000,
       "guaranteed": true
     }
   ]

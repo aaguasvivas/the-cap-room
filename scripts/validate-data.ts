@@ -12,6 +12,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
 import { computeCapSheet } from "../engine/capsheet";
+import { LEAGUE_YEAR } from "../engine/constants";
 import { validateTrade } from "../engine/tradeRules";
 import type { Player, TeamCapSheet, TeamPicks } from "../engine/types";
 import {
@@ -45,7 +46,7 @@ for (const f of readdirSync(rosterDir).filter((f) => f.endsWith(".json") && !f.s
   }
   const file = parsed.data;
   if (`${file.team}.json` !== f) fail(`${f}: team code "${file.team}" doesn't match filename`);
-  const sheet = computeCapSheet(file.team, file.players as Player[]);
+  const sheet = computeCapSheet(file.team, file.players as Player[], LEAGUE_YEAR, file.exceptionsLeft, file.capCharges);
   capSheets[file.team] = sheet;
   const published = file.publishedTotal["2026-27"];
   if (sheet.totalSalary !== published) {

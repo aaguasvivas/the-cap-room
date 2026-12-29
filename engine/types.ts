@@ -36,6 +36,8 @@ export interface Player {
   tradeRestrictions?: TradeRestriction[];
   /** For "recently-signed": the date the player becomes trade-eligible, if known. */
   returnEligibleDate?: string;
+  /** Bonus money for 2026-27 that counts toward the aprons but not the cap. It moves with him in a trade. */
+  unlikelyBonus?: number;
   guaranteed: boolean;
 }
 
@@ -68,6 +70,18 @@ export type ExceptionId = "room-mle" | "nt-mle" | "tp-mle" | "bae";
 /** Dollars left of each exception the source lists for a team; 0 = used up. */
 export type ExceptionsLeft = Partial<Record<ExceptionId, number>>;
 
+/**
+ * What counts besides salaries. Cap holds and trade exceptions use up cap room;
+ * apronOnly counts toward the two aprons and nowhere else.
+ */
+export interface CapCharges {
+  capHolds: number;
+  /** All unused trade exceptions added together. */
+  tradeExceptions: number;
+  /** Mostly unlikely bonuses, plus the league's adjustment for some minimum contracts. */
+  apronOnly: number;
+}
+
 export interface ExceptionInfo {
   id: ExceptionId;
   name: string;
@@ -94,6 +108,8 @@ export interface TeamCapSheet {
   belowFloor: boolean;
   distances: CapLineDistance[];
   exceptions: ExceptionInfo[];
+  /** Missing = not loaded, which is not the same as zero. */
+  capCharges?: CapCharges;
   /** Committed salary per league year (counting players only, incl. dead); `unpriced` names who is not in it yet. */
   multiYear: { year: LeagueYear; committed: number; countedPlayers: number; unpriced: string[] }[];
 }
@@ -103,8 +119,8 @@ export interface TeamCapSheet {
 // ---------------------------------------------------------------------------
 
 /**
- * First-round pick ownership. Teams own their own future firsts by default;
- * the picks file records the exceptions (traded away, swap-encumbered).
+ * First-round pick ownership. In a loaded ledger, a year with no record means
+ * the team owns its own first. A team with no ledger is not checked at all.
  * A swap-encumbered pick still counts as "having a first" for Stepien purposes.
  */
 export type PickStatus = "owned" | "traded" | "swap";
@@ -164,7 +180,8 @@ export interface Verdict {
 /** Everything validateTrade needs to know about the league state. */
 export interface TradeContext {
   capSheets: Record<TeamCode, TeamCapSheet>;
+  /** Pick ledgers by team. A team that is not here has no pick data loaded. */
   picks?: Record<TeamCode, TeamPicks>;
-  /** Cash already sent/received in trades this league year, per team. */
+  /** Cash already sent/received in trades this league year. A team that is not here has none loaded. */
   cashLedger?: Record<TeamCode, { sent: number; received: number }>;
 }
