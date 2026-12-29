@@ -47,6 +47,17 @@ describe("the committed results", () => {
   });
 });
 
+describe("the README", () => {
+  it("states the scores, costs and times of the committed results", () => {
+    const readme = readFileSync("README.md", "utf8");
+    for (const s of files.map(summarize)) {
+      const cost = s.costPerQuestion.toFixed(s.costPerQuestion < 0.001 ? 4 : 3);
+      const row = readme.split("\n").find((l) => l.startsWith("|") && l.includes(s.name));
+      expect(row, s.name).toContain(`| ${s.right} of ${s.total} | $${cost} | ${(s.medianMs / 1000).toFixed(1)} s |`);
+    }
+  });
+});
+
 describe("the interval", () => {
   it("matches published Wilson values", () => {
     const [low, high] = wilson(8, 10);

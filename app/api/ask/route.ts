@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { siteClient } from "@/lib/ask/client";
 import { loadLeague } from "@/lib/ask/league";
 import { SITE_EFFORT, SITE_MODEL } from "@/lib/ask/models";
 import { LIMITS, NoAnswer, ask } from "@/lib/ask/run";
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest) {
         await ask({
           question: body.data.question,
           league: loadLeague(),
-          client: new Anthropic({ maxRetries: 1, timeout: 30_000 }),
+          client: siteClient(),
           model: SITE_MODEL,
           effort: SITE_EFFORT,
           signal: req.signal,

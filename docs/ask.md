@@ -36,6 +36,7 @@ The server holds each sentence until it passes, then streams it.
 
 1. **Figures.** Each dollar figure and calendar date in the sentence must occur in this answer's tool results. A rounded figure such as `$49.0M` passes when a tool figure rounds to it.
 2. **Verdict.** An answer about a trade starts with "Legal" or "Not legal". That word must match the engine.
+3. **Distances to a cap line.** A real figure can still carry a wrong label. An amount given as the distance to a cap line must be one that a tool returned as such.
 
 When a check fails, Claude gets one chance to rewrite. If the second text fails too, the page hides it, says so, and still shows the engine's result.
 
@@ -50,13 +51,14 @@ When a check fails, Claude gets one chance to rewrite. If the second text fails 
 
 ## Scores
 
-The questions sit in `evals/questions.json` in two parts. The development part is for tuning. The held-out part was written and committed before the first change to the prompt, and it is the score we report.
+The questions sit in `evals/questions.json` in two parts. The development part is for tuning. The held-out part was written and committed before the first change to the prompt, and it is the reported score.
 
 - The expected verdicts come from the engine (`npm run evals:freeze`), so the score measures the assistant: the right tool, the right players and picks, a true report. It does not measure whether the engine models the cap rules correctly.
 - The grader is code, not a model. It reads the tool calls and the answer.
 - The runner calls the same function as the site and saves every answer, tool call, token count, cost and time in `evals/results/`.
 - A request that fails for a network or rate reason is listed as an error. It is not a wrong answer, and it is not hidden.
-- The same questions run on `claude-opus-5-6`, `claude-sonnet-5-6` and `claude-haiku-5-5`. The site uses the model that wins on accuracy, then cost and time.
+- The same questions run on `claude-opus-5-6`, `claude-sonnet-5-6` and `claude-haiku-5-5`. The site uses the cheapest of the models with the best score.
+- After a data update, the expected answers no longer fit. Freeze them again and run the evals again. Until then the score page keeps the date and the commit of the old run, and the tests that compare old results with current data are skipped.
 
 The questions include trades that are legal, trades that are not, wrong premises, players on a team the model may not expect, names that fit two players, names that fit nobody, rules the engine does not check, and attempts to make the assistant ignore its rules.
 

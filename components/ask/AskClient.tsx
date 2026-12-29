@@ -14,7 +14,7 @@ const FAILED: Record<FailReason, string> = {
   unavailable: "The assistant is not available at the moment.",
 };
 
-export function AskClient({ maxLength, recordings }: { maxLength: number; recordings: Recording[] }) {
+export function AskClient({ maxLength, recordings, children }: { maxLength: number; recordings: Recording[]; children: React.ReactNode }) {
   const [draft, setDraft] = useState("");
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [recording, setRecording] = useState<Recording | null>(null);
@@ -72,7 +72,7 @@ export function AskClient({ maxLength, recordings }: { maxLength: number; record
             maxLength={maxLength}
             autoComplete="off"
             enterKeyHint="send"
-            placeholder="Can the Kings trade Monk for McBride?"
+            placeholder="How close is Denver to the tax line?"
             className="h-12 min-w-0 rounded-sm border border-graphite-line bg-graphite-raised px-3.5 text-base text-bone placeholder:text-dim hover:border-royal-soft sm:flex-1"
           />
           <button
@@ -133,6 +133,9 @@ export function AskClient({ maxLength, recordings }: { maxLength: number; record
       ) : (
         answer && !failed && <AnswerView answer={answer} />
       )}
+
+      {/* Away while an answer grows above it, so that nothing on the page moves. */}
+      {!busy && children}
     </div>
   );
 }

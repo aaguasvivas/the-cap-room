@@ -68,25 +68,31 @@ function Prose({ text }: { text: string }) {
   );
 }
 
+/** What ran, in order, with each verdict right below its step. */
 function Steps({ answer }: { answer: Answer }) {
+  const trades = tradesIn(answer);
   return (
-    <ol aria-label="What ran" className="space-y-1.5 font-mono text-[12px] leading-snug text-silver">
+    <ol aria-label="What ran" className="space-y-2 text-silver">
       {answer.calls.map((c, i) => {
         const failed = c.view.kind === "error";
+        const trade = c.view.kind === "trade" ? c.view.trade : null;
         return (
-          <li key={i} className="flex gap-2">
-            <span aria-hidden className={failed ? "text-warn" : "text-legal"}>
-              {failed ? "▲" : "✓"}
-            </span>
-            <span className="min-w-0 break-words">
-              {c.label}
-              {c.view.kind === "error" && <span className="mt-0.5 block text-dim">{c.view.message}</span>}
-            </span>
+          <li key={i} className="space-y-2.5">
+            <div className="flex gap-2 font-mono text-[12px] leading-snug">
+              <span aria-hidden className={failed ? "text-warn" : "text-legal"}>
+                {failed ? "▲" : "✓"}
+              </span>
+              <span className="min-w-0 break-words">
+                {c.label}
+                {c.view.kind === "error" && <span className="mt-0.5 block text-dim">{c.view.message}</span>}
+              </span>
+            </div>
+            {trade && trades.includes(trade) && <Verdict trade={trade} />}
           </li>
         );
       })}
-      {/* Always drawn, so the text below does not jump up when the answer ends. */}
-      <li className="flex gap-2">
+      {/* The key makes this line turn into the next step in place, so it does not move down. */}
+      <li key={answer.calls.length} className="flex gap-2 font-mono text-[12px] leading-snug">
         {answer.end ? (
           <>
             <span aria-hidden className="text-legal">✓</span>
@@ -144,9 +150,6 @@ export function AnswerView({ answer, recordedOn }: { answer: Answer; recordedOn?
         )}
         <Steps answer={answer} />
       </header>
-      {trades.map((t) => (
-        <Verdict key={t.url} trade={t} />
-      ))}
       {answer.text && <Prose text={answer.text} />}
       {done?.status === "withheld" && (
         <p className="rounded-md border border-warn/60 bg-graphite-raised p-4 text-[14px] leading-relaxed text-bone">

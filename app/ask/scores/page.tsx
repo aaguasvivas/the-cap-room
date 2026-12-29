@@ -43,7 +43,7 @@ export default function ScoresPage() {
   return (
     <div className="max-w-3xl space-y-8">
       <div className="space-y-3">
-        <Link href="/ask" className="link text-[13px]">
+        <Link href="/ask" className="link mb-1 inline-block text-[13px]">
           Back to Ask
         </Link>
         <PageHeader title="Test scores" />
@@ -134,8 +134,8 @@ export default function ScoresPage() {
             the answer says what was not checked. One missing part makes the whole answer wrong.
           </li>
           <li>
-            The questions were written for this test before the prompt was tuned. Tuning used {tuning} other questions, which are not
-            in the score. They are not a sample of what visitors ask.
+            The builder of the assistant wrote the questions, before tuning the prompt. Tuning used {tuning} other questions, which
+            are not in the score. The questions are not a sample of what visitors ask.
           </li>
           <li>
             Code can miss a wrong claim, so Claude Opus 5.6 also read all {runs.length * site.total} answers. {notes.join(" ")}
@@ -158,7 +158,7 @@ export default function ScoresPage() {
             <h3 className="text-[15px] font-medium leading-snug text-bone">{question(row.id).question}</h3>
             <Answer row={row} />
             <p className="text-[12px] leading-relaxed text-warn">
-              Missing:{" "}
+              Failed checks:{" "}
               {row.checks
                 .filter((c) => !c.ok)
                 .map((c) => c.name.toLowerCase())
