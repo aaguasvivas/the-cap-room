@@ -14,7 +14,9 @@ import {
 import { usd } from "./format";
 import type {
   ApronStatus,
+  CapCharges,
   ExceptionInfo,
+  ExceptionsLeft,
   LeagueYear,
   Player,
   TeamCapSheet,
@@ -63,7 +65,8 @@ export function statusLabel(status: ApronStatus): string {
   }
 }
 
-function buildExceptions(status: ApronStatus): ExceptionInfo[] {
+/** What the salary level alone allows, before anything the team has already used. */
+function exceptionsByLevel(status: ApronStatus): ExceptionInfo[] {
   const roomTeam = status === "under-cap";
   const belowApron1 = status === "under-cap" || status === "over-cap" || status === "taxpayer";
   const belowApron2 = status !== "second-apron";
@@ -84,7 +87,7 @@ function buildExceptions(status: ApronStatus): ExceptionInfo[] {
       amount: NON_TAXPAYER_MLE,
       available: !roomTeam && belowApron1,
       reason: !roomTeam && belowApron1
-        ? "Available by salary level while team salary stays at or below the first apron (use earlier this season is not tracked in this snapshot)."
+        ? "Available by salary level while team salary stays at or below the first apron."
         : roomTeam
           ? "Unavailable: room teams renounce the NT-MLE when they use cap space."
           : `Unavailable: team salary is above the first apron (${usd(FIRST_APRON)}).`,
@@ -96,7 +99,7 @@ function buildExceptions(status: ApronStatus): ExceptionInfo[] {
       amount: BI_ANNUAL_EXC,
       available: !roomTeam && belowApron1,
       reason: !roomTeam && belowApron1
-        ? "Available while team salary stays at or below the first apron (and not used last season; assumed unused in this snapshot)."
+        ? "Available by salary level while team salary stays at or below the first apron."
         : roomTeam
           ? "Unavailable: room teams renounce the BAE when they use cap space."
           : `Unavailable: team salary is above the first apron (${usd(FIRST_APRON)}).`,
@@ -117,12 +120,39 @@ function buildExceptions(status: ApronStatus): ExceptionInfo[] {
   ];
 }
 
+/**
+ * Salary level says what a team may have; the season says what it has left.
+ * Where the seed carries the amounts left, they win: a team that used cap room
+ * in July keeps the Room MLE after it goes over the cap, for example.
+ */
+function buildExceptions(status: ApronStatus, left?: ExceptionsLeft): ExceptionInfo[] {
+  const byLevel = exceptionsByLevel(status);
+  if (!left) return byLevel;
+  return byLevel.map((ex) => {
+    const remaining = left[ex.id];
+    if (remaining === undefined) {
+      return ex.available
+        ? { ...ex, available: false, reason: "Unavailable: the source lists none for this team (used last season, or given up for cap room)." }
+        : ex;
+    }
+    if (remaining === 0) return { ...ex, available: false, reason: "Used: none of it is left this season." };
+    return {
+      ...ex,
+      amount: remaining,
+      available: true,
+      reason: remaining === ex.amount ? "Available: none of it has been used." : `Available: what is left of ${usd(ex.amount)}.`,
+    };
+  });
+}
+
 const MULTI_YEARS: LeagueYear[] = ["2026-27", "2027-28", "2028-29"];
 
 export function computeCapSheet(
   team: TeamCode,
   players: Player[],
   leagueYear: LeagueYear = LEAGUE_YEAR,
+  exceptionsLeft?: ExceptionsLeft,
+  capCharges?: CapCharges,
 ): TeamCapSheet {
   const counted = players.filter(countsTowardCap);
   const totalSalary = counted.reduce((sum, p) => sum + salaryFor(p, leagueYear), 0);
@@ -131,7 +161,9 @@ export function computeCapSheet(
     .reduce((sum, p) => sum + salaryFor(p, leagueYear), 0);
   const standardCount = players.filter(isStandardRosterSpot).length;
   const twoWayCount = players.filter((p) => p.contractType === "two-way").length;
-  const status = classifyTotal(totalSalary);
+  const apronOnly = capCharges?.apronOnly ?? 0;
+  const apronTotal = totalSalary + apronOnly;
+  const status = classifyTotal(apronTotal > FIRST_APRON ? apronTotal : totalSalary);
 
   return {
     team,
@@ -147,13 +179,15 @@ export function computeCapSheet(
       key: line.key,
       label: line.label,
       amount: line.amount,
-      distance: line.amount - totalSalary,
+      distance: line.amount - (line.key === "apron1" || line.key === "apron2" ? apronTotal : totalSalary),
     })),
-    exceptions: buildExceptions(status),
+    exceptions: buildExceptions(status, exceptionsLeft),
+    ...(capCharges ? { capCharges } : {}),
     multiYear: MULTI_YEARS.map((year) => ({
       year,
       committed: counted.reduce((sum, p) => sum + salaryFor(p, year), 0),
       countedPlayers: counted.filter((p) => salaryFor(p, year) > 0).length,
+      unpriced: counted.filter((p) => p.unpricedYears?.includes(year)).map((p) => p.name),
     })),
   };
 }

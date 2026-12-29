@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { usd, usdM } from "@/engine/format";
 import { useCapsheet, useTeams } from "@/lib/hooks";
+import { EMPTY_STATE } from "@/lib/tradeUrl";
 import { Card, PageHeader, StatusChip, WarnChip } from "@/components/ui/bits";
 import { TeamSelect } from "@/components/ui/TeamSelect";
 import { Thermometer } from "@/components/viz/Thermometer";
@@ -14,11 +15,12 @@ import { MultiYearStrip } from "./MultiYearStrip";
 export function CapClient() {
   const router = useRouter();
   const params = useSearchParams();
-  const team = (params.get("team") ?? "SAC").toUpperCase();
+  const team = (params.get("team") ?? EMPTY_STATE.a).toUpperCase();
 
   const teams = useTeams();
   const sheet = useCapsheet(team);
   const s = sheet.data;
+  const bonuses = s?.players.reduce((sum, p) => sum + (p.unlikelyBonus ?? 0), 0) ?? 0;
 
   return (
     <div className="space-y-5">
@@ -65,7 +67,15 @@ export function CapClient() {
                       {s.standardCount} standard · {s.twoWayCount} two-way · {usdM(s.deadMoney)} dead money
                     </p>
                   </div>
-                  <LineDistances distances={s.distances} />
+                  <div>
+                    <LineDistances distances={s.distances} />
+                    {!!s.capCharges?.apronOnly && (
+                      <p className="mt-2 text-[12px] leading-snug text-silver">
+                        Both aprons also count {usd(s.capCharges.apronOnly)} that team salary does not
+                        {bonuses > 0 && `, with ${usd(bonuses)} of unlikely bonuses in it`}.
+                      </p>
+                    )}
+                  </div>
                 </div>
               </div>
             </Card>

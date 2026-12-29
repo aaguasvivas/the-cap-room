@@ -1,0 +1,306 @@
+{
+  "team": "CHA",
+  "teamName": "Charlotte Hornets",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 170732110
+  },
+  "exceptionsLeft": {
+    "nt-mle": 847026
+  },
+  "capCharges": {
+    "capHolds": 2449421,
+    "tradeExceptions": 65575410,
+    "largestTradeException": 40770520,
+    "apronOnly": 760173
+  },
+  "players": [
+    {
+      "playerId": "1629632",
+      "name": "Coby White",
+      "pos": "SG",
+      "age": 26,
+      "salary": {
+        "2026-27": 26811593,
+        "2027-28": 24666667,
+        "2028-29": 22521740
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629675",
+      "name": "Naz Reid",
+      "pos": "C",
+      "age": 27,
+      "salary": {
+        "2026-27": 23275862,
+        "2027-28": 25000000,
+        "2028-29": 26724138
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628960",
+      "name": "Grayson Allen",
+      "pos": "SG",
+      "age": 31,
+      "salary": {
+        "2026-27": 18125000,
+        "2027-28": 19375000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641706",
+      "name": "Brandon Miller",
+      "pos": "SF",
+      "age": 23,
+      "salary": {
+        "2026-27": 15104626
+      },
+      "contractType": "rookie-scale",
+      "unpricedYears": [
+        "2027-28",
+        "2028-29"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "203471",
+      "name": "Dennis Schröder",
+      "pos": "PG",
+      "age": 33,
+      "salary": {
+        "2026-27": 14809200,
+        "2027-28": 15514400
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629684",
+      "name": "Grant Williams",
+      "pos": "PF",
+      "age": 27,
+      "salary": {
+        "2026-27": 14265750
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1626220",
+      "name": "Royce O'Neale",
+      "pos": "SF",
+      "age": 33,
+      "salary": {
+        "2026-27": 10875000,
+        "2027-28": 11625000
+      },
+      "contractType": "standard",
+      "unlikelyBonus": 500000,
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642851",
+      "name": "Kon Knueppel",
+      "pos": "SF",
+      "age": 21,
+      "salary": {
+        "2026-27": 10516560,
+        "2027-28": 11017560,
+        "2028-29": 13937214
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642275",
+      "name": "Tidjane Salaun",
+      "pos": "PF",
+      "age": 21,
+      "salary": {
+        "2026-27": 8237880
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643419",
+      "name": "Hannes Steinbach",
+      "pos": "PF",
+      "age": 20,
+      "salary": {
+        "2026-27": 5227200,
+        "2027-28": 5488440,
+        "2028-29": 5750160
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643515",
+      "name": "Christian Anderson",
+      "pos": "PG",
+      "age": 20,
+      "salary": {
+        "2026-27": 4257480,
+        "2027-28": 4470240,
+        "2028-29": 4683120
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642862",
+      "name": "Liam McNeeley",
+      "pos": "SF",
+      "age": 21,
+      "salary": {
+        "2026-27": 2902080,
+        "2027-28": 3040320,
+        "2028-29": 5487778
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631217",
+      "name": "Moussa Diabate",
+      "pos": "C",
+      "age": 24,
+      "salary": {
+        "2026-27": 2461462
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642883",
+      "name": "Sion James",
+      "pos": "SG",
+      "age": 23,
+      "salary": {
+        "2026-27": 2411090,
+        "2027-28": 2525901,
+        "2028-29": 2735698
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641750",
+      "name": "Ryan Kalkbrenner",
+      "pos": "C",
+      "age": 24,
+      "salary": {
+        "2026-27": 2411090,
+        "2027-28": 2525901,
+        "2028-29": 2735698
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642265-dead",
+      "name": "Rob Dillingham",
+      "pos": "PG",
+      "age": 21,
+      "salary": {
+        "2026-27": 6889320
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642948-dead",
+      "name": "Ryan Nembhard",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 2150917
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643573",
+      "name": "Kylan Boswell",
+      "pos": "PG",
+      "age": 21,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1641790",
+      "name": "PJ Hall",
+      "pos": "C",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642369",
+      "name": "Michael Ajayi",
+      "pos": "PF",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

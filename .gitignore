@@ -30,6 +30,7 @@ yarn-error.log*
 
 # python (ETL)
 etl/.venv/
+etl/.cache/
 __pycache__/
 *.pyc
 

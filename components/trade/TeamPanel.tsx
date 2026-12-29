@@ -44,7 +44,7 @@ function PlayerRow({
             </Flag>
           )}
         </span>
-        <span className={`font-mono text-[11px] ${selected ? "text-bone/90" : "text-silver"}`}>{p.pos}</span>
+        <span className={`font-mono text-[11px] ${selected ? "text-bone/90" : "text-silver"}`}>{p.pos ?? "·"}</span>
         <span className="w-24 text-right font-mono text-[12px] tnum">{usd(salaryFor(p, "2026-27"))}</span>
       </button>
     </li>
@@ -190,7 +190,8 @@ export function TeamPanel({
             </div>
           ) : (
             <p className="mt-1 font-mono text-[10px] text-dim">
-              Pick ledger is seeded for SAC only in v1. Other teams trade players and cash here.
+              Scope: first-round picks are loaded for Sacramento only, as the worked example for the Stepien rule. Every
+              other team trades players and cash.
             </p>
           )}
         </div>

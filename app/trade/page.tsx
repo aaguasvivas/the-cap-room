@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { TradeClient } from "@/components/trade/TradeClient";
 import { PreloadApi } from "@/components/shell/PreloadApi";
+import { EMPTY_STATE } from "@/lib/tradeUrl";
 
 export const metadata = { title: "Trade Machine" };
 
@@ -17,8 +18,8 @@ export default async function TradePage({
   searchParams: Promise<{ a?: string; b?: string }>;
 }) {
   const sp = await searchParams;
-  const a = (sp.a ?? "SAC").toUpperCase();
-  const b = (sp.b ?? "LAL").toUpperCase();
+  const a = (sp.a ?? EMPTY_STATE.a).toUpperCase();
+  const b = (sp.b ?? EMPTY_STATE.b).toUpperCase();
   const teams = [a, b].filter((t) => CODE.test(t));
   const hrefs = [
     "/api/teams",

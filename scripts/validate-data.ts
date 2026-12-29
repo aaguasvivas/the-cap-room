@@ -6,21 +6,29 @@
  * 2. Every roster must re-sum, through the engine's cap math, to the exact
  *    published team total transcribed from the source. A single mistyped
  *    salary fails the build.
+ * 3. The trades on the home page must still get the verdict printed there, and
+ *    break the rule the text names.
  */
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
 import { computeCapSheet } from "../engine/capsheet";
-import type { Player } from "../engine/types";
+import { LEAGUE_YEAR } from "../engine/constants";
+import { validateTrade } from "../engine/tradeRules";
+import type { Player, TeamCapSheet, TeamPicks } from "../engine/types";
 import {
   MetaSchema,
   PicksFileSchema,
   RosterFileSchema,
   StatsFileSchema,
 } from "../lib/data/schemas";
+import { SCENARIOS } from "../lib/scenarios";
+import { parseTradeUrl, toProposal } from "../lib/tradeUrl";
 
 const root = path.join(__dirname, "..");
 const errors: string[] = [];
 let checked = 0;
+const capSheets: Record<string, TeamCapSheet> = {};
+const picks: Record<string, TeamPicks> = {};
 
 function fail(msg: string) {
   errors.push(msg);
@@ -38,7 +46,8 @@ for (const f of readdirSync(rosterDir).filter((f) => f.endsWith(".json") && !f.s
   }
   const file = parsed.data;
   if (`${file.team}.json` !== f) fail(`${f}: team code "${file.team}" doesn't match filename`);
-  const sheet = computeCapSheet(file.team, file.players as Player[]);
+  const sheet = computeCapSheet(file.team, file.players as Player[], LEAGUE_YEAR, file.exceptionsLeft, file.capCharges);
+  capSheets[file.team] = sheet;
   const published = file.publishedTotal["2026-27"];
   if (sheet.totalSalary !== published) {
     fail(
@@ -54,7 +63,21 @@ for (const f of readdirSync(picksDir).filter((f) => f.endsWith(".json") && !f.st
   const parsed = PicksFileSchema.safeParse(JSON.parse(readFileSync(path.join(picksDir, f), "utf8")));
   if (!parsed.success) {
     fail(`picks/${f}: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`);
+    continue;
   }
+  picks[parsed.data.team] = { team: parsed.data.team, firstRound: parsed.data.firstRound };
+}
+
+// Home-page trades
+for (const s of SCENARIOS) {
+  const url = new URL(s.url, "https://example.com");
+  const verdict = validateTrade(toProposal(parseTradeUrl(url.searchParams)), { capSheets, picks });
+  const got = verdict.legal ? "legal" : "illegal";
+  if (got !== s.verdict) {
+    fail(`scenario "${s.name}": the page says ${s.verdict}, the engine says ${got}`);
+  }
+  const hit = verdict.checks.some((c) => c.id === s.rule.id && c.team === s.rule.team && c.status === s.rule.status);
+  if (!hit) fail(`scenario "${s.name}": expected ${s.rule.team} ${s.rule.id} to be "${s.rule.status}"`);
 }
 
 // Meta
@@ -77,4 +100,4 @@ if (errors.length) {
   for (const e of errors) console.error(`  • ${e}`);
   process.exit(1);
 }
-console.log(`✓ Seed data valid: ${checked} files checked, every roster re-sums to its published total.`);
+console.log(`✓ Seed data valid: ${checked} files checked, every roster re-sums to its published total, every home-page trade keeps its verdict.`);

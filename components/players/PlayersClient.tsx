@@ -20,16 +20,20 @@ interface StatsResponse {
 
 const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
 
+/** Cards drawn at a time: "All teams" is over 500 players, too many to draw at once on a phone. */
+const PAGE_SIZE = 48;
+
 export function PlayersClient() {
   const params = useSearchParams();
   const players = useApi<PlayersResponse>("/api/players");
   const teams = useApi<TeamsResponse>("/api/teams");
   const stats = useApi<StatsResponse>("/api/stats");
 
-  const [team, setTeam] = useState((params.get("team") ?? "SAC").toUpperCase());
+  const [team, setTeam] = useState((params.get("team") ?? "ALL").toUpperCase());
   const [pos, setPos] = useState<string | null>(null);
   const [q, setQ] = useState(params.get("q") ?? "");
   const [compare, setCompare] = useState<string[]>([]);
+  const [shown, setShown] = useState(PAGE_SIZE);
 
   const statByName = useMemo(() => {
     const map = new Map<string, PlayerStatProfile>();
@@ -39,13 +43,6 @@ export function PlayersClient() {
 
   // Dead money is a cap charge, not a player you can evaluate or trade for.
   const people = useMemo(() => (players.data?.players ?? []).filter((p) => p.contractType !== "dead"), [players.data]);
-
-  // Teams whose rosters carry salary past 2026-27; derived from the data so it
-  // corrects itself when ORL and PHI out-years are seeded.
-  const outYearTeams = useMemo(
-    () => new Set(people.filter((p) => p.salary["2027-28"] !== undefined || p.salary["2028-29"] !== undefined).map((p) => p.team)),
-    [people],
-  );
 
   const list = useMemo(() => {
     let l = people;
@@ -90,7 +87,7 @@ export function PlayersClient() {
             onChange={(e) => setTeam(e.target.value)}
             className="w-56 max-w-full rounded-sm border border-graphite-line bg-graphite-panel px-2.5 py-1.5 text-sm font-medium text-bone hover:border-royal-soft"
           >
-            <option value="ALL">All seeded teams</option>
+            <option value="ALL">All teams</option>
             {(teams.data?.teams ?? []).map((t) => (
               <option key={t.team} value={t.team}>
                 {t.team} · {t.teamName}
@@ -160,7 +157,7 @@ export function PlayersClient() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-            {list.map((p) => (
+            {list.slice(0, shown).map((p) => (
               <PlayerCard
                 key={`${p.team}-${p.playerId}`}
                 player={p}
@@ -168,11 +165,15 @@ export function PlayersClient() {
                 compareIndex={compare.indexOf(p.playerId)}
                 onCompareToggle={() => toggleCompare(p.playerId)}
                 compareFull={compare.length >= 4}
-                outYearsSeeded={outYearTeams.has(p.team)}
               />
             ))}
             {list.length === 0 && (
               <p className="col-span-full py-8 text-center font-mono text-sm text-silver">No players match those filters.</p>
+            )}
+            {list.length > shown && (
+              <button type="button" onClick={() => setShown(shown + PAGE_SIZE)} className="btn btn-ghost col-span-full justify-self-center">
+                Show more ({shown} of {list.length})
+              </button>
             )}
           </div>
         )}

@@ -17,9 +17,11 @@ export const PlayerSchema = z
   .object({
     playerId: z.string().min(1),
     name: z.string().min(1),
-    pos: z.enum(["PG", "SG", "SF", "PF", "C"]),
+    pos: z.enum(["PG", "SG", "SF", "PF", "C"]).optional(),
     age: z.number().int().min(17).max(50),
     salary: SalarySchema,
+    /** Under contract, but the salary is not settled. A year is either priced or listed here, never both. */
+    unpricedYears: z.array(z.enum(["2027-28", "2028-29"])).min(1).optional(),
     contractType: z.enum(["standard", "two-way", "rookie-scale", "min", "dead"]),
     options: z
       .array(
@@ -30,9 +32,14 @@ export const PlayerSchema = z
       .array(z.enum(["no-trade", "recently-signed", "cannot-aggregate"]))
       .optional(),
     returnEligibleDate: z.string().optional(),
+    /** 2026-27 bonuses that count toward the aprons but not the cap. */
+    unlikelyBonus: z.number().int().positive().optional(),
     guaranteed: z.boolean(),
   })
-  .strict();
+  .strict()
+  .refine((p) => !p.unpricedYears?.some((y) => p.salary[y] !== undefined), {
+    message: "a year cannot be both priced and unpriced",
+  });
 
 export const RosterFileSchema = z
   .object({
@@ -48,10 +55,35 @@ export const RosterFileSchema = z
      * seeded figures don't sum to this exactly, so a typo can't ship.
      */
     publishedTotal: z.object({ "2026-27": z.number().int().nonnegative() }).strict(),
+    /** Dollars left of each exception the source lists for the team; 0 = used up. */
+    exceptionsLeft: z
+      .object({
+        "room-mle": z.number().int().nonnegative(),
+        "nt-mle": z.number().int().nonnegative(),
+        "tp-mle": z.number().int().nonnegative(),
+        bae: z.number().int().nonnegative(),
+      })
+      .partial()
+      .strict(),
+    /** What the source counts besides salaries, 2026-27. */
+    capCharges: z
+      .object({
+        capHolds: z.number().int().nonnegative(),
+        /** Unused trade exceptions, added together. */
+        tradeExceptions: z.number().int().nonnegative(),
+        largestTradeException: z.number().int().nonnegative(),
+        /** The source's apron total minus its salary total. */
+        apronOnly: z.number().int().nonnegative(),
+      })
+      .strict(),
     players: z.array(PlayerSchema).min(1),
   })
   .strict()
   .superRefine((file, ctx) => {
+    const bonuses = file.players.reduce((sum, p) => sum + (p.unlikelyBonus ?? 0), 0);
+    if (bonuses > file.capCharges.apronOnly) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "unlikely bonuses add up to more than apronOnly" });
+    }
     const seen = new Set<string>();
     for (const p of file.players) {
       if (seen.has(p.playerId)) {

@@ -1,0 +1,304 @@
+{
+  "team": "PHX",
+  "teamName": "Phoenix Suns",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 210309989
+  },
+  "exceptionsLeft": {
+    "tp-mle": 0
+  },
+  "capCharges": {
+    "capHolds": 25622106,
+    "tradeExceptions": 10514589,
+    "largestTradeException": 5000000,
+    "apronOnly": 2436001
+  },
+  "players": [
+    {
+      "playerId": "1626164",
+      "name": "Devin Booker",
+      "pos": "SG",
+      "age": 29,
+      "salary": {
+        "2026-27": 57078728,
+        "2027-28": 61015192
+      },
+      "contractType": "standard",
+      "unpricedYears": [
+        "2028-29"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627749",
+      "name": "Dejounte Murray",
+      "pos": "PG",
+      "age": 30,
+      "salary": {
+        "2026-27": 32785071,
+        "2027-28": 30751504
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "unlikelyBonus": 2436001,
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628970",
+      "name": "Miles Bridges",
+      "pos": "SF",
+      "age": 28,
+      "salary": {
+        "2026-27": 22826087
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628415",
+      "name": "Dillon Brooks",
+      "pos": "SF",
+      "age": 30,
+      "salary": {
+        "2026-27": 20992727,
+        "2027-28": 22530864,
+        "2028-29": 24333333
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631109",
+      "name": "Mark Williams",
+      "pos": "C",
+      "age": 24,
+      "salary": {
+        "2026-27": 11728395,
+        "2027-28": 12666667,
+        "2028-29": 13604938
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631221",
+      "name": "Collin Gillespie",
+      "pos": "PG",
+      "age": 27,
+      "salary": {
+        "2026-27": 10714286,
+        "2027-28": 11571429,
+        "2028-29": 12428571
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642863",
+      "name": "Khaman Maluach",
+      "pos": "C",
+      "age": 20,
+      "salary": {
+        "2026-27": 6316680,
+        "2027-28": 6617160,
+        "2028-29": 8436880
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628379",
+      "name": "Luke Kennard",
+      "pos": "SG",
+      "age": 30,
+      "salary": {
+        "2026-27": 6064000,
+        "2027-28": 6367200
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630692",
+      "name": "Jordan Goodwin",
+      "pos": "PG",
+      "age": 27,
+      "salary": {
+        "2026-27": 5864198,
+        "2027-28": 6333333,
+        "2028-29": 6802469
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643520",
+      "name": "Koa Peat",
+      "pos": "PF",
+      "age": 19,
+      "salary": {
+        "2026-27": 2926800,
+        "2027-28": 3073080,
+        "2028-29": 3219840
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642346",
+      "name": "Ryan Dunn",
+      "pos": "SF",
+      "age": 23,
+      "salary": {
+        "2026-27": 2784240,
+        "2027-28": 5025553
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631123",
+      "name": "Jamaree Bouyea",
+      "pos": "PG",
+      "age": 27,
+      "salary": {
+        "2026-27": 2584539
+      },
+      "contractType": "min",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642345",
+      "name": "Oso Ighodaro",
+      "pos": "PF",
+      "age": 24,
+      "salary": {
+        "2026-27": 2296271,
+        "2027-28": 2486995,
+        "2028-29": 8950618
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642853",
+      "name": "Rasheer Fleming",
+      "pos": "PF",
+      "age": 22,
+      "salary": {
+        "2026-27": 2150917,
+        "2027-28": 2525901,
+        "2028-29": 2735698
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "203078-dead",
+      "name": "Bradley Beal",
+      "pos": "SG",
+      "age": 33,
+      "salary": {
+        "2026-27": 19383009,
+        "2027-28": 19383009,
+        "2028-29": 19383010
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629642-dead",
+      "name": "Nassir Little",
+      "pos": "SF",
+      "age": 26,
+      "salary": {
+        "2026-27": 3107143,
+        "2027-28": 3107143,
+        "2028-29": 3107143
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630604-dead",
+      "name": "E.J. Liddell",
+      "pos": "PF",
+      "age": 25,
+      "salary": {
+        "2026-27": 706898
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641871",
+      "name": "Duop Reath",
+      "pos": "C",
+      "age": 30,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1630311",
+      "name": "Pat Spencer",
+      "pos": "PG",
+      "age": 30,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1631166",
+      "name": "Drew Timme",
+      "pos": "PF",
+      "age": 26,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

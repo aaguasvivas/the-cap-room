@@ -5,7 +5,7 @@ import { loadAllCapSheets, loadMeta, loadRoster } from "@/lib/data/load";
 /** The seeded league is fixed at build time, so this response is too. */
 export const dynamic = "force-static";
 
-/** GET /api/teams: every seeded team with its cap position. */
+/** GET /api/teams: every team with its cap position, in name order (the team menus use it as is). */
 export async function GET() {
   const sheets = loadAllCapSheets();
   const meta = loadMeta();
@@ -19,6 +19,6 @@ export async function GET() {
       standardCount: s.standardCount,
       twoWayCount: s.twoWayCount,
     }))
-    .sort((a, b) => b.totalSalary - a.totalSalary);
+    .sort((a, b) => a.teamName.localeCompare(b.teamName));
   return NextResponse.json({ leagueYear: meta.leagueYear, seedDate: meta.seedDate, teams });
 }

@@ -1,28 +1,38 @@
 {
   "team": "BKN",
   "teamName": "Brooklyn Nets",
-  "asOf": "2026-08-04",
-  "source": "docs/sources.md#brooklyn-nets",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
   "publishedTotal": {
-    "2026-27": 160324651
+    "2026-27": 164794850
+  },
+  "exceptionsLeft": {
+    "room-mle": 9366000
+  },
+  "capCharges": {
+    "capHolds": 0,
+    "tradeExceptions": 0,
+    "largestTradeException": 0,
+    "apronOnly": 4510173
   },
   "players": [
     {
-      "playerId": "1629008",
-      "name": "Michael Porter Jr.",
-      "pos": "SF",
-      "age": 28,
+      "playerId": "1629673",
+      "name": "Jordan Poole",
+      "pos": "SG",
+      "age": 27,
       "salary": {
-        "2026-27": 40806150
+        "2026-27": 34044642
       },
       "contractType": "standard",
+      "unlikelyBonus": 4250000,
       "guaranteed": true
     },
     {
       "playerId": "203944",
       "name": "Julius Randle",
       "pos": "PF",
-      "age": 32,
+      "age": 31,
       "salary": {
         "2026-27": 33333334,
         "2027-28": 35802468
@@ -34,20 +44,17 @@
           "type": "player"
         }
       ],
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "1629611",
-      "name": "Terance Mann",
-      "pos": "SG",
-      "age": 30,
+      "playerId": "1630530",
+      "name": "Trey Murphy III",
+      "pos": "SF",
+      "age": 26,
       "salary": {
-        "2026-27": 15500000,
-        "2027-28": 16000000
+        "2026-27": 27000000,
+        "2027-28": 29000000,
+        "2028-29": 31000000
       },
       "contractType": "standard",
       "guaranteed": true
@@ -56,7 +63,7 @@
       "playerId": "1630549",
       "name": "Day'Ron Sharpe",
       "pos": "C",
-      "age": 25,
+      "age": 24,
       "salary": {
         "2026-27": 10000000,
         "2027-28": 10000000
@@ -68,51 +75,34 @@
           "type": "team"
         }
       ],
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "bkn-wagner",
-      "name": "Moritz Wagner",
-      "pos": "C",
-      "age": 29,
-      "salary": {
-        "2026-27": 9268293
-      },
-      "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
-      "guaranteed": true
-    },
-    {
-      "playerId": "bkn-ellis",
+      "playerId": "1631165",
       "name": "Keon Ellis",
-      "pos": "SF",
-      "age": 27,
+      "pos": "SG",
+      "age": 26,
       "salary": {
         "2026-27": 9000000,
         "2027-28": 9000000
       },
       "contractType": "standard",
-      "options": [
-        {
-          "year": "2027-28",
-          "type": "player"
-        }
-      ],
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "bkn-brown",
+      "playerId": "1629021",
+      "name": "Moritz Wagner",
+      "pos": "C",
+      "age": 29,
+      "salary": {
+        "2026-27": 9000000,
+        "2027-28": 9450000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643414",
       "name": "Mikel Brown Jr.",
       "pos": "PG",
       "age": 20,
@@ -131,8 +121,8 @@
       "guaranteed": true
     },
     {
-      "playerId": "bkn-demin",
-      "name": "Egor Demin",
+      "playerId": "1642856",
+      "name": "Egor Dëmin",
       "pos": "PG",
       "age": 20,
       "salary": {
@@ -143,10 +133,6 @@
       "contractType": "rookie-scale",
       "options": [
         {
-          "year": "2027-28",
-          "type": "team"
-        },
-        {
           "year": "2028-29",
           "type": "team"
         }
@@ -154,7 +140,7 @@
       "guaranteed": true
     },
     {
-      "playerId": "bkn-clowney",
+      "playerId": "1641730",
       "name": "Noah Clowney",
       "pos": "PF",
       "age": 22,
@@ -165,10 +151,10 @@
       "guaranteed": true
     },
     {
-      "playerId": "bkn-minott",
+      "playerId": "1631169",
       "name": "Josh Minott",
       "pos": "SF",
-      "age": 24,
+      "age": 23,
       "salary": {
         "2026-27": 4500000,
         "2027-28": 4500000
@@ -180,15 +166,11 @@
           "type": "team"
         }
       ],
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "bkn-traore",
-      "name": "Nolan Traoré",
+      "playerId": "1642849",
+      "name": "Nolan Traore",
       "pos": "PG",
       "age": 20,
       "salary": {
@@ -199,10 +181,6 @@
       "contractType": "rookie-scale",
       "options": [
         {
-          "year": "2027-28",
-          "type": "team"
-        },
-        {
           "year": "2028-29",
           "type": "team"
         }
@@ -210,9 +188,9 @@
       "guaranteed": true
     },
     {
-      "playerId": "bkn-powell",
+      "playerId": "1642962",
       "name": "Drake Powell",
-      "pos": "SF",
+      "pos": "SG",
       "age": 21,
       "salary": {
         "2026-27": 3540600,
@@ -222,10 +200,6 @@
       "contractType": "rookie-scale",
       "options": [
         {
-          "year": "2027-28",
-          "type": "team"
-        },
-        {
           "year": "2028-29",
           "type": "team"
         }
@@ -233,9 +207,9 @@
       "guaranteed": true
     },
     {
-      "playerId": "bkn-saraf",
+      "playerId": "1642879",
       "name": "Ben Saraf",
-      "pos": "PG",
+      "pos": "SG",
       "age": 20,
       "salary": {
         "2026-27": 3028560,
@@ -245,10 +219,6 @@
       "contractType": "rookie-scale",
       "options": [
         {
-          "year": "2027-28",
-          "type": "team"
-        },
-        {
           "year": "2028-29",
           "type": "team"
         }
@@ -256,12 +226,13 @@
       "guaranteed": true
     },
     {
-      "playerId": "bkn-jefferson",
+      "playerId": "1643538",
       "name": "Joshua Jefferson",
       "pos": "PF",
-      "age": 23,
+      "age": 22,
       "salary": {
         "2026-27": 2969520,
+        "2027-28": 3118560,
         "2028-29": 3266880
       },
       "contractType": "rookie-scale",
@@ -274,7 +245,7 @@
       "guaranteed": true
     },
     {
-      "playerId": "bkn-wolf",
+      "playerId": "1642874",
       "name": "Danny Wolf",
       "pos": "PF",
       "age": 22,
@@ -286,10 +257,6 @@
       "contractType": "rookie-scale",
       "options": [
         {
-          "year": "2027-28",
-          "type": "team"
-        },
-        {
           "year": "2028-29",
           "type": "team"
         }
@@ -297,7 +264,18 @@
       "guaranteed": true
     },
     {
-      "playerId": "bkn-bilodeau",
+      "playerId": "1641761",
+      "name": "Grant Nelson",
+      "pos": "PF",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643548",
       "name": "Tyler Bilodeau",
       "pos": "PF",
       "age": 22,
@@ -308,9 +286,9 @@
       "guaranteed": false
     },
     {
-      "playerId": "bkn-cjohnson",
+      "playerId": "1643052",
       "name": "Chaney Johnson",
-      "pos": "PF",
+      "pos": "SF",
       "age": 24,
       "salary": {
         "2026-27": 678882

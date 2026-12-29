@@ -1,0 +1,269 @@
+{
+  "team": "WAS",
+  "teamName": "Washington Wizards",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 194462525
+  },
+  "exceptionsLeft": {
+    "nt-mle": 15044000
+  },
+  "capCharges": {
+    "capHolds": 48538225,
+    "tradeExceptions": 11969250,
+    "largestTradeException": 6000000,
+    "apronOnly": 0
+  },
+  "players": [
+    {
+      "playerId": "203076",
+      "name": "Anthony Davis",
+      "pos": "PF",
+      "age": 33,
+      "salary": {
+        "2026-27": 58456566,
+        "2027-28": 62786682
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629027",
+      "name": "Trae Young",
+      "pos": "PG",
+      "age": 28,
+      "salary": {
+        "2026-27": 49488300,
+        "2027-28": 50478066,
+        "2028-29": 54437130
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643407",
+      "name": "AJ Dybantsa",
+      "pos": "SF",
+      "age": 19,
+      "salary": {
+        "2026-27": 14748000,
+        "2027-28": 15537720
+      },
+      "contractType": "rookie-scale",
+      "unpricedYears": [
+        "2028-29"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642259",
+      "name": "Alex Sarr",
+      "pos": "C",
+      "age": 21,
+      "salary": {
+        "2026-27": 12370680,
+        "2027-28": 15611798
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641731",
+      "name": "Bilal Coulibaly",
+      "pos": "SF",
+      "age": 22,
+      "salary": {
+        "2026-27": 9240012
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642848",
+      "name": "Tre Johnson",
+      "pos": "SG",
+      "age": 20,
+      "salary": {
+        "2026-27": 8649600,
+        "2027-28": 9061680,
+        "2028-29": 11490211
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629028",
+      "name": "Deandre Ayton",
+      "pos": "C",
+      "age": 28,
+      "salary": {
+        "2026-27": 8104000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630544",
+      "name": "Tre Mann",
+      "pos": "PG",
+      "age": 25,
+      "salary": {
+        "2026-27": 8000000,
+        "2027-28": 8000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "203114",
+      "name": "Khris Middleton",
+      "pos": "SF",
+      "age": 35,
+      "salary": {
+        "2026-27": 5591122,
+        "2027-28": 5870678,
+        "2028-29": 6150234
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642267",
+      "name": "Bub Carrington",
+      "pos": "PG",
+      "age": 21,
+      "salary": {
+        "2026-27": 4900560,
+        "2027-28": 7257729
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642860",
+      "name": "Will Riley",
+      "pos": "SF",
+      "age": 20,
+      "salary": {
+        "2026-27": 3688320,
+        "2027-28": 3864000,
+        "2028-29": 6155352
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642273",
+      "name": "Kyshawn George",
+      "pos": "SG",
+      "age": 22,
+      "salary": {
+        "2026-27": 3108000,
+        "2027-28": 5435892
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641774",
+      "name": "Tristan Vukcevic",
+      "pos": "C",
+      "age": 23,
+      "salary": {
+        "2026-27": 3000000,
+        "2027-28": 3000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630551",
+      "name": "Justin Champagnie",
+      "pos": "SF",
+      "age": 25,
+      "salary": {
+        "2026-27": 2667944
+      },
+      "contractType": "standard",
+      "unpricedYears": [
+        "2027-28"
+      ],
+      "guaranteed": false
+    },
+    {
+      "playerId": "1630264",
+      "name": "Anthony Gill",
+      "pos": "PF",
+      "age": 34,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642578",
+      "name": "John Ukomadu",
+      "pos": "PF",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643590",
+      "name": "Felix Okpara",
+      "pos": "C",
+      "age": 22,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642364",
+      "name": "Jamir Watkins",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

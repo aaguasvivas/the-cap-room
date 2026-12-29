@@ -1,0 +1,261 @@
+{
+  "team": "DET",
+  "teamName": "Detroit Pistons",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 194498178
+  },
+  "exceptionsLeft": {
+    "nt-mle": 3720994
+  },
+  "capCharges": {
+    "capHolds": 9385116,
+    "tradeExceptions": 20198983,
+    "largestTradeException": 15000000,
+    "apronOnly": 0
+  },
+  "players": [
+    {
+      "playerId": "1630595",
+      "name": "Cade Cunningham",
+      "pos": "PG",
+      "age": 25,
+      "salary": {
+        "2026-27": 50105628,
+        "2027-28": 53817156,
+        "2028-29": 57528684
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631105",
+      "name": "Jalen Duren",
+      "pos": "C",
+      "age": 22,
+      "salary": {
+        "2026-27": 40160643,
+        "2027-28": 36947792,
+        "2028-29": 38955824
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628381",
+      "name": "John Collins",
+      "pos": "PF",
+      "age": 29,
+      "salary": {
+        "2026-27": 17000000,
+        "2027-28": 17000000,
+        "2028-29": 17000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629130",
+      "name": "Duncan Robinson",
+      "pos": "SF",
+      "age": 32,
+      "salary": {
+        "2026-27": 15992957,
+        "2027-28": 15151222
+      },
+      "contractType": "standard",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1630198",
+      "name": "Isaiah Joe",
+      "pos": "SG",
+      "age": 27,
+      "salary": {
+        "2026-27": 11323006,
+        "2027-28": 11323006
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641709",
+      "name": "Ausar Thompson",
+      "pos": "SF",
+      "age": 23,
+      "salary": {
+        "2026-27": 11117925,
+        "2027-28": 27724138
+      },
+      "contractType": "rookie-scale",
+      "unpricedYears": [
+        "2028-29"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628989",
+      "name": "Kevin Huerter",
+      "pos": "SG",
+      "age": 28,
+      "salary": {
+        "2026-27": 9507042,
+        "2027-28": 8746479,
+        "2028-29": 8746479
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641842",
+      "name": "Ronald Holland II",
+      "pos": "SF",
+      "age": 21,
+      "salary": {
+        "2026-27": 9069600,
+        "2027-28": 11491183
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630194",
+      "name": "Paul Reed",
+      "pos": "C",
+      "age": 27,
+      "salary": {
+        "2026-27": 5602689
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643536",
+      "name": "Ebuka Okorie",
+      "pos": "PG",
+      "age": 19,
+      "salary": {
+        "2026-27": 4481280,
+        "2027-28": 4705440,
+        "2028-29": 4929360
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642450",
+      "name": "Daniss Jenkins",
+      "pos": "PG",
+      "age": 25,
+      "salary": {
+        "2026-27": 4000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629750",
+      "name": "Javonte Green",
+      "pos": "SG",
+      "age": 33,
+      "salary": {
+        "2026-27": 3943679
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627752",
+      "name": "Taurean Prince",
+      "pos": "PF",
+      "age": 32,
+      "salary": {
+        "2026-27": 3815861
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642449",
+      "name": "Tolu Smith",
+      "pos": "PF",
+      "age": 26,
+      "salary": {
+        "2026-27": 2411090
+      },
+      "contractType": "min",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642404",
+      "name": "Chaz Lanier",
+      "pos": "SG",
+      "age": 24,
+      "salary": {
+        "2026-27": 2150917,
+        "2027-28": 2525901,
+        "2028-29": 2735698
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "203914-dead",
+      "name": "Gary Harris",
+      "pos": "SG",
+      "age": 32,
+      "salary": {
+        "2026-27": 3815861
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641989",
+      "name": "Elijah Harkless",
+      "pos": "SG",
+      "age": 26,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642391",
+      "name": "Ugonna Onyenso",
+      "pos": "C",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

@@ -97,7 +97,7 @@ export function AppShell({ meta, children }: { meta: Meta; children: React.React
             </a>
           </p>
           <p>
-            Unofficial demo. Not affiliated with the Sacramento Kings or the NBA. Data as of {meta.seedDate}.
+            Unofficial demo. Not affiliated with the NBA or any team. Data as of {meta.seedDate}.
           </p>
         </div>
       </footer>

@@ -1,0 +1,287 @@
+{
+  "team": "ATL",
+  "teamName": "Atlanta Hawks",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 198473650
+  },
+  "exceptionsLeft": {
+    "nt-mle": 944000,
+    "bae": 5477000
+  },
+  "capCharges": {
+    "capHolds": 9535056,
+    "tradeExceptions": 8026712,
+    "largestTradeException": 2349578,
+    "apronOnly": 1392524
+  },
+  "players": [
+    {
+      "playerId": "1630552",
+      "name": "Jalen Johnson",
+      "pos": "SF",
+      "age": 24,
+      "salary": {
+        "2026-27": 30000000,
+        "2027-28": 30000000,
+        "2028-29": 30000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630700",
+      "name": "Dyson Daniels",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 25000000,
+        "2027-28": 25000000,
+        "2028-29": 25000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203468",
+      "name": "CJ McCollum",
+      "pos": "SG",
+      "age": 35,
+      "salary": {
+        "2026-27": 21000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629652",
+      "name": "Luguentz Dort",
+      "pos": "SF",
+      "age": 27,
+      "salary": {
+        "2026-27": 17722222
+      },
+      "contractType": "standard",
+      "unlikelyBonus": 1000000,
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630168",
+      "name": "Onyeka Okongwu",
+      "pos": "C",
+      "age": 25,
+      "salary": {
+        "2026-27": 16120000,
+        "2027-28": 16880000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629638",
+      "name": "Nickeil Alexander-Walker",
+      "pos": "SG",
+      "age": 28,
+      "salary": {
+        "2026-27": 14403710,
+        "2027-28": 15161800,
+        "2028-29": 15919890
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627827",
+      "name": "Dorian Finney-Smith",
+      "pos": "PF",
+      "age": 33,
+      "salary": {
+        "2026-27": 14196974,
+        "2027-28": 13335000,
+        "2028-29": 13335000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629111",
+      "name": "Jock Landale",
+      "pos": "C",
+      "age": 30,
+      "salary": {
+        "2026-27": 14100000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630557",
+      "name": "Corey Kispert",
+      "pos": "SF",
+      "age": 27,
+      "salary": {
+        "2026-27": 13975000,
+        "2027-28": 13050000
+      },
+      "contractType": "standard",
+      "unpricedYears": [
+        "2028-29"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630598",
+      "name": "Aaron Wiggins",
+      "pos": "SG",
+      "age": 27,
+      "salary": {
+        "2026-27": 8831776,
+        "2027-28": 7990655
+      },
+      "contractType": "standard",
+      "unpricedYears": [
+        "2028-29"
+      ],
+      "unlikelyBonus": 392524,
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643412",
+      "name": "Kingston Flemings",
+      "pos": "PG",
+      "age": 19,
+      "salary": {
+        "2026-27": 7348680,
+        "2027-28": 7716240,
+        "2028-29": 8083680
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642854",
+      "name": "Asa Newell",
+      "pos": "PF",
+      "age": 21,
+      "salary": {
+        "2026-27": 3399880,
+        "2027-28": 3560880,
+        "2028-29": 6042814
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643544",
+      "name": "Zuby Ejiofor",
+      "pos": "PF",
+      "age": 22,
+      "salary": {
+        "2026-27": 3453360,
+        "2027-28": 3626280,
+        "2028-29": 3798360
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631243",
+      "name": "Mouhamed Gueye",
+      "pos": "PF",
+      "age": 23,
+      "salary": {
+        "2026-27": 2406205
+      },
+      "contractType": "standard",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643539",
+      "name": "Henri Veesaar",
+      "pos": "C",
+      "age": 22,
+      "salary": {
+        "2026-27": 1357763,
+        "2027-28": 2294371,
+        "2028-29": 2694363
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642269-dead",
+      "name": "Devin Carter",
+      "pos": "PG",
+      "age": 24,
+      "salary": {
+        "2026-27": 5158080
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630592",
+      "name": "Jalen Wilson",
+      "pos": "PF",
+      "age": 25,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642484",
+      "name": "RayJ Dennis",
+      "pos": "PG",
+      "age": 25,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643572",
+      "name": "Rafael Castro",
+      "pos": "C",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

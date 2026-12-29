@@ -1,10 +1,19 @@
 {
   "team": "LAL",
   "teamName": "Los Angeles Lakers",
-  "asOf": "2026-08-04",
-  "source": "docs/sources.md#los-angeles-lakers",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
   "publishedTotal": {
     "2026-27": 200897322
+  },
+  "exceptionsLeft": {
+    "room-mle": 0
+  },
+  "capCharges": {
+    "capHolds": 0,
+    "tradeExceptions": 0,
+    "largestTradeException": 0,
+    "apronOnly": 0
   },
   "players": [
     {
@@ -33,18 +42,14 @@
       "age": 28,
       "salary": {
         "2026-27": 41240250,
-        "2027-28": 44539470,
-        "2028-29": 47838690
+        "2027-28": 42954030,
+        "2028-29": 46253250
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "lal-kessler",
+      "playerId": "1631117",
       "name": "Walker Kessler",
       "pos": "C",
       "age": 25,
@@ -54,10 +59,6 @@
         "2028-29": 33119703
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
@@ -71,14 +72,10 @@
         "2028-29": 15348837
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "lal-mamukelashvili",
+      "playerId": "1630572",
       "name": "Sandro Mamukelashvili",
       "pos": "C",
       "age": 27,
@@ -88,10 +85,6 @@
         "2028-29": 13000000
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
@@ -115,8 +108,8 @@
     {
       "playerId": "1629012",
       "name": "Collin Sexton",
-      "pos": "PG",
-      "age": 28,
+      "pos": "SG",
+      "age": 27,
       "salary": {
         "2026-27": 9366000,
         "2027-28": 9834300
@@ -128,25 +121,10 @@
           "type": "player"
         }
       ],
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "lal-laravia",
-      "name": "Jake LaRavia",
-      "pos": "PF",
-      "age": 25,
-      "salary": {
-        "2026-27": 6000000
-      },
-      "contractType": "standard",
-      "guaranteed": true
-    },
-    {
-      "playerId": "lal-hardy",
+      "playerId": "1630702",
       "name": "Jaden Hardy",
       "pos": "SG",
       "age": 24,
@@ -164,31 +142,24 @@
       "guaranteed": true
     },
     {
-      "playerId": "lal-knecht",
-      "name": "Dalton Knecht",
-      "pos": "SF",
-      "age": 25,
+      "playerId": "1631222",
+      "name": "Jake LaRavia",
+      "pos": "PF",
+      "age": 24,
       "salary": {
-        "2026-27": 4201080,
-        "2027-28": 6452860
+        "2026-27": 6000000
       },
-      "contractType": "rookie-scale",
-      "options": [
-        {
-          "year": "2027-28",
-          "type": "team"
-        }
-      ],
+      "contractType": "standard",
       "guaranteed": true
     },
     {
-      "playerId": "lal-carr",
+      "playerId": "1643418",
       "name": "Cameron Carr",
       "pos": "SG",
-      "age": 22,
+      "age": 21,
       "salary": {
         "2026-27": 3315360,
-        "2027-28": 3481080,
+        "2027-28": 3480960,
         "2028-29": 3646800
       },
       "contractType": "rookie-scale",
@@ -201,22 +172,18 @@
       "guaranteed": true
     },
     {
-      "playerId": "bkn-zwilliams",
-      "name": "Ziaire Williams",
-      "pos": "SF",
-      "age": 25,
+      "playerId": "1626172",
+      "name": "Kevon Looney",
+      "pos": "C",
+      "age": 30,
       "salary": {
         "2026-27": 2449421
       },
-      "contractType": "min",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
+      "contractType": "standard",
       "guaranteed": true
     },
     {
-      "playerId": "lal-thybulle",
+      "playerId": "1629680",
       "name": "Matisse Thybulle",
       "pos": "SG",
       "age": 29,
@@ -224,31 +191,23 @@
         "2026-27": 2449421
       },
       "contractType": "min",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "lal-looney",
-      "name": "Kevon Looney",
-      "pos": "C",
-      "age": 30,
+      "playerId": "1630533",
+      "name": "Ziaire Williams",
+      "pos": "SF",
+      "age": 25,
       "salary": {
         "2026-27": 2449421
       },
       "contractType": "min",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "lal-bronny",
+      "playerId": "1642355",
       "name": "Bronny James",
-      "pos": "PG",
+      "pos": "SG",
       "age": 22,
       "salary": {
         "2026-27": 2296271,
@@ -261,10 +220,10 @@
           "type": "team"
         }
       ],
-      "guaranteed": false
+      "guaranteed": true
     },
     {
-      "playerId": "lal-thiero",
+      "playerId": "1642876",
       "name": "Adou Thiero",
       "pos": "SF",
       "age": 22,
@@ -282,10 +241,21 @@
       "guaranteed": true
     },
     {
-      "playerId": "lal-okereke",
-      "name": "AK Okereke",
+      "playerId": "1642261-dead",
+      "name": "Dalton Knecht",
       "pos": "SF",
-      "age": 23,
+      "age": 25,
+      "salary": {
+        "2026-27": 4201080
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643721",
+      "name": "Carson Cooper",
+      "pos": "PF",
+      "age": 22,
       "salary": {
         "2026-27": 678882
       },
@@ -293,9 +263,9 @@
       "guaranteed": false
     },
     {
-      "playerId": "lal-manon",
-      "name": "Chris Mañon",
-      "pos": "SG",
+      "playerId": "1641751",
+      "name": "Arthur Kaluma",
+      "pos": "PF",
       "age": 24,
       "salary": {
         "2026-27": 678882
@@ -304,9 +274,9 @@
       "guaranteed": false
     },
     {
-      "playerId": "lal-kaluma",
-      "name": "Arthur Kaluma",
-      "pos": "PF",
+      "playerId": "1643024",
+      "name": "Chris Mañon",
+      "pos": "SG",
       "age": 24,
       "salary": {
         "2026-27": 678882

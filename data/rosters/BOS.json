@@ -1,0 +1,254 @@
+{
+  "team": "BOS",
+  "teamName": "Boston Celtics",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 198722406
+  },
+  "exceptionsLeft": {
+    "nt-mle": 0,
+    "bae": 5477000
+  },
+  "capCharges": {
+    "capHolds": 9269074,
+    "tradeExceptions": 37852737,
+    "largestTradeException": 27678571,
+    "apronOnly": 0
+  },
+  "players": [
+    {
+      "playerId": "1628369",
+      "name": "Jayson Tatum",
+      "pos": "SF",
+      "age": 28,
+      "salary": {
+        "2026-27": 58456566,
+        "2027-28": 62786682,
+        "2028-29": 67116798
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "202331",
+      "name": "Paul George",
+      "pos": "SF",
+      "age": 36,
+      "salary": {
+        "2026-27": 54126380,
+        "2027-28": 56586670
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628401",
+      "name": "Derrick White",
+      "pos": "SG",
+      "age": 32,
+      "salary": {
+        "2026-27": 30348000,
+        "2027-28": 32596000,
+        "2028-29": 34844000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629011",
+      "name": "Mitchell Robinson",
+      "pos": "C",
+      "age": 28,
+      "salary": {
+        "2026-27": 15044000,
+        "2027-28": 15796200,
+        "2028-29": 16548400
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630573",
+      "name": "Sam Hauser",
+      "pos": "SF",
+      "age": 28,
+      "salary": {
+        "2026-27": 10848215,
+        "2027-28": 11651785,
+        "2028-29": 12455356
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630202",
+      "name": "Payton Pritchard",
+      "pos": "PG",
+      "age": 28,
+      "salary": {
+        "2026-27": 7767857,
+        "2027-28": 8303571,
+        "2028-29": 21228200
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631199",
+      "name": "Ron Harper Jr.",
+      "pos": "SF",
+      "age": 26,
+      "salary": {
+        "2026-27": 3150752,
+        "2027-28": 3308290,
+        "2028-29": 3465828
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643416",
+      "name": "Chris Cenac Jr.",
+      "pos": "PF",
+      "age": 19,
+      "salary": {
+        "2026-27": 2988120,
+        "2027-28": 3137640,
+        "2028-29": 3287400
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642864",
+      "name": "Hugo González",
+      "pos": "SF",
+      "age": 20,
+      "salary": {
+        "2026-27": 2923560,
+        "2027-28": 3062640,
+        "2028-29": 5528065
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630568",
+      "name": "Luka Garza",
+      "pos": "C",
+      "age": 27,
+      "salary": {
+        "2026-27": 2801346
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631248",
+      "name": "Baylor Scheierman",
+      "pos": "SG",
+      "age": 26,
+      "salary": {
+        "2026-27": 2744040,
+        "2027-28": 4952992
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629674",
+      "name": "Neemias Queta",
+      "pos": "C",
+      "age": 27,
+      "salary": {
+        "2026-27": 2667944,
+        "2027-28": 12500000,
+        "2028-29": 13500000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "201144",
+      "name": "Mike Conley",
+      "pos": "PG",
+      "age": 39,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641775",
+      "name": "Jordan Walsh",
+      "pos": "PF",
+      "age": 22,
+      "salary": {
+        "2026-27": 2406205,
+        "2027-28": 5000000,
+        "2028-29": 5250000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641759",
+      "name": "Dillon Mitchell",
+      "pos": "SF",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642269",
+      "name": "Devin Carter",
+      "pos": "PG",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642873",
+      "name": "Amari Williams",
+      "pos": "PF",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

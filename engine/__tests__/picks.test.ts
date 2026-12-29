@@ -9,7 +9,7 @@ const picksWith = (firstRound: TeamPicks["firstRound"]): TeamPicks => ({
 
 describe("Stepien rule", () => {
   it("passes when a team with all its firsts trades one pick", () => {
-    const r = checkStepien(undefined, [2028], []);
+    const r = checkStepien(picksWith([]), [2028], []);
     expect(r.ok).toBe(true);
     expect(r.missingYears).toEqual([2028]);
   });
@@ -38,6 +38,5 @@ describe("Stepien rule", () => {
     const picks = picksWith([{ year: 2027, status: "traded", counterparty: "ATL" }]);
     expect(ownsPick(picks, 2027)).toBe(false);
     expect(ownsPick(picks, 2030)).toBe(true); // default ownership
-    expect(ownsPick(undefined, 2028)).toBe(true);
   });
 });

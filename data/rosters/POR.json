@@ -1,0 +1,275 @@
+{
+  "team": "POR",
+  "teamName": "Portland Trail Blazers",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 193613803
+  },
+  "exceptionsLeft": {
+    "nt-mle": 15044000,
+    "bae": 5477000
+  },
+  "capCharges": {
+    "capHolds": 11454190,
+    "tradeExceptions": 3132000,
+    "largestTradeException": 3132000,
+    "apronOnly": 0
+  },
+  "players": [
+    {
+      "playerId": "1629630",
+      "name": "Ja Morant",
+      "pos": "PG",
+      "age": 27,
+      "salary": {
+        "2026-27": 42166510,
+        "2027-28": 44886930
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "201950",
+      "name": "Jrue Holiday",
+      "pos": "PG",
+      "age": 36,
+      "salary": {
+        "2026-27": 34800000,
+        "2027-28": 37200000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631101",
+      "name": "Shaedon Sharpe",
+      "pos": "SG",
+      "age": 23,
+      "salary": {
+        "2026-27": 20089287,
+        "2027-28": 21696429,
+        "2028-29": 23303571
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641739",
+      "name": "Toumani Camara",
+      "pos": "PF",
+      "age": 26,
+      "salary": {
+        "2026-27": 18080358,
+        "2027-28": 19526786,
+        "2028-29": 20973214
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629057",
+      "name": "Robert Williams III",
+      "pos": "C",
+      "age": 29,
+      "salary": {
+        "2026-27": 14000000,
+        "2027-28": 14500000,
+        "2028-29": 15000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630703",
+      "name": "Scoot Henderson",
+      "pos": "PG",
+      "age": 22,
+      "salary": {
+        "2026-27": 13585523
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203081",
+      "name": "Damian Lillard",
+      "pos": "PG",
+      "age": 36,
+      "salary": {
+        "2026-27": 13398800,
+        "2027-28": 14104000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "tradeRestrictions": [
+        "no-trade"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630166",
+      "name": "Deni Avdija",
+      "pos": "SF",
+      "age": 25,
+      "salary": {
+        "2026-27": 13125000,
+        "2027-28": 11875000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642270",
+      "name": "Donovan Clingan",
+      "pos": "C",
+      "age": 22,
+      "salary": {
+        "2026-27": 7519920,
+        "2027-28": 9550298
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642905",
+      "name": "Yang Hansen",
+      "pos": "C",
+      "age": 21,
+      "salary": {
+        "2026-27": 4643520,
+        "2027-28": 4864920,
+        "2028-29": 7462788
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630695",
+      "name": "Micah Potter",
+      "pos": "C",
+      "age": 28,
+      "salary": {
+        "2026-27": 2801346
+      },
+      "contractType": "min",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1630249",
+      "name": "Vít Krejčí",
+      "pos": "PG",
+      "age": 26,
+      "salary": {
+        "2026-27": 2667944,
+        "2027-28": 3005085
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631321",
+      "name": "Sidy Cissoko",
+      "pos": "SF",
+      "age": 22,
+      "salary": {
+        "2026-27": 2497812
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642382",
+      "name": "Branden Carlson",
+      "pos": "C",
+      "age": 27,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629018",
+      "name": "Gary Trent Jr.",
+      "pos": "SG",
+      "age": 27,
+      "salary": {
+        "2026-27": 1520330
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629712-dead",
+      "name": "Didi Louzada",
+      "pos": "SF",
+      "age": 27,
+      "salary": {
+        "2026-27": 268032,
+        "2027-28": 268031
+      },
+      "contractType": "dead",
+      "unpricedYears": [
+        "2028-29"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643257",
+      "name": "Jayson Kent",
+      "pos": "SF",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642910",
+      "name": "John Tonje",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642959",
+      "name": "Chris Youngblood",
+      "pos": "SG",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

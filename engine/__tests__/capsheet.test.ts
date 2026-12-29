@@ -43,6 +43,17 @@ describe("cap sheet totals", () => {
     expect(by["2027-28"]).toBe(31_500_000);
     expect(by["2028-29"]).toBe(22_000_000);
   });
+
+  it("names a player whose later salary is not settled instead of counting him as $0", () => {
+    const sheet = computeCapSheet("SAC", [
+      mkPlayer({ salary: 20_000_000, salary27: 21_000_000 }),
+      { ...mkPlayer({ name: "Max Later", salary: 50_000_000 }), unpricedYears: ["2027-28"] },
+    ]);
+    const next = sheet.multiYear.find((m) => m.year === "2027-28");
+    expect(next?.committed).toBe(21_000_000);
+    expect(next?.countedPlayers).toBe(1);
+    expect(next?.unpriced).toEqual(["Max Later"]);
+  });
 });
 
 describe("apron classification at exact boundaries (a team AT a line has not crossed it)", () => {
@@ -98,5 +109,36 @@ describe("exception availability follows apron status", () => {
 
   it("gives a second-apron team no exceptions at all", () => {
     expect(availableIds(225_000_000)).toEqual([]);
+  });
+
+  it("shows what is left of an exception when the seed says how much was used", () => {
+    const sheet = computeCapSheet("SAC", [mkPlayer({ salary: 180_000_000 })], "2026-27", {
+      "nt-mle": 4_694_000,
+      bae: 0,
+    });
+    const by = Object.fromEntries(sheet.exceptions.map((e) => [e.id, e]));
+    expect(by["nt-mle"]).toMatchObject({ available: true, amount: 4_694_000 });
+    expect(by["nt-mle"]?.reason).toContain("$15,044,000");
+    expect(by["bae"]).toMatchObject({ available: false });
+    expect(by["bae"]?.reason).toContain("Used");
+  });
+
+  it("follows the seed over the salary level: a team under the cap can still hold the NT-MLE", () => {
+    const sheet = computeCapSheet("MEM", [mkPlayer({ salary: 161_000_000 })], "2026-27", { "nt-mle": 4_694_000 });
+    expect(sheet.exceptions.filter((e) => e.available).map((e) => e.id)).toEqual(["nt-mle"]);
+  });
+
+  it("counts apron-only charges toward the two aprons and no other line", () => {
+    const sheet = computeCapSheet("TOR", [mkPlayer({ salary: 208_000_000 })], "2026-27", undefined, {
+      capHolds: 0,
+      tradeExceptions: 0,
+      largestTradeException: 0,
+      apronOnly: 2_000_000,
+    });
+    const gap = (key: string) => sheet.distances.find((d) => d.key === key)?.distance;
+    expect(sheet.status).toBe("first-apron");
+    expect(gap("apron1")).toBe(FIRST_APRON - 210_000_000);
+    expect(gap("apron2")).toBe(SECOND_APRON - 210_000_000);
+    expect(gap("tax")).toBe(LUXURY_TAX - 208_000_000);
   });
 });

@@ -11,16 +11,16 @@ export interface BoardTeam {
 }
 
 /**
- * The league board: every seeded team's salary on one shared scale, with the
+ * The league board: every team's salary on one shared scale, with the
  * five CBA lines drawn straight across and the tax/apron territory shaded.
  * The first three seconds of the demo say "cap tool" before a word is read.
  *
- * Columns on wide screens; on narrower ones the same chart turns sideways
- * into rows, so nothing is cropped or needs a horizontal scroll.
+ * Columns on wide screens, with each salary set inside its bar so 30 of them
+ * never collide; below that width the same chart turns sideways into rows, so
+ * nothing is cropped or needs a horizontal scroll.
  */
 const MIN = 130_000_000;
 const MAX = 235_000_000;
-const HOME = "SAC";
 
 const LINE = Object.fromEntries(CAP_LINES.map((l) => [l.key, l.amount])) as Record<
   (typeof CAP_LINES)[number]["key"],
@@ -54,25 +54,25 @@ export function LeagueBoard({ teams, asOf }: { teams: BoardTeam[]; asOf: string 
   return (
     <figure>
       <figcaption className="sr-only">
-        2026-27 team salary for {teams.length} seeded teams against the salary floor, cap, luxury tax and both aprons.
+        2026-27 team salary for {teams.length} teams against the salary floor, cap, luxury tax and both aprons.
         Each team links to its cap sheet.
       </figcaption>
-      <div className="hidden lg:block">
+      <div className="hidden xl:block">
         <Columns teams={teams} />
       </div>
-      <div className="lg:hidden">
+      <div className="xl:hidden">
         <Rows teams={teams} />
       </div>
       <p className="mt-3 font-mono text-[10px] text-dim">
-        ⌇ scale {usdM(MIN)} to {usdM(MAX)} · ◆ SAC is the home desk · tap a team for its cap sheet · data as of {asOf}
+        ⌇ scale {usdM(MIN)} to {usdM(MAX)} · tap a team for its cap sheet · data as of {asOf}
       </p>
     </figure>
   );
 }
 
 function Columns({ teams }: { teams: BoardTeam[] }) {
-  const W = 760;
-  const H = 316;
+  const W = 1000;
+  const H = 380;
   const TOP = 22;
   const BOTTOM = 30;
   const LEFT = 8;
@@ -82,7 +82,7 @@ function Columns({ teams }: { teams: BoardTeam[] }) {
   const yFor = (v: number) => TOP + plotH - frac(v) * plotH;
   const yBase = yFor(MIN);
   const slot = plotW / teams.length;
-  const colW = Math.min(46, slot * 0.55);
+  const colW = Math.min(46, slot * 0.72);
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
@@ -96,10 +96,6 @@ function Columns({ teams }: { teams: BoardTeam[] }) {
           <rect width="7" height="7" fill="rgba(239,91,91,0.04)" />
           <line x1="0" y1="0" x2="0" y2="7" stroke="rgba(239,91,91,0.16)" strokeWidth="1.2" />
         </pattern>
-        <linearGradient id="board-fill-home" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#4B2A75" />
-          <stop offset="1" stopColor="#9673D0" />
-        </linearGradient>
       </defs>
 
       {ZONES.map((z) => (
@@ -131,7 +127,6 @@ function Columns({ teams }: { teams: BoardTeam[] }) {
       {teams.map((t, i) => {
         const x = LEFT + slot * i + (slot - colW) / 2;
         const yTop = yFor(t.total);
-        const home = t.team === HOME;
         return (
           <Link
             key={t.team}
@@ -145,12 +140,10 @@ function Columns({ teams }: { teams: BoardTeam[] }) {
               width={colW}
               height={yBase - yTop}
               rx={3}
-              fill={home ? "url(#board-fill-home)" : "url(#board-fill)"}
-              stroke={home ? "#B39BDF" : "transparent"}
-              strokeWidth={home ? 1.5 : 0}
+              fill="url(#board-fill)"
               style={{
                 transformOrigin: `${x + colW / 2}px ${yBase}px`,
-                animation: `thermo-rise 800ms cubic-bezier(.2,.7,.2,1) ${i * 60}ms both`,
+                animation: `thermo-rise 800ms cubic-bezier(.2,.7,.2,1) ${i * 20}ms both`,
               }}
               className="transition-[filter] group-hover:brightness-125"
             />
@@ -160,22 +153,17 @@ function Columns({ teams }: { teams: BoardTeam[] }) {
               x={x + colW / 2}
               y={yBase + 17}
               textAnchor="middle"
-              fontSize={11}
-              className={`font-mono ${home ? "fill-royal-ink" : "fill-silver"} group-hover:fill-bone`}
+              fontSize={10.5}
+              className="fill-silver font-mono group-hover:fill-bone"
             >
-              {home ? "◆ SAC" : t.team}
+              {t.team}
             </text>
-            {/* Halo keeps the figure legible when it lands on a line */}
             <text
-              x={x + colW / 2}
-              y={yTop - 7}
-              textAnchor="middle"
-              fontSize={11.5}
+              transform={`translate(${x + colW / 2} ${yTop + 8}) rotate(-90)`}
+              textAnchor="end"
+              dominantBaseline="central"
+              fontSize={13}
               fontWeight={600}
-              stroke="#1E1D22"
-              strokeWidth={4}
-              strokeLinejoin="round"
-              paintOrder="stroke"
               className="tnum fill-bone font-display"
             >
               {usdM(t.total)}
@@ -235,37 +223,29 @@ function Rows({ teams }: { teams: BoardTeam[] }) {
         ))}
       </div>
 
-      {teams.map((t, i) => {
-        const home = t.team === HOME;
-        return (
-          <Link
-            key={t.team}
-            href={`/cap?team=${t.team}`}
-            aria-label={linkLabel(t)}
-            className="group col-span-3 col-start-1 grid grid-cols-subgrid items-center py-[5px]"
-            style={{ gridRow: i + 2 }}
-          >
-            <span className={`font-mono text-[11px] ${home ? "text-royal-ink" : "text-silver"} group-hover:text-bone`}>
-              {home ? "◆ SAC" : t.team}
-            </span>
-            <span className="relative z-10 h-4">
-              <span
-                className="absolute inset-y-0 left-0 rounded-r-[3px] group-hover:brightness-125"
-                style={{
-                  width: pct(t.total),
-                  background: home
-                    ? "linear-gradient(90deg, #4B2A75, #9673D0)"
-                    : "linear-gradient(90deg, #3D2462, #6E48A6)",
-                  boxShadow: home ? "inset 0 0 0 1px #B39BDF" : undefined,
-                  transformOrigin: "left",
-                  animation: `bar-grow 700ms cubic-bezier(.2,.7,.2,1) ${i * 50}ms both`,
-                }}
-              />
-            </span>
-            <span className="tnum text-right font-display text-[13px] font-semibold text-bone">{usdM(t.total)}</span>
-          </Link>
-        );
-      })}
+      {teams.map((t, i) => (
+        <Link
+          key={t.team}
+          href={`/cap?team=${t.team}`}
+          aria-label={linkLabel(t)}
+          className="group col-span-3 col-start-1 grid grid-cols-subgrid items-center py-[5px]"
+          style={{ gridRow: i + 2 }}
+        >
+          <span className="font-mono text-[11px] text-silver group-hover:text-bone">{t.team}</span>
+          <span className="relative z-10 h-4">
+            <span
+              className="absolute inset-y-0 left-0 rounded-r-[3px] group-hover:brightness-125"
+              style={{
+                width: pct(t.total),
+                background: "linear-gradient(90deg, #3D2462, #6E48A6)",
+                transformOrigin: "left",
+                animation: `bar-grow 700ms cubic-bezier(.2,.7,.2,1) ${i * 20}ms both`,
+              }}
+            />
+          </span>
+          <span className="tnum text-right font-display text-[13px] font-semibold text-bone">{usdM(t.total)}</span>
+        </Link>
+      ))}
     </div>
   );
 }

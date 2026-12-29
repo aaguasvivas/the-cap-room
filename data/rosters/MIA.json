@@ -1,0 +1,265 @@
+{
+  "team": "MIA",
+  "teamName": "Miami Heat",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 206189256
+  },
+  "exceptionsLeft": {
+    "nt-mle": 3379000,
+    "bae": 5477000
+  },
+  "capCharges": {
+    "capHolds": 11982800,
+    "tradeExceptions": 0,
+    "largestTradeException": 0,
+    "apronOnly": 260173
+  },
+  "players": [
+    {
+      "playerId": "203507",
+      "name": "Giannis Antetokounmpo",
+      "pos": "PF",
+      "age": 31,
+      "salary": {
+        "2026-27": 58456566,
+        "2027-28": 62786682
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628389",
+      "name": "Bam Adebayo",
+      "pos": "C",
+      "age": 29,
+      "salary": {
+        "2026-27": 49488300,
+        "2027-28": 53447364,
+        "2028-29": 57406428
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "203952",
+      "name": "Andrew Wiggins",
+      "pos": "SF",
+      "age": 31,
+      "salary": {
+        "2026-27": 30169644,
+        "2027-28": 16510000,
+        "2028-29": 17320356
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631107",
+      "name": "Nikola Jović",
+      "pos": "PF",
+      "age": 23,
+      "salary": {
+        "2026-27": 16200000,
+        "2027-28": 14904000,
+        "2028-29": 15096000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1626171",
+      "name": "Bobby Portis",
+      "pos": "PF",
+      "age": 31,
+      "salary": {
+        "2026-27": 14521414,
+        "2027-28": 15597074
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630558",
+      "name": "Davion Mitchell",
+      "pos": "PG",
+      "age": 28,
+      "salary": {
+        "2026-27": 12400000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203501",
+      "name": "Tim Hardaway Jr.",
+      "pos": "SG",
+      "age": 34,
+      "salary": {
+        "2026-27": 6065000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "202691",
+      "name": "Klay Thompson",
+      "pos": "SG",
+      "age": 36,
+      "salary": {
+        "2026-27": 5600000,
+        "2027-28": 5880000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630696",
+      "name": "Dru Smith",
+      "pos": "SG",
+      "age": 28,
+      "salary": {
+        "2026-27": 2584539,
+        "2027-28": 2934742
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631323",
+      "name": "Simone Fontecchio",
+      "pos": "SF",
+      "age": 30,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630208",
+      "name": "Nick Richards",
+      "pos": "C",
+      "age": 28,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641796",
+      "name": "Pelle Larsson",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 2296271,
+        "2027-28": 13500000,
+        "2028-29": 14580000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642066",
+      "name": "Myron Gardner",
+      "pos": "SF",
+      "age": 25,
+      "salary": {
+        "2026-27": 2150917,
+        "2027-28": 2525901
+      },
+      "contractType": "min",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643553",
+      "name": "Ryan Conwell",
+      "pos": "SG",
+      "age": 22,
+      "salary": {
+        "2026-27": 1357763,
+        "2027-28": 2294371,
+        "2028-29": 2694363
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642884",
+      "name": "Vladislav Goldin",
+      "pos": "C",
+      "age": 25,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643621",
+      "name": "Tre Donaldson",
+      "pos": "PG",
+      "age": 22,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642352",
+      "name": "Keshad Johnson",
+      "pos": "SF",
+      "age": 25,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { usdM } from "@/engine/format";
-import { LUXURY_TAX } from "@/engine/constants";
 import { buildProfiles } from "@/lib/percentiles";
 import { listTeams, loadAllCapSheets, loadMeta, loadStats } from "@/lib/data/load";
 import { SCENARIOS } from "@/lib/scenarios";
@@ -75,7 +73,8 @@ export default function Home() {
   const board: BoardTeam[] = sheets
     .map((s) => ({ team: s.team, teamName: names.get(s.team) ?? s.team, total: s.totalSalary, status: s.status }))
     .sort((a, b) => b.total - a.total);
-  const sac = sheets.find((s) => s.team === "SAC");
+  const overSecond = sheets.filter((s) => s.status === "second-apron").length;
+  const overFirst = overSecond + sheets.filter((s) => s.status === "first-apron").length;
   const leagueTotal = sheets.reduce((sum, s) => sum + s.totalSalary, 0);
   const qualified = buildProfiles(loadStats().players).qualifiedCount;
   const tests = countEngineTests();
@@ -140,23 +139,14 @@ export default function Home() {
 
       {/* League board */}
       <section aria-labelledby="board-title" className="rounded-md border border-graphite-line bg-graphite-raised p-4 md:p-6">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-          <div>
-            <h2 id="board-title" className="font-display text-2xl font-semibold uppercase tracking-wide text-bone">
-              The league board
-            </h2>
-            <p className="mt-1 text-[13px] text-silver">
-              {meta.leagueYear} team salary against the five lines. August is when contenders duck the second apron.
-            </p>
-          </div>
-          {sac && (
-            <p className="font-mono text-[11px] text-silver">
-              <span className="text-royal-ink">◆ SAC</span> {usdM(sac.totalSalary)} ·{" "}
-              <span className={sac.totalSalary > LUXURY_TAX ? "text-warn" : "text-legal"}>
-                {usdM(Math.abs(LUXURY_TAX - sac.totalSalary))} {sac.totalSalary > LUXURY_TAX ? "over" : "under"} the tax
-              </span>
-            </p>
-          )}
+        <div className="mb-5">
+          <h2 id="board-title" className="font-display text-2xl font-semibold uppercase tracking-wide text-bone">
+            The league board
+          </h2>
+          <p className="mt-1 text-[13px] text-silver">
+            {meta.leagueYear} team salary against the five lines. {overFirst} teams sit above the first apron,{" "}
+            {overSecond === 0 ? "none" : overSecond} above the second.
+          </p>
         </div>
         <LeagueBoard teams={board} asOf={meta.seedDate} />
       </section>

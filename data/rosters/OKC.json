@@ -1,25 +1,21 @@
 {
   "team": "OKC",
   "teamName": "Oklahoma City Thunder",
-  "asOf": "2026-08-04",
-  "source": "docs/sources.md#oklahoma-city-thunder",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
   "publishedTotal": {
-    "2026-27": 214279492
+    "2026-27": 217648521
+  },
+  "exceptionsLeft": {
+    "tp-mle": 6064000
+  },
+  "capCharges": {
+    "capHolds": 2185116,
+    "tradeExceptions": 41480748,
+    "largestTradeException": 17722222,
+    "apronOnly": 500000
   },
   "players": [
-    {
-      "playerId": "okc-jwilliams",
-      "name": "Jalen Williams",
-      "pos": "SF",
-      "age": 25,
-      "salary": {
-        "2026-27": 41240250,
-        "2027-28": 44539470,
-        "2028-29": 47838690
-      },
-      "contractType": "standard",
-      "guaranteed": true
-    },
     {
       "playerId": "1631096",
       "name": "Chet Holmgren",
@@ -34,16 +30,31 @@
       "guaranteed": true
     },
     {
+      "playerId": "1631114",
+      "name": "Jalen Williams",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 41240250,
+        "2027-28": 44539470,
+        "2028-29": 47838690
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
       "playerId": "1628983",
       "name": "Shai Gilgeous-Alexander",
       "pos": "PG",
       "age": 28,
       "salary": {
-        "2026-27": 40806150,
-        "2027-28": 61005000,
-        "2028-29": 65885400
+        "2026-27": 40806150
       },
       "contractType": "standard",
+      "unpricedYears": [
+        "2027-28",
+        "2028-29"
+      ],
       "guaranteed": true
     },
     {
@@ -57,22 +68,12 @@
         "2028-29": 26851852
       },
       "contractType": "standard",
-      "options": [
-        {
-          "year": "2028-29",
-          "type": "player"
-        }
-      ],
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
       "playerId": "1627936",
       "name": "Alex Caruso",
-      "pos": "SG",
+      "pos": "PG",
       "age": 32,
       "salary": {
         "2026-27": 19550160,
@@ -83,9 +84,9 @@
       "guaranteed": true
     },
     {
-      "playerId": "okc-jaylin-williams",
+      "playerId": "1631119",
       "name": "Jaylin Williams",
-      "pos": "C",
+      "pos": "PF",
       "age": 24,
       "salary": {
         "2026-27": 7774648,
@@ -101,18 +102,20 @@
       "guaranteed": true
     },
     {
-      "playerId": "okc-wallace",
+      "playerId": "1641717",
       "name": "Cason Wallace",
-      "pos": "PG",
-      "age": 23,
+      "pos": "SG",
+      "age": 22,
       "salary": {
-        "2026-27": 7420806
+        "2026-27": 7420806,
+        "2027-28": 23275862,
+        "2028-29": 25137931
       },
       "contractType": "rookie-scale",
       "guaranteed": true
     },
     {
-      "playerId": "okc-mara",
+      "playerId": "1643530",
       "name": "Aday Mara",
       "pos": "C",
       "age": 21,
@@ -131,43 +134,33 @@
       "guaranteed": true
     },
     {
-      "playerId": "okc-topic",
+      "playerId": "1642260",
       "name": "Nikola Topić",
       "pos": "PG",
       "age": 21,
       "salary": {
-        "2026-27": 5429760,
-        "2027-28": 7482210
+        "2026-27": 5429760
       },
       "contractType": "rookie-scale",
-      "options": [
-        {
-          "year": "2027-28",
-          "type": "team"
-        }
-      ],
       "guaranteed": true
     },
     {
-      "playerId": "okc-kenrich",
+      "playerId": "1629026",
       "name": "Kenrich Williams",
       "pos": "PF",
-      "age": 32,
+      "age": 31,
       "salary": {
         "2026-27": 5000000
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
+      "unlikelyBonus": 500000,
       "guaranteed": true
     },
     {
-      "playerId": "okc-sorber",
+      "playerId": "1642850",
       "name": "Thomas Sorber",
       "pos": "C",
-      "age": 21,
+      "age": 20,
       "salary": {
         "2026-27": 4887720,
         "2027-28": 5120400,
@@ -176,10 +169,6 @@
       "contractType": "rookie-scale",
       "options": [
         {
-          "year": "2027-28",
-          "type": "team"
-        },
-        {
           "year": "2028-29",
           "type": "team"
         }
@@ -187,7 +176,7 @@
       "guaranteed": true
     },
     {
-      "playerId": "okc-stirtz",
+      "playerId": "1642892",
       "name": "Bennett Stirtz",
       "pos": "PG",
       "age": 23,
@@ -206,27 +195,40 @@
       "guaranteed": true
     },
     {
-      "playerId": "okc-mccain",
+      "playerId": "1642272",
       "name": "Jared McCain",
-      "pos": "PG",
+      "pos": "SG",
       "age": 22,
       "salary": {
         "2026-27": 4422600,
         "2027-28": 6784268
       },
       "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642363",
+      "name": "Nique Clifford",
+      "pos": "SG",
+      "age": 24,
+      "salary": {
+        "2026-27": 3263400,
+        "2027-28": 3418800,
+        "2028-29": 5979481
+      },
+      "contractType": "rookie-scale",
       "options": [
         {
-          "year": "2027-28",
+          "year": "2028-29",
           "type": "team"
         }
       ],
       "guaranteed": true
     },
     {
-      "playerId": "okc-ajay",
+      "playerId": "1642349",
       "name": "Ajay Mitchell",
-      "pos": "PG",
+      "pos": "SG",
       "age": 24,
       "salary": {
         "2026-27": 2850000,
@@ -239,13 +241,24 @@
           "type": "team"
         }
       ],
-      "guaranteed": false
+      "guaranteed": true
     },
     {
-      "playerId": "okc-dix",
-      "name": "Josh Dix",
+      "playerId": "1631207-dead",
+      "name": "Dalen Terry",
       "pos": "SG",
-      "age": 22,
+      "age": 24,
+      "salary": {
+        "2026-27": 105629
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642877",
+      "name": "Micah Peavy",
+      "pos": "SG",
+      "age": 25,
       "salary": {
         "2026-27": 678882
       },
@@ -253,9 +266,9 @@
       "guaranteed": false
     },
     {
-      "playerId": "okc-barnhizer",
+      "playerId": "1642964",
       "name": "Brooks Barnhizer",
-      "pos": "SF",
+      "pos": "SG",
       "age": 24,
       "salary": {
         "2026-27": 678882
@@ -264,10 +277,10 @@
       "guaranteed": false
     },
     {
-      "playerId": "okc-oweh",
-      "name": "Otega Oweh",
+      "playerId": "1643717",
+      "name": "Josh Dix",
       "pos": "SG",
-      "age": 23,
+      "age": 22,
       "salary": {
         "2026-27": 678882
       },

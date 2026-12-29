@@ -20,7 +20,11 @@ function SalaryCell({ p, year }: { p: Player; year: LeagueYear }) {
   return (
     <td className="whitespace-nowrap px-3 py-1.5 text-right font-mono text-[13px] tnum">
       {v === undefined ? (
-        <span className="text-dim">·</span>
+        p.unpricedYears?.includes(year) ? (
+          <span className="text-warn" title="Under contract, but the salary is not settled yet">TBD</span>
+        ) : (
+          <span className="text-dim">·</span>
+        )
       ) : (
         <span className={p.guaranteed || year !== "2026-27" ? "text-bone" : "italic text-silver"}>
           {usd(v)}
@@ -52,7 +56,7 @@ function Rows({ players, label }: { players: Player[]; label: string }) {
               </Flag>
             )}
           </td>
-          <td className="px-3 py-1.5 text-center font-mono text-[12px] text-silver">{p.pos}</td>
+          <td className="px-3 py-1.5 text-center font-mono text-[12px] text-silver">{p.pos ?? "·"}</td>
           <td className="px-3 py-1.5 text-center font-mono text-[12px] tnum text-silver">{p.age}</td>
           {YEARS.map((y) => (
             <SalaryCell key={y} p={p} year={y} />
@@ -71,8 +75,8 @@ export function ContractTable({ players }: { players: Player[] }) {
     const cmp = (a: Player, b: Player): number => {
       let va: string | number, vb: string | number;
       if (sort.key === "name" || sort.key === "pos") {
-        va = a[sort.key];
-        vb = b[sort.key];
+        va = a[sort.key] ?? "";
+        vb = b[sort.key] ?? "";
       } else if (sort.key === "age") {
         va = a.age;
         vb = b.age;
@@ -123,7 +127,8 @@ export function ContractTable({ players }: { players: Player[] }) {
         </tbody>
       </table>
       <p className="mt-3 font-mono text-[10px] leading-relaxed text-dim">
-        PO player option · TO team option · NG not fully guaranteed · ⏳ trade-restricted until date shown · italics = non-guaranteed
+        PO player option · TO team option · NG not fully guaranteed · NTC no-trade clause · italics = non-guaranteed · TBD = under
+        contract, salary not settled (a max that depends on a future cap, or two sources that disagree)
       </p>
     </div>
   );
