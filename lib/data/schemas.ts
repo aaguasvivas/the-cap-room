@@ -17,9 +17,11 @@ export const PlayerSchema = z
   .object({
     playerId: z.string().min(1),
     name: z.string().min(1),
-    pos: z.enum(["PG", "SG", "SF", "PF", "C"]),
+    pos: z.enum(["PG", "SG", "SF", "PF", "C"]).optional(),
     age: z.number().int().min(17).max(50),
     salary: SalarySchema,
+    /** Under contract, but the salary is not settled. A year is either priced or listed here, never both. */
+    unpricedYears: z.array(z.enum(["2027-28", "2028-29"])).min(1).optional(),
     contractType: z.enum(["standard", "two-way", "rookie-scale", "min", "dead"]),
     options: z
       .array(
@@ -32,7 +34,10 @@ export const PlayerSchema = z
     returnEligibleDate: z.string().optional(),
     guaranteed: z.boolean(),
   })
-  .strict();
+  .strict()
+  .refine((p) => !p.unpricedYears?.some((y) => p.salary[y] !== undefined), {
+    message: "a year cannot be both priced and unpriced",
+  });
 
 export const RosterFileSchema = z
   .object({
@@ -48,6 +53,16 @@ export const RosterFileSchema = z
      * seeded figures don't sum to this exactly, so a typo can't ship.
      */
     publishedTotal: z.object({ "2026-27": z.number().int().nonnegative() }).strict(),
+    /** Dollars left of each exception the source lists for the team; 0 = used up. */
+    exceptionsLeft: z
+      .object({
+        "room-mle": z.number().int().nonnegative(),
+        "nt-mle": z.number().int().nonnegative(),
+        "tp-mle": z.number().int().nonnegative(),
+        bae: z.number().int().nonnegative(),
+      })
+      .partial()
+      .strict(),
     players: z.array(PlayerSchema).min(1),
   })
   .strict()

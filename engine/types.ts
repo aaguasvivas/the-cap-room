@@ -18,13 +18,19 @@ export interface ContractOption {
 }
 
 export interface Player {
-  /** nba.com person id where known; otherwise a stable slug. */
+  /** nba.com person id; dead-money rows add "-dead" so one player can hold both. */
   playerId: string;
   name: string;
-  pos: Position;
+  /** Missing when the source lists none. */
+  pos?: Position;
   age: number;
-  /** Cap hit per league year. Missing year = no money owed that year. */
+  /** Cap hit per league year. Missing year = no money owed, unless the year is in `unpricedYears`. */
   salary: { "2026-27": number; "2027-28"?: number; "2028-29"?: number };
+  /**
+   * Years under contract whose salary is not settled: a max tied to a future
+   * cap, or two sources that disagree. Shown as TBD, never as a guess.
+   */
+  unpricedYears?: LeagueYear[];
   contractType: ContractType;
   options?: ContractOption[];
   tradeRestrictions?: TradeRestriction[];
@@ -59,9 +65,13 @@ export interface CapLineDistance {
 
 export type ExceptionId = "room-mle" | "nt-mle" | "tp-mle" | "bae";
 
+/** Dollars left of each exception the source lists for a team; 0 = used up. */
+export type ExceptionsLeft = Partial<Record<ExceptionId, number>>;
+
 export interface ExceptionInfo {
   id: ExceptionId;
   name: string;
+  /** What the team can still spend; the full exception when none of it is left or allowed. */
   amount: number;
   available: boolean;
   /** Why it is / isn't available, in plain English. */
@@ -84,8 +94,8 @@ export interface TeamCapSheet {
   belowFloor: boolean;
   distances: CapLineDistance[];
   exceptions: ExceptionInfo[];
-  /** Committed salary per future league year (counting players only, incl. dead). */
-  multiYear: { year: LeagueYear; committed: number; countedPlayers: number }[];
+  /** Committed salary per league year (counting players only, incl. dead); `unpriced` names who is not in it yet. */
+  multiYear: { year: LeagueYear; committed: number; countedPlayers: number; unpriced: string[] }[];
 }
 
 // ---------------------------------------------------------------------------

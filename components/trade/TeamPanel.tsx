@@ -44,7 +44,7 @@ function PlayerRow({
             </Flag>
           )}
         </span>
-        <span className={`font-mono text-[11px] ${selected ? "text-bone/90" : "text-silver"}`}>{p.pos}</span>
+        <span className={`font-mono text-[11px] ${selected ? "text-bone/90" : "text-silver"}`}>{p.pos ?? "·"}</span>
         <span className="w-24 text-right font-mono text-[12px] tnum">{usd(salaryFor(p, "2026-27"))}</span>
       </button>
     </li>

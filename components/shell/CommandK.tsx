@@ -182,7 +182,7 @@ function Palette({ onClose }: { onClose: () => void }) {
               >
                 <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{p.name}</span>
                 <span className={`font-mono text-[11px] ${i === active ? "text-bone/85" : "text-silver"}`}>
-                  {p.team} · {p.pos}
+                  {p.pos ? `${p.team} · ${p.pos}` : p.team}
                 </span>
                 <span className="w-24 text-right font-mono text-[12px] tnum">{usd(p.salary["2026-27"])}</span>
               </li>

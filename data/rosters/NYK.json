@@ -1,27 +1,27 @@
 {
   "team": "NYK",
   "teamName": "New York Knicks",
-  "asOf": "2026-08-04",
-  "source": "docs/sources.md#new-york-knicks",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
   "publishedTotal": {
-    "2026-27": 218412232
+    "2026-27": 220876653
+  },
+  "exceptionsLeft": {
+    "tp-mle": 6064000
   },
   "players": [
     {
       "playerId": "1626157",
       "name": "Karl-Anthony Towns",
       "pos": "C",
-      "age": 31,
+      "age": 30,
       "salary": {
         "2026-27": 57078728,
-        "2027-28": 62062000
+        "2027-28": 49107145
       },
       "contractType": "standard",
-      "options": [
-        {
-          "year": "2027-28",
-          "type": "player"
-        }
+      "unpricedYears": [
+        "2028-29"
       ],
       "guaranteed": true
     },
@@ -79,7 +79,7 @@
     {
       "playerId": "1628404",
       "name": "Josh Hart",
-      "pos": "SG",
+      "pos": "SF",
       "age": 31,
       "salary": {
         "2026-27": 20923760,
@@ -101,13 +101,10 @@
       "age": 29,
       "salary": {
         "2026-27": 5490967,
+        "2027-28": 5737500,
         "2028-29": 6162500
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
@@ -117,13 +114,10 @@
       "age": 28,
       "salary": {
         "2026-27": 4439656,
+        "2027-28": 4794828,
         "2028-29": 5150000
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
@@ -138,52 +132,27 @@
       "guaranteed": true
     },
     {
-      "playerId": "nyk-dadiet",
+      "playerId": "1642359",
       "name": "Pacôme Dadiet",
       "pos": "SG",
       "age": 21,
       "salary": {
-        "2026-27": 2983680,
-        "2027-28": 5373608
+        "2026-27": 2983680
       },
       "contractType": "rookie-scale",
-      "options": [
-        {
-          "year": "2027-28",
-          "type": "team"
-        }
-      ],
       "guaranteed": true
     },
     {
-      "playerId": "nyk-diawara",
+      "playerId": "1642885",
       "name": "Mohamed Diawara",
-      "pos": "PF",
+      "pos": "SF",
       "age": 21,
       "salary": {
         "2026-27": 2622139,
+        "2027-28": 2753246,
         "2028-29": 2884353
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
-      "guaranteed": true
-    },
-    {
-      "playerId": "203083",
-      "name": "Andre Drummond",
-      "pos": "C",
-      "age": 33,
-      "salary": {
-        "2026-27": 2449421
-      },
-      "contractType": "min",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
@@ -195,14 +164,32 @@
         "2026-27": 2449421
       },
       "contractType": "min",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "nyk-kolek",
+      "playerId": "203083",
+      "name": "Andre Drummond",
+      "pos": "C",
+      "age": 33,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630164",
+      "name": "James Wiseman",
+      "pos": "C",
+      "age": 25,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642278",
       "name": "Tyler Kolek",
       "pos": "PG",
       "age": 25,
@@ -218,6 +205,50 @@
         }
       ],
       "guaranteed": true
+    },
+    {
+      "playerId": "1629234-dead",
+      "name": "Drew Eubanks",
+      "pos": "C",
+      "age": 29,
+      "salary": {
+        "2026-27": 15000
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643022",
+      "name": "Jaden Akins",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643589",
+      "name": "Tyler Nickel",
+      "pos": "PF",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642261",
+      "name": "Dalton Knecht",
+      "pos": "SF",
+      "age": 25,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
     }
   ]
 }

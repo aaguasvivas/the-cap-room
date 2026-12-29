@@ -22,12 +22,14 @@ function initials(name: string): string {
 
 /**
  * What the seeded salary years can honestly say about when a deal ends: the
- * data window stops at 2028-29, and a few teams are seeded for 2026-27 only.
+ * data window stops at 2028-29, and two-way deals carry the current year only.
  */
-function termNote(lastYear: LeagueYear | undefined, outYearsSeeded: boolean): string {
+function termNote(player: ApiPlayer): string {
+  if (player.contractType === "two-way") return "two-way deal";
+  const lastYear = [...YEARS].reverse().find((y) => player.salary[y] !== undefined || player.unpricedYears?.includes(y));
   if (lastYear === "2028-29") return "on the books through at least 2028-29";
-  if (lastYear && lastYear !== "2026-27") return `signed through ${lastYear}`;
-  return outYearsSeeded ? "final year" : "later years not seeded";
+  if (lastYear === "2027-28") return "signed through 2027-28";
+  return "final year";
 }
 
 export function PlayerCard({
@@ -36,7 +38,6 @@ export function PlayerCard({
   compareIndex,
   onCompareToggle,
   compareFull,
-  outYearsSeeded,
 }: {
   player: ApiPlayer;
   profile: PlayerStatProfile | null;
@@ -44,10 +45,7 @@ export function PlayerCard({
   onCompareToggle: () => void;
   /** Four players are already on the radar. */
   compareFull: boolean;
-  /** The player's team has salary seeded beyond 2026-27 (so "final year" is a fact, not a gap). */
-  outYearsSeeded: boolean;
 }) {
-  const lastYear = [...YEARS].reverse().find((y) => player.salary[y] !== undefined);
   const selected = compareIndex >= 0;
   const compareBlocked = !selected && (compareFull || !profile);
   const blockedReason = !profile ? "No 2025-26 stats to compare" : "The radar holds four players";
@@ -73,7 +71,7 @@ export function PlayerCard({
         <div className="min-w-0">
           <h3 className="truncate font-display text-lg font-semibold text-bone">{player.name}</h3>
           <p className="font-mono text-[11px] text-silver">
-            {player.team} · {player.pos} · age {player.age} · {player.contractType}
+            {[player.team, player.pos, `age ${player.age}`, player.contractType].filter(Boolean).join(" · ")}
           </p>
         </div>
       </div>
@@ -82,7 +80,7 @@ export function PlayerCard({
         {usd(player.salary["2026-27"])}
         <span className="text-silver">
           {" "}
-          in 2026-27 · {termNote(lastYear, outYearsSeeded)}
+          in 2026-27 · {termNote(player)}
         </span>
       </p>
       {(player.tradeRestrictions?.length ?? 0) > 0 && (

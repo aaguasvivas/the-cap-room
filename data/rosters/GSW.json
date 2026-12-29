@@ -1,10 +1,13 @@
 {
   "team": "GSW",
   "teamName": "Golden State Warriors",
-  "asOf": "2026-08-04",
-  "source": "docs/sources.md#golden-state-warriors",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
   "publishedTotal": {
-    "2026-27": 215352590
+    "2026-27": 220838432
+  },
+  "exceptionsLeft": {
+    "tp-mle": 0
   },
   "players": [
     {
@@ -13,9 +16,17 @@
       "pos": "PG",
       "age": 38,
       "salary": {
-        "2026-27": 62587158
+        "2026-27": 62587158,
+        "2027-28": 55700000,
+        "2028-29": 60156000
       },
       "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
       "guaranteed": true
     },
     {
@@ -38,25 +49,24 @@
         "2026-27": 27678571
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
       "playerId": "204001",
       "name": "Kristaps Porziņģis",
-      "pos": "PF",
+      "pos": "C",
       "age": 31,
       "salary": {
-        "2026-27": 20000000
+        "2026-27": 20000000,
+        "2027-28": 20000000
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
       ],
-      "returnEligibleDate": "2026-12-30",
       "guaranteed": true
     },
     {
@@ -87,16 +97,12 @@
           "type": "player"
         }
       ],
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "gsw-lendeborg",
+      "playerId": "1642865",
       "name": "Yaxel Lendeborg",
-      "pos": "PF",
+      "pos": "SF",
       "age": 24,
       "salary": {
         "2026-27": 6096240,
@@ -113,35 +119,40 @@
       "guaranteed": true
     },
     {
-      "playerId": "gsw-podziemski",
+      "playerId": "1629001",
+      "name": "De'Anthony Melton",
+      "pos": "PG",
+      "age": 28,
+      "salary": {
+        "2026-27": 6064000,
+        "2027-28": 6367200
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641764",
       "name": "Brandin Podziemski",
       "pos": "SG",
       "age": 23,
       "salary": {
-        "2026-27": 5679459
+        "2026-27": 5679459,
+        "2027-28": 18965518,
+        "2028-29": 20482759
       },
       "contractType": "rookie-scale",
       "guaranteed": true
     },
     {
-      "playerId": "1629001",
-      "name": "De'Anthony Melton",
-      "pos": "SG",
-      "age": 28,
-      "salary": {
-        "2026-27": 5477000
-      },
-      "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
-      "guaranteed": true
-    },
-    {
-      "playerId": "gsw-santos",
+      "playerId": "1630611",
       "name": "Gui Santos",
-      "pos": "SF",
+      "pos": "PF",
       "age": 24,
       "salary": {
         "2026-27": 4629630,
@@ -158,40 +169,54 @@
       "guaranteed": true
     },
     {
-      "playerId": "gsw-bassey",
+      "playerId": "1629646",
       "name": "Charles Bassey",
       "pos": "C",
+      "age": 25,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1627777",
+      "name": "Georges Niang",
+      "pos": "PF",
+      "age": 33,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1627780",
+      "name": "Gary Payton II",
+      "pos": "SG",
+      "age": 33,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630314",
+      "name": "Brandon Williams",
+      "pos": "PG",
       "age": 26,
       "salary": {
         "2026-27": 2449421
       },
       "contractType": "min",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": false
     },
     {
-      "playerId": "gsw-payton",
-      "name": "Gary Payton II",
-      "pos": "PG",
-      "age": 34,
-      "salary": {
-        "2026-27": 2449421
-      },
-      "contractType": "min",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
-      "guaranteed": true
-    },
-    {
-      "playerId": "gsw-richard",
+      "playerId": "1642954",
       "name": "Will Richard",
       "pos": "SG",
-      "age": 24,
+      "age": 23,
       "salary": {
         "2026-27": 2150917,
         "2027-28": 2525901,
@@ -205,6 +230,39 @@
         }
       ],
       "guaranteed": true
+    },
+    {
+      "playerId": "1643633",
+      "name": "Graham Ike",
+      "pos": "PF",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642502",
+      "name": "Malevy Leons",
+      "pos": "SF",
+      "age": 27,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643018",
+      "name": "LJ Cryer",
+      "pos": "PG",
+      "age": 25,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
     }
   ]
 }

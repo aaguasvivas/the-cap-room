@@ -1,10 +1,14 @@
 {
   "team": "PHI",
   "teamName": "Philadelphia 76ers",
-  "asOf": "2026-08-04",
-  "source": "docs/sources.md#philadelphia-76ers",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
   "publishedTotal": {
-    "2026-27": 204737051
+    "2026-27": 207186472
+  },
+  "exceptionsLeft": {
+    "nt-mle": 44000,
+    "bae": 2077000
   },
   "players": [
     {
@@ -13,18 +17,28 @@
       "pos": "C",
       "age": 32,
       "salary": {
-        "2026-27": 57985752
+        "2026-27": 57985752,
+        "2027-28": 62624612,
+        "2028-29": 67263472
       },
       "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
       "guaranteed": true
     },
     {
       "playerId": "1627759",
       "name": "Jaylen Brown",
       "pos": "SF",
-      "age": 30,
+      "age": 29,
       "salary": {
-        "2026-27": 57736350
+        "2026-27": 57736350,
+        "2027-28": 61672814,
+        "2028-29": 65609278
       },
       "contractType": "standard",
       "guaranteed": true
@@ -33,41 +47,45 @@
       "playerId": "1630178",
       "name": "Tyrese Maxey",
       "pos": "PG",
-      "age": 26,
+      "age": 25,
       "salary": {
-        "2026-27": 40770520
+        "2026-27": 40770520,
+        "2027-28": 43582280,
+        "2028-29": 46394040
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "phi-edgecombe",
+      "playerId": "1642845",
       "name": "VJ Edgecombe",
       "pos": "SG",
       "age": 21,
       "salary": {
-        "2026-27": 11663880
+        "2026-27": 11663880,
+        "2027-28": 12219840,
+        "2028-29": 15445878
       },
       "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
       "guaranteed": true
     },
     {
       "playerId": "1629731",
       "name": "Dean Wade",
       "pos": "PF",
-      "age": 30,
+      "age": 29,
       "salary": {
-        "2026-27": 9000000
+        "2026-27": 9000000,
+        "2027-28": 9450000,
+        "2028-29": 9900000
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
@@ -76,43 +94,57 @@
       "pos": "SG",
       "age": 27,
       "salary": {
-        "2026-27": 6000000
+        "2026-27": 6000000,
+        "2027-28": 6300000
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
       ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
       "playerId": "2544",
       "name": "LeBron James",
-      "pos": "PF",
-      "age": 42,
+      "pos": "SF",
+      "age": 41,
       "salary": {
-        "2026-27": 3876529
+        "2026-27": 3876529,
+        "2027-28": 4070354
       },
       "contractType": "min",
-      "tradeRestrictions": [
-        "recently-signed"
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
       ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "phi-philon",
-      "name": "Labaron Philon Jr.",
+      "playerId": "1642889",
+      "name": "Labaron Philon",
       "pos": "PG",
-      "age": 21,
+      "age": 20,
       "salary": {
-        "2026-27": 3597120
+        "2026-27": 3597120,
+        "2027-28": 3776760,
+        "2028-29": 3956760
       },
       "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
       "guaranteed": true
     },
     {
-      "playerId": "phi-barlow",
+      "playerId": "1631230",
       "name": "Dominick Barlow",
       "pos": "PF",
       "age": 23,
@@ -123,7 +155,7 @@
       "guaranteed": true
     },
     {
-      "playerId": "phi-hukporti",
+      "playerId": "1630574",
       "name": "Ariel Hukporti",
       "pos": "C",
       "age": 24,
@@ -131,44 +163,94 @@
         "2026-27": 3400000
       },
       "contractType": "standard",
-      "tradeRestrictions": [
-        "recently-signed"
-      ],
-      "returnEligibleDate": "2026-12-15",
       "guaranteed": true
     },
     {
-      "playerId": "phi-walker",
+      "playerId": "1631133",
       "name": "Jabari Walker",
-      "pos": "SF",
+      "pos": "PF",
       "age": 24,
       "salary": {
         "2026-27": 2584539
       },
-      "contractType": "standard",
+      "contractType": "min",
       "guaranteed": false
     },
     {
-      "playerId": "phi-edwards",
-      "name": "Justin Edwards",
+      "playerId": "203484",
+      "name": "Kentavious Caldwell-Pope",
       "pos": "SG",
-      "age": 23,
+      "age": 33,
       "salary": {
-        "2026-27": 2411090
+        "2026-27": 2449421
       },
       "contractType": "min",
       "guaranteed": true
     },
     {
-      "playerId": "phi-bona",
+      "playerId": "1642348",
+      "name": "Justin Edwards",
+      "pos": "SF",
+      "age": 22,
+      "salary": {
+        "2026-27": 2411090
+      },
+      "contractType": "standard",
+      "unpricedYears": [
+        "2027-28"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641737",
       "name": "Adem Bona",
       "pos": "C",
       "age": 23,
       "salary": {
-        "2026-27": 2296271
+        "2026-27": 2296271,
+        "2027-28": 2486995
       },
       "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
       "guaranteed": true
+    },
+    {
+      "playerId": "1629605",
+      "name": "Tacko Fall",
+      "pos": "C",
+      "age": 30,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1641712",
+      "name": "Rayan Rupert",
+      "pos": "SG",
+      "age": 22,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1631126",
+      "name": "Caleb Love",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
     }
   ]
 }

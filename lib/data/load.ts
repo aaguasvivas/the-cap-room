@@ -1,5 +1,6 @@
 import "server-only";
 import { computeCapSheet } from "@/engine/capsheet";
+import { LEAGUE_YEAR } from "@/engine/constants";
 import type { Player, TeamCapSheet, TeamCode, TeamPicks } from "@/engine/types";
 import {
   MetaSchema,
@@ -54,16 +55,20 @@ export function loadRoster(team: TeamCode): RosterFile | null {
   return rosters().get(team.toUpperCase()) ?? null;
 }
 
+function sheetFor(file: RosterFile): TeamCapSheet {
+  return computeCapSheet(file.team, file.players as Player[], LEAGUE_YEAR, file.exceptionsLeft);
+}
+
 export function loadCapSheet(team: TeamCode): TeamCapSheet | null {
   const file = loadRoster(team);
   if (!file) return null;
-  return computeCapSheet(file.team, file.players as Player[]);
+  return sheetFor(file);
 }
 
 export function loadAllCapSheets(): Record<TeamCode, TeamCapSheet> {
   const out: Record<TeamCode, TeamCapSheet> = {};
   for (const file of rosters().values()) {
-    out[file.team] = computeCapSheet(file.team, file.players as Player[]);
+    out[file.team] = sheetFor(file);
   }
   return out;
 }
