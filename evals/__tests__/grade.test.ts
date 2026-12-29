@@ -124,6 +124,8 @@ describe("the grader", () => {
     const none = questions.find((x) => x.id === "d03")!;
     expect(passes(none, "No team is over it. Orlando is closest, $64,480 under.", rightCalls(none))).toBe(true);
     expect(passes(none, "Orlando and Golden State are over it.", rightCalls(none))).toBe(false);
+    const more = "No team is over the second apron. Three teams are over the first apron: the Knicks, Warriors and Magic.";
+    expect(passes(none, more, rightCalls(none))).toBe(true);
   });
 
   it("treats a trade as the same one from either side", () => {

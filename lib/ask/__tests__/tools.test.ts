@@ -35,6 +35,15 @@ describe("check_trade", () => {
     expect(json.failed.map((c: { rule: string }) => c.rule)).toContain("stepien");
   });
 
+  it("gives the distance to the aprons after the trade, as the engine counts it", () => {
+    // Reaves for LaVine hard-caps the Lakers, so the engine prints their room under the first apron.
+    const { call, json } = run("check_trade", { side_1: { players: ["Austin Reaves"] }, side_2: { players: ["Zach LaVine"] } });
+    if (call.view.kind !== "trade") throw new Error("no trade card");
+    const line = call.view.trade.verdict.checks.find((c) => c.id === "hard-cap-trigger" || /hard cap/i.test(c.headline) && c.status === "warning")!;
+    const headroom = /leaving (\$[\d,]+)/.exec(line.detail)![1];
+    expect(json.side_1.after_the_trade.first_apron).toBe(`${headroom} under`);
+  });
+
   it("refuses a player on another team and says where they are", () => {
     const { isError, json } = run("check_trade", { side_1: { team: "CHI", players: ["Zach LaVine"] }, side_2: { team: "LAL", players: ["Austin Reaves"] } });
     expect(isError).toBe(true);

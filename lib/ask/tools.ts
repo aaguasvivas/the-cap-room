@@ -16,7 +16,7 @@ import type { LeagueYear, Player, TeamCapSheet } from "@/engine/types";
 import { serializeTradeUrl, type TradeUrlState } from "@/lib/tradeUrl";
 import { findFixes } from "./fixes";
 import { lookUp, type Match } from "./players";
-import { MAX_CASH, judge, toTradeState, tradeCard, tradeReport } from "./trade";
+import { MAX_CASH, gap, judge, toTradeState, tradeCard, tradeReport } from "./trade";
 import type { League, ToolCall, ToolView } from "./types";
 
 const TEAM_CODES = [
@@ -28,7 +28,7 @@ const YEARS: LeagueYear[] = ["2026-27", "2027-28", "2028-29"];
 const Team = z.enum(TEAM_CODES);
 const Side = z
   .object({
-    team: Team.optional().describe("Only when the question names the team. Leave out to use the team of the players."),
+    team: Team.optional().describe("The team that sends this side. Always pass it when the question names it: the tool then checks that the players are really there. Leave it out only when the question names no team."),
     players: z.array(z.string().min(1).max(60)).max(8).default([]).describe("Names of the players this team sends."),
     first_round_picks: z.array(z.number().int()).max(7).default([]).describe("Draft years of this team's own first-round picks it sends, such as 2027."),
     cash: z.number().int().min(0).max(MAX_CASH).default(0).describe("Cash this team sends, in dollars."),
@@ -77,14 +77,8 @@ const totals = (sheet: TeamCapSheet) => ({
   status: statusLabel(sheet.status),
 });
 
-/** "$2,100,000 under" or "$2,100,000 over", so the model never subtracts. */
 const lines = (sheet: TeamCapSheet) =>
-  Object.fromEntries(
-    sheet.distances.map((d) => [
-      d.label.toLowerCase().replace(/ /g, "_"),
-      d.distance === 0 ? "exactly at the line" : `${usd(Math.abs(d.distance))} ${d.distance > 0 ? "under" : "over"}`,
-    ]),
-  );
+  Object.fromEntries(sheet.distances.map((d) => [d.label.toLowerCase().replace(/ /g, "_"), gap(0, d.distance)]));
 
 const sends = (state: TradeUrlState, league: League): string => {
   const short = (ids: string[], picks: number[], cash: number, team: string) =>
@@ -160,7 +154,7 @@ export const TOOLS = {
             ...(active.length > 1 ? { note: `The name fits ${active.length} players. Ask which one.` } : {}),
             ...(active.length === 0 ? { note: "On no roster in the loaded data." } : {}),
             ...(dead.length
-              ? { dead_money: dead.map((m) => `${m.team} still carries ${usd(m.player.salary[LEAGUE_YEAR])} for ${m.player.name}, who is not on that team`) }
+              ? { dead_money: dead.map((m) => `${m.team} still carries ${usd(m.player.salary[LEAGUE_YEAR])} this season for ${m.player.name}, who no longer plays there`) }
               : {}),
             ...(similar.length ? { similar_names: similar.map((m) => `${m.player.name} (${m.team})`) } : {}),
           };
@@ -188,7 +182,14 @@ export const TOOLS = {
           distance_to_lines: lines(sheet),
           dead_money: usd(sheet.deadMoney),
           ...(sheet.capCharges
-            ? { cap_holds: usd(sheet.capCharges.capHolds), unused_trade_exceptions: usd(sheet.capCharges.tradeExceptions) }
+            ? {
+                cap_holds: usd(sheet.capCharges.capHolds),
+                unused_trade_exceptions: `${usd(sheet.capCharges.tradeExceptions)} in all, the largest ${usd(sheet.capCharges.largestTradeException)}`,
+                notes: [
+                  "Payroll holds salaries and dead money. The total counted toward the aprons adds charges such as unlikely bonuses.",
+                  "Cap holds and trade exceptions are in neither total. They use up cap room only.",
+                ],
+              }
             : {}),
           standard_players: sheet.standardCount,
           two_way_players: sheet.twoWayCount,

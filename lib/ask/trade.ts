@@ -1,5 +1,5 @@
 import { salaryFor } from "@/engine/capsheet";
-import { LEAGUE_YEAR } from "@/engine/constants";
+import { FIRST_APRON, LEAGUE_YEAR, SECOND_APRON } from "@/engine/constants";
 import { usd } from "@/engine/format";
 import { FIRST_FUTURE_DRAFT, STEPIEN_HORIZON_YEARS } from "@/engine/picks";
 import { validateTrade } from "@/engine/tradeRules";
@@ -85,8 +85,22 @@ function sideOf(team: TeamCode, ids: string[], picks: number[], cash: number, le
     ...picks.map((y) => `${y} first-round pick`),
     ...(cash > 0 ? [`${usd(cash)} in cash`] : []),
   ];
-  return { team, sends, out, payroll: league.capSheets[team]?.totalSalary ?? 0 };
+  const sheet = league.capSheets[team];
+  return {
+    team,
+    sends,
+    out,
+    payroll: sheet?.totalSalary ?? 0,
+    apronOnly: sheet?.capCharges?.apronOnly ?? 0,
+    bonuses: players.reduce((sum, p) => sum + (p.unlikelyBonus ?? 0), 0),
+  };
 }
+
+/** "$2,100,000 under" or "$2,100,000 over", so the model never subtracts. */
+export const gap = (total: number, line: number): string =>
+  total === line ? "exactly at the line" : `${usd(Math.abs(line - total))} ${total < line ? "under" : "over"}`;
+
+const aprons = (total: number) => ({ first_apron: gap(total, FIRST_APRON), second_apron: gap(total, SECOND_APRON) });
 
 export function tradeCard(state: TradeUrlState, verdict: Verdict, league: League): TradeCard {
   const side = (s: ReturnType<typeof sideOf>): TradeCardSide => ({ team: s.team, sends: s.sends });
@@ -104,13 +118,15 @@ export function tradeCard(state: TradeUrlState, verdict: Verdict, league: League
 export function tradeReport(state: TradeUrlState, verdict: Verdict, league: League) {
   const a = sideOf(state.a, state.give, state.picksA, state.cashA, league);
   const b = sideOf(state.b, state.get, state.picksB, state.cashB, league);
-  const side = (s: typeof a, incoming: number) => ({
+  const side = (s: typeof a, incoming: typeof a) => ({
     team: `${s.team} (${league.teamNames[s.team]})`,
     sends: s.sends,
     salary_out: usd(s.out),
-    salary_in: usd(incoming),
+    salary_in: usd(incoming.out),
     payroll_before: usd(s.payroll),
-    payroll_after: usd(s.payroll - s.out + incoming),
+    payroll_after: usd(s.payroll - s.out + incoming.out),
+    // The aprons also count bonuses, which move with the players.
+    after_the_trade: aprons(s.payroll - s.out + incoming.out + s.apronOnly - s.bonuses + incoming.bonuses),
   });
   const full = (c: RuleCheck) => ({ team: c.team, rule: c.id, headline: c.headline, detail: c.detail });
   const short = (c: RuleCheck) => `${c.team} ${c.headline}`.trim();
@@ -120,8 +136,8 @@ export function tradeReport(state: TradeUrlState, verdict: Verdict, league: Leag
   const rest = verdict.checks.filter((c) => !isNotChecked(c));
   return {
     verdict: verdict.legal ? "legal" : "not legal",
-    side_1: side(a, b.out),
-    side_2: side(b, a.out),
+    side_1: side(a, b),
+    side_2: side(b, a),
     failed: rest.filter((c) => c.status === "fail").map(full),
     flagged: rest.filter((c) => c.status === "warning").map(full),
     not_checked: verdict.checks.filter(isNotChecked).map(once),

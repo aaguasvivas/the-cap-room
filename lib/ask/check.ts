@@ -1,7 +1,8 @@
 /**
  * Checks on the answer text. Claude writes the explanation, so code reads each
  * sentence before the visitor does: every dollar figure and date must occur in
- * a tool result of the same answer, and the first word must match the engine.
+ * a tool result of the same answer, a distance to a cap line must be one that a
+ * tool gave as such, and the first word must match the engine.
  */
 
 const UNIT: Record<string, number> = { k: 1e3, thousand: 1e3, m: 1e6, million: 1e6, b: 1e9, billion: 1e9 };
@@ -46,9 +47,30 @@ function yearsIn(text: string): string[] {
   return [...text.matchAll(YEAR)].flatMap((m) => (m[2] ? [m[1]!, `${m[1]!.slice(0, 2)}${m[2]}`] : [m[1]!]));
 }
 
+const FIGURE = String.raw`\$\s?\d+(?:,\d{3})*(?:\.\d+)?(?:\s?(?:thousand|million|billion|k|m|b)\b)?`;
+/** "over the second apron by $5.2M" or "$64,480 under the line". */
+const GAP = new RegExp(
+  String.raw`\b(?:over|above|under|below|past|exceeds?)\b((?:[^.;]|\.\d){0,60}?)\bby\s(${FIGURE})|(${FIGURE})\s(?:over|above|under|below|short of)\b(.{0,30})`,
+  "gi",
+);
+/** A cap line, or the limit of the matching rule. The word closest to a gap tells which one it is measured from. */
+const MEASURED_FROM = /(aprons?|salary cap|luxury tax|tax line|the line)|(limit|match\w*|allow\w*|outgoing|incoming|sen[dt]s?|maximum)/gi;
+
+/** Figures a text gives as the distance to a cap line. */
+function gapsToLines(text: string): string[] {
+  return [...text.matchAll(GAP)].flatMap((m) => {
+    const near = [...(m[1] ?? m[4] ?? "").matchAll(MEASURED_FROM)];
+    const before = [...text.slice(0, m.index).matchAll(MEASURED_FROM)];
+    const closest = (m[4] !== undefined ? near[0] : near.at(-1)) ?? before.at(-1);
+    return closest?.[1] ? [(m[2] ?? m[3])!] : [];
+  });
+}
+
 /** Everything the tools returned for this answer. */
 export class Sources {
   private money: number[] = [];
+  /** Values the tools give as "$X over" or "$X under" a cap line. */
+  private gaps: number[] = [];
   private days = new Set<string>();
   private years: Set<string>;
   readonly verdicts: boolean[] = [];
@@ -60,9 +82,15 @@ export class Sources {
 
   add(toolResult: string, verdict?: boolean): void {
     this.money.push(...moneyIn(toolResult).map((m) => m.value));
+    this.gaps.push(...[...toolResult.matchAll(/"(\$[\d,]+) (?:over|under)"/g)].flatMap((m) => moneyIn(m[1]!)).map((m) => m.value));
     for (const d of daysIn(toolResult)) this.days.add(d);
     for (const y of yearsIn(toolResult)) this.years.add(y);
     if (verdict !== undefined) this.verdicts.push(verdict);
+  }
+
+  /** Real figures that the text gives as the distance to a cap line, though they measure something else. */
+  misplaced(text: string): string[] {
+    return gapsToLines(text).filter((g) => !this.gaps.some((v) => covers(moneyIn(g)[0]!, v)));
   }
 
   /** Figures, dates and years in the text that no tool returned. */
@@ -96,7 +124,11 @@ export function problemWith(sentence: string, isFirst: boolean, sources: Sources
     }
   }
   const bad = sources.unsupported(sentence);
-  return bad.length ? `These figures or dates are not in the tool results: ${bad.join(", ")}.` : null;
+  if (bad.length) return `These figures or dates are not in the tool results: ${bad.join(", ")}.`;
+  const misplaced = sources.misplaced(sentence);
+  return misplaced.length
+    ? `${misplaced.join(", ")} is not the distance to a cap line. The tool results give those distances as "over" or "under".`
+    : null;
 }
 
 /** Splits streamed text into sentences, so each one is checked before it is shown. */

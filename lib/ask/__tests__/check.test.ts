@@ -71,3 +71,23 @@ describe("sentence splitting", () => {
     expect(parts).toContain("The Lakers send $41.2M and take $49.0M. ");
   });
 });
+
+describe("a distance to a cap line", () => {
+  // Taken from real answers: Monk for McBride leaves the Knicks $16,233,512 over the matching limit and $15,424,165 over the second apron.
+  const s = sources('{"over_by":"$16,233,512","after_the_trade":{"first_apron":"$28,095,165 over","second_apron":"$15,424,165 over"},"apron":"$221,686,000","allowed":"$3,956,523"}');
+
+  it("must be one that a tool gave as such", () => {
+    expect(s.misplaced("That puts NYK over the apron by $16,233,512.")).toEqual(["$16,233,512"]);
+    expect(s.misplaced("It would finish against a second-apron line of $221,686,000, which is $16.2M over.")).toEqual(["$16.2M"]);
+    expect(s.misplaced("They end $16,233,512 above the second apron.")).toEqual(["$16,233,512"]);
+    expect(s.misplaced("That puts NYK over the second apron by $15,424,165.")).toEqual([]);
+    expect(s.misplaced("They end $15.4M above the second apron.")).toEqual([]);
+  });
+
+  it("is not confused with the amount over the matching limit", () => {
+    expect(s.misplaced("That is over the salary-matching limit by $16.2M.")).toEqual([]);
+    expect(s.misplaced("Teams above the second apron can take back 100% of outgoing salary, and this is over that limit by $16,233,512.")).toEqual([]);
+    expect(s.misplaced("New York finishes at $221,686,000, over the second apron.")).toEqual([]);
+    expect(s.misplaced("The hard cap at the first apron leaves $390,548 of headroom.")).toEqual([]);
+  });
+});
