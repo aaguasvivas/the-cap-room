@@ -59,8 +59,10 @@ interface SideComputed {
   inMatched: Player[];
   inTwoWays: Player[];
   postTotal: number;
-  /** Counts toward the two aprons only: unlikely bonuses and similar charges, moved with the players. */
+  /** Counts toward the two aprons only, after the traded players' bonuses have moved. */
   apronOnly: number;
+  /** The part of apronOnly that is unlikely bonuses. */
+  bonuses: number;
   regime: Regime;
   room: Room;
   aggregated: boolean;
@@ -92,7 +94,7 @@ function bonusesOf(players: Player[]): number {
 function apronFigure(s: SideComputed): string {
   const total = usd(s.postTotal + s.apronOnly);
   return s.apronOnly > 0
-    ? `${total} counted toward the aprons (${usd(s.postTotal)} of salary plus ${usd(s.apronOnly)} that only the aprons count, such as unlikely bonuses)`
+    ? `${total} counted toward the aprons (${usd(s.postTotal)} of salary plus ${usd(s.apronOnly)} that only the aprons count${s.bonuses > 0 ? `, with ${usd(s.bonuses)} of unlikely bonuses in it` : ""})`
     : total;
 }
 
@@ -123,12 +125,12 @@ function roomCaveat(sheet: TeamCapSheet): string {
 
 /**
  * A failed match can still work through a trade exception, which this engine
- * does not apply. Said only when the exceptions could cover an incoming player.
+ * does not apply. Said only when one of them could cover an incoming player.
  */
 function tradeExceptionNote({ sheet, inMatched }: SideComputed, year: LeagueYear): string {
   const smallest = Math.min(...inMatched.map((p) => salaryFor(p, year)));
-  return (sheet.capCharges?.tradeExceptions ?? 0) >= smallest
-    ? ` ${sheet.team} also holds unused trade exceptions, which this check does not apply.`
+  return (sheet.capCharges?.largestTradeException ?? 0) >= smallest
+    ? ` ${sheet.team} also holds an unused trade exception of ${usd(sheet.capCharges!.largestTradeException)}, which this check does not apply.`
     : "";
 }
 
@@ -220,6 +222,7 @@ export function validateTrade(proposal: TradeProposal, ctx: TradeContext): Verdi
       inTwoWays: [],
       postTotal: 0,
       apronOnly: 0,
+      bonuses: 0,
       regime: "below-apron",
       room: "none",
       aggregated: false,
@@ -241,9 +244,11 @@ export function validateTrade(proposal: TradeProposal, ctx: TradeContext): Verdi
   for (const s of resolved) {
     s.postTotal = s.sheet.totalSalary - s.outSalary + s.inSalary;
     const other = s === sa ? sb : sa;
-    s.apronOnly = s.sheet.capCharges
-      ? s.sheet.capCharges.apronOnly - bonusesOf(s.outPlayers) + bonusesOf(other.outPlayers)
-      : 0;
+    if (s.sheet.capCharges) {
+      const moved = bonusesOf(other.outPlayers) - bonusesOf(s.outPlayers);
+      s.apronOnly = s.sheet.capCharges.apronOnly + moved;
+      s.bonuses = bonusesOf(s.sheet.players) + moved;
+    }
     s.regime = regimeFor(s.postTotal + s.apronOnly);
     s.room = roomFor(s.sheet, s.postTotal, s.inSalary, s.outSalary);
     const largestOut = Math.max(0, ...s.outMatched.map((p) => salaryFor(p, proposal.leagueYear)));

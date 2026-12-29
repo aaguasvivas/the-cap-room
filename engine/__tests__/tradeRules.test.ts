@@ -434,6 +434,7 @@ describe("a line passes only on data that is loaded", () => {
     const over = swap({ ...trade, charges: { apronOnly: 4_015_001 } });
     expect(byId(over, "MEM", "salary-matching")?.status).toBe("fail");
     expect(byId(over, "MEM", "salary-matching")?.detail).toContain("$209,015,001");
+    expect(byId(over, "MEM", "salary-matching")?.detail).not.toContain("unlikely bonuses"); // none on this roster
     expect(over.legal).toBe(false);
   });
 
@@ -472,9 +473,9 @@ describe("a line passes only on data that is loaded", () => {
 
   it("names unused trade exceptions on a failed match only when one could cover the incoming player", () => {
     const failed = { out: 5_000_000, back: 25_000_000, total: 180_000_000 };
-    const note = "holds unused trade exceptions";
-    expect(byId(swap({ ...failed, charges: { tradeExceptions: 30_000_000 } }), "MEM", "salary-matching")?.detail).toContain(note);
-    expect(byId(swap({ ...failed, charges: { tradeExceptions: 1_000_000 } }), "MEM", "salary-matching")?.detail).not.toContain(note);
+    const note = "holds an unused trade exception of $25,000,000";
+    expect(byId(swap({ ...failed, charges: { tradeExceptions: 30_000_000, largestTradeException: 25_000_000 } }), "MEM", "salary-matching")?.detail).toContain(note);
+    expect(byId(swap({ ...failed, charges: { tradeExceptions: 30_000_000, largestTradeException: 24_999_999 } }), "MEM", "salary-matching")?.detail).not.toContain("trade exception");
   });
 
   it("flags cap room when cap holds are not loaded", () => {

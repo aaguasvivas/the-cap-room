@@ -161,11 +161,11 @@ list for a team shows as unavailable.
 `capCharges` in each roster file comes from the same Capsheets pages:
 
 - `capHolds`: the printed cap hold total.
-- `tradeExceptions`: all unused trade exceptions added together.
-- `apronOnly`: the printed apron total minus the salary total. It is mostly
-  unlikely bonuses, plus a league adjustment for some minimum contracts. The
-  bonus of each player is `unlikelyBonus` on his row, and it moves with him in a
-  trade.
+- `tradeExceptions`: all unused trade exceptions added together, and
+  `largestTradeException`: the biggest one.
+- `apronOnly`: the printed apron total minus the printed salary total. The page
+  names unlikely bonuses per player. They are `unlikelyBonus` on the player's
+  row, and they move with him in a trade.
 
 The aprons are compared with salaries plus `apronOnly`. A team has cap room only
 if its salaries, cap holds, trade exceptions and unused mid-level and bi-annual
@@ -223,6 +223,8 @@ teams keeps the stat row of 2025-26; the app joins by player name. On
 - **Cash already sent or received this season** is not loaded, so the cash check
   covers one trade at a time. The ledger says so.
 - **Trade exceptions** count against cap room, but the engine does not use one to
-  complete a trade. A failed match says so when a team holds enough of them.
-- **The minimum-contract part of `apronOnly`** stays with its team in a trade,
-  because the source does not print it for every player.
+  complete a trade. A failed match says so when the largest one could cover an
+  incoming player.
+- **The rest of `apronOnly`**, beyond unlikely bonuses, is $260,173 to $1,091,658
+  for eight teams. It stays with its team in a trade, because the source does not
+  print it per player for every team.

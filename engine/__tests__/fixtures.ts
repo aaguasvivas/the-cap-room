@@ -80,7 +80,7 @@ export function sheetFor(
     players,
     "2026-27",
     exceptionsLeft,
-    capCharges && { capHolds: 0, tradeExceptions: 0, apronOnly: 0, ...capCharges },
+    capCharges && { capHolds: 0, tradeExceptions: 0, largestTradeException: 0, apronOnly: 0, ...capCharges },
   );
 }
 

@@ -132,6 +132,7 @@ describe("exception availability follows apron status", () => {
     const sheet = computeCapSheet("TOR", [mkPlayer({ salary: 208_000_000 })], "2026-27", undefined, {
       capHolds: 0,
       tradeExceptions: 0,
+      largestTradeException: 0,
       apronOnly: 2_000_000,
     });
     const gap = (key: string) => sheet.distances.find((d) => d.key === key)?.distance;

@@ -228,7 +228,7 @@ def capsheet(code: str, season: str) -> dict:
         raise Mismatch(f"{where}: {len(rows['roster'])} contracts, header says {expected}")
 
     exceptions: dict[str, int] = {}
-    trade_exceptions = 0
+    trade_exceptions = []
     for table in parser.tables:
         for cells in table:
             if len(cells) == 3:
@@ -236,7 +236,7 @@ def capsheet(code: str, season: str) -> dict:
                     month, day, year = map(int, cells[0]["text"].split("/"))
                     if date(2000 + year, month, day) < date.fromisoformat(as_of()):
                         raise Mismatch(f"{where}: {cells[1]['text']} expired on {cells[0]['text']}")
-                    trade_exceptions += dollars(cells[2]["text"])
+                    trade_exceptions.append(dollars(cells[2]["text"]))
                 for pattern, key in EXCEPTIONS:
                     if pattern.match(cells[1]["text"]):
                         exceptions[key] = dollars(cells[2]["text"])
@@ -452,7 +452,8 @@ def build(code: str, people: dict[str, dict], notes: list[str]) -> dict:
         "exceptionsLeft": now["exceptions"],
         "capCharges": {
             "capHolds": extra["capHolds"],
-            "tradeExceptions": now["tradeExceptions"],
+            "tradeExceptions": sum(now["tradeExceptions"]),
+            "largestTradeException": max(now["tradeExceptions"], default=0),
             "apronOnly": extra["apronOnly"],
         },
         "players": players,

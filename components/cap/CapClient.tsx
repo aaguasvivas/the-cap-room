@@ -20,6 +20,7 @@ export function CapClient() {
   const teams = useTeams();
   const sheet = useCapsheet(team);
   const s = sheet.data;
+  const bonuses = s?.players.reduce((sum, p) => sum + (p.unlikelyBonus ?? 0), 0) ?? 0;
 
   return (
     <div className="space-y-5">
@@ -70,7 +71,8 @@ export function CapClient() {
                     <LineDistances distances={s.distances} />
                     {!!s.capCharges?.apronOnly && (
                       <p className="mt-2 text-[12px] leading-snug text-silver">
-                        Both aprons also count {usd(s.capCharges.apronOnly)} that team salary does not, such as unlikely bonuses.
+                        Both aprons also count {usd(s.capCharges.apronOnly)} that team salary does not
+                        {bonuses > 0 && `, with ${usd(bonuses)} of unlikely bonuses in it`}.
                       </p>
                     )}
                   </div>

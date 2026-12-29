@@ -13,6 +13,7 @@
   "capCharges": {
     "capHolds": 16256552,
     "tradeExceptions": 12064551,
+    "largestTradeException": 7004114,
     "apronOnly": 1608889
   },
   "players": [

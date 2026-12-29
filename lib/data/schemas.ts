@@ -71,6 +71,7 @@ export const RosterFileSchema = z
         capHolds: z.number().int().nonnegative(),
         /** Unused trade exceptions, added together. */
         tradeExceptions: z.number().int().nonnegative(),
+        largestTradeException: z.number().int().nonnegative(),
         /** The source's apron total minus its salary total. */
         apronOnly: z.number().int().nonnegative(),
       })

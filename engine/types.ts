@@ -78,7 +78,9 @@ export interface CapCharges {
   capHolds: number;
   /** All unused trade exceptions added together. */
   tradeExceptions: number;
-  /** Mostly unlikely bonuses, plus the league's adjustment for some minimum contracts. */
+  /** Two trade exceptions cannot be combined, so this one decides what a team could take in. */
+  largestTradeException: number;
+  /** The printed apron total minus salaries. Unlikely bonuses are the part that is known per player. */
   apronOnly: number;
 }
 
