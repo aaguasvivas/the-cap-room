@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { CapClient } from "@/components/cap/CapClient";
 import { PreloadApi } from "@/components/shell/PreloadApi";
+import { EMPTY_STATE } from "@/lib/tradeUrl";
 
 export const metadata = { title: "Cap Sheet" };
 
@@ -10,7 +11,7 @@ export default async function CapPage({
 }: {
   searchParams: Promise<{ team?: string }>;
 }) {
-  const team = ((await searchParams).team ?? "SAC").toUpperCase();
+  const team = ((await searchParams).team ?? EMPTY_STATE.a).toUpperCase();
   const hrefs = ["/api/teams", ...(/^[A-Z]{2,4}$/.test(team) ? [`/api/teams/${team}/capsheet`] : [])];
   return (
     <>

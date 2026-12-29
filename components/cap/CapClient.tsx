@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { usd, usdM } from "@/engine/format";
 import { useCapsheet, useTeams } from "@/lib/hooks";
+import { EMPTY_STATE } from "@/lib/tradeUrl";
 import { Card, PageHeader, StatusChip, WarnChip } from "@/components/ui/bits";
 import { TeamSelect } from "@/components/ui/TeamSelect";
 import { Thermometer } from "@/components/viz/Thermometer";
@@ -14,7 +15,7 @@ import { MultiYearStrip } from "./MultiYearStrip";
 export function CapClient() {
   const router = useRouter();
   const params = useSearchParams();
-  const team = (params.get("team") ?? "SAC").toUpperCase();
+  const team = (params.get("team") ?? EMPTY_STATE.a).toUpperCase();
 
   const teams = useTeams();
   const sheet = useCapsheet(team);

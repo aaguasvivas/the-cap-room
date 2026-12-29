@@ -1,4 +1,5 @@
 import type { TradeProposal } from "@/engine/types";
+import { OLD_PLAYER_IDS } from "./oldPlayerIds";
 
 /**
  * The whole proposal lives in the URL: /trade?a=SAC&b=LAL&give=..&get=..
@@ -15,9 +16,10 @@ export interface TradeUrlState {
   picksB: number[];
 }
 
+/** With no teams in the link, start from the first two by name, the order of the team menus. */
 export const EMPTY_STATE: TradeUrlState = {
-  a: "SAC",
-  b: "LAL",
+  a: "ATL",
+  b: "BOS",
   give: [],
   get: [],
   cashA: 0,
@@ -27,6 +29,7 @@ export const EMPTY_STATE: TradeUrlState = {
 };
 
 const list = (v: string | null): string[] => (v ? v.split(".").filter(Boolean) : []);
+const players = (v: string | null): string[] => list(v).map((id) => OLD_PLAYER_IDS[id] ?? id);
 const years = (v: string | null): number[] =>
   list(v)
     .map(Number)
@@ -40,8 +43,8 @@ export function parseTradeUrl(params: URLSearchParams): TradeUrlState {
   return {
     a: (params.get("a") ?? EMPTY_STATE.a).toUpperCase(),
     b: (params.get("b") ?? EMPTY_STATE.b).toUpperCase(),
-    give: list(params.get("give")),
-    get: list(params.get("get")),
+    give: players(params.get("give")),
+    get: players(params.get("get")),
     cashA: money(params.get("cashA")),
     cashB: money(params.get("cashB")),
     picksA: years(params.get("picksA")),
@@ -82,14 +85,10 @@ export function toProposal(s: TradeUrlState): TradeProposal {
   };
 }
 
-/**
- * "Build a trade around" a player. SAC is the home desk: a Kings player is
- * offered to LAL, anyone else is brought in to SAC from their own team.
- */
+/** "Build a trade around" a player: their own team sends them, and the other side is open to change. */
 export function tradeUrlFor(p: { team: string; playerId: string }): string {
-  return p.team === "SAC"
-    ? serializeTradeUrl({ ...EMPTY_STATE, give: [p.playerId] })
-    : serializeTradeUrl({ ...EMPTY_STATE, b: p.team, get: [p.playerId] });
+  const other = p.team === EMPTY_STATE.b ? EMPTY_STATE.a : EMPTY_STATE.b;
+  return serializeTradeUrl({ ...EMPTY_STATE, a: p.team, b: other, give: [p.playerId] });
 }
 
 /** Both sides send something → worth validating. */

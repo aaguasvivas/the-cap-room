@@ -29,7 +29,7 @@ export function PlayersClient() {
   const teams = useApi<TeamsResponse>("/api/teams");
   const stats = useApi<StatsResponse>("/api/stats");
 
-  const [team, setTeam] = useState((params.get("team") ?? "SAC").toUpperCase());
+  const [team, setTeam] = useState((params.get("team") ?? "ALL").toUpperCase());
   const [pos, setPos] = useState<string | null>(null);
   const [q, setQ] = useState(params.get("q") ?? "");
   const [compare, setCompare] = useState<string[]>([]);
