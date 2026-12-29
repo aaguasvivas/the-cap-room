@@ -154,8 +154,9 @@ export default function ScoresPage() {
           </li>
           <li>
             This is the second full run. The first one gave {first}. Its grader had marked seven right answers wrong, because it knew
-            the roster rule by one name only, and that was corrected. Then a review wrote wrong answers that the grader still passed.
-            The grader and the site&apos;s own check became stricter, and all three models ran again.
+            the roster rule by one name only, and that was corrected. Then two reviewers found wrong answers that the grader or the
+            site&apos;s own check still passed, and faults in two of the assistant&apos;s tools. Those were fixed, and all three models
+            ran again.
           </li>
         </ul>
       </section>

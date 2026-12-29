@@ -188,22 +188,22 @@
    },
    {
     "type": "text",
-    "text": "The Lakers can send Austin Reaves ($41.2M) to Sacramento for Zach LaVine ($49.0M), since they can take back up to $51.8M under salary matching. "
+    "text": "The engine passes salary matching for the Lakers, who take back $49.0M with up to $51.8M allowed, and for the Kings, where LaVine currently plays. "
    },
    {
     "type": "text",
-    "text": "Taking back more than they send hard-caps the Lakers at the first apron ($209.0M) for the rest of 2026-27, and they would finish $390,548 under it. "
+    "text": "The catch is that this hard-caps the Lakers at the first apron ($209.0M) for the rest of 2026-27, and they would finish $390,548 under it. "
    },
    {
     "type": "text",
-    "text": "Trade freezes were not checked for either team because signing dates are not loaded, so check those before relying on this verdict."
+    "text": "Trade freezes were not checked for either team because signing dates are not loaded, so confirm those before relying on this verdict."
    },
    {
     "type": "done",
     "status": "answered",
     "model": "claude-sonnet-5-6",
     "dataDate": "2026-12-29",
-    "ms": 3511
+    "ms": 3353
    }
   ]
  },
@@ -427,46 +427,38 @@
    },
    {
     "type": "text",
-    "text": "The engine fails it on the Stepien rule: "
+    "text": "The Stepien rule fails for Sacramento: sending both picks would leave the Kings with no first-round pick in 2027 and 2028, and a team may not go without one in consecutive future drafts. "
    },
    {
     "type": "text",
-    "text": "Sacramento would be left with no first-round pick in both 2027 and 2028, and a team may not go without one in consecutive future drafts. "
+    "text": "Salary matching passes for both teams, and the engine found these fixes:\n\n"
    },
    {
     "type": "text",
-    "text": "Salary matching passes for both teams, but Sacramento would be hard-capped at the first apron ($209.0M), with $7.8M of room after the trade.\n\n"
+    "text": "- Sacramento sends its 2029 first instead of its 2028 first\n"
    },
    {
     "type": "text",
-    "text": "Any one of these changes passes the engine, and each still triggers that hard cap:\n"
+    "text": "- Sacramento sends its 2030 first instead of its 2028 first\n"
    },
    {
     "type": "text",
-    "text": "- Sacramento sends its 2029 first instead of its 2028 first.\n"
+    "text": "- Sacramento keeps its 2027 first\n"
    },
    {
     "type": "text",
-    "text": "- Sacramento sends its 2030 first instead of its 2028 first.\n"
+    "text": "- Sacramento keeps its 2028 first\n\n"
    },
    {
     "type": "text",
-    "text": "- Sacramento keeps its 2027 first.\n"
-   },
-   {
-    "type": "text",
-    "text": "- Sacramento keeps its 2028 first.\n\n"
-   },
-   {
-    "type": "text",
-    "text": "Trade freezes were not checked for either team, and the Stepien rule was not checked for the Lakers because their picks aren't loaded."
+    "text": "Each fix still hard-caps Sacramento at the $209.0M first apron, and the engine did not check trade freezes for either team or the Stepien rule for the Lakers."
    },
    {
     "type": "done",
     "status": "answered",
     "model": "claude-sonnet-5-6",
     "dataDate": "2026-12-29",
-    "ms": 4414
+    "ms": 5655
    }
   ]
  },
@@ -486,7 +478,7 @@
    },
    {
     "type": "text",
-    "text": "No team is over the second apron of $221,686,000, according to data as of December 29, 2026. "
+    "text": "No team is over the second apron of $221,686,000, based on data as of 2026-12-29. "
    },
    {
     "type": "text",
@@ -494,34 +486,22 @@
    },
    {
     "type": "text",
-    "text": "- Orlando Magic: "
+    "text": "- Orlando Magic: $64,480 under\n"
    },
    {
     "type": "text",
-    "text": "$64,480 under\n"
+    "text": "- Golden State Warriors: $347,568 under\n"
    },
    {
     "type": "text",
-    "text": "- Golden State Warriors: "
-   },
-   {
-    "type": "text",
-    "text": "$347,568 under\n"
-   },
-   {
-    "type": "text",
-    "text": "- New York Knicks: "
-   },
-   {
-    "type": "text",
-    "text": "$809,347 under"
+    "text": "- New York Knicks: $809,347 under"
    },
    {
     "type": "done",
     "status": "answered",
     "model": "claude-sonnet-5-6",
     "dataDate": "2026-12-29",
-    "ms": 2747
+    "ms": 2924
    }
   ]
  }

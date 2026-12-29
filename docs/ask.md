@@ -69,6 +69,6 @@ The questions include trades that are legal, trades that are not, wrong premises
 3. `evals/questions.json`, held-out part committed. Then the grader, the freeze script and the runner.
 4. `find_trade_fixes`.
 5. Rebase on the data branch, freeze the expected answers, tune on the development part only.
-6. Run the held-out part once per model. Choose the model. (Done a second time after the review made the grader and the site's check stricter. The first run is in `evals/results/first-run/`.)
+6. Run the held-out part once per model. Choose the model. (Done a second time after the reviews led to a stricter grader, a stricter check on the text and changes in two tools. The first run is in `evals/results/first-run/`.)
 7. `/ask/scores` from the committed result files. Recorded answers. README section.
 8. Check at 375 px and desktop, independent review, pull request.

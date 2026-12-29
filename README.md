@@ -99,20 +99,26 @@ flowchart LR
 
 ### Scores
 
-42 held-out questions, one run per model on 2026-12-29, medium effort:
+42 held-out questions, each asked once per model on 2026-12-29, at medium effort.
+Costs are for a warm prompt cache. The first question after five quiet minutes
+costs about one cent more on Sonnet.
 
 | Model | Right | Cost of an answer | Median time |
 |---|---|---|---|
-| **Claude Sonnet 5.6** (used on the site) | 42 of 42 | $0.007 | 3.1 s |
-| Claude Opus 5.6 | 42 of 42 | $0.014 | 3.1 s |
-| Claude Haiku 5.5 | 39 of 42 | $0.0006 | 2.7 s |
+| **Claude Sonnet 5.6** (used on the site) | 42 of 42 | $0.008 | 3.5 s |
+| Claude Opus 5.6 | 42 of 42 | $0.015 | 3.9 s |
+| Claude Haiku 5.5 | 41 of 42 | $0.0006 | 3.2 s |
 
 The expected answers come from the engine, so the score measures the assistant:
 the right trade checked, and the result reported correctly. It does not measure
 whether the engine models the CBA correctly. 42 questions is a small test, and a
 perfect score on it is consistent with a true rate as low as 92% (95% interval).
-[`/ask/scores`](https://the-cap-room.vercel.app/ask/scores) shows every question,
-each wrong answer, and what was corrected in the grader after the run.
+
+This is the second full run. After the first one (42, 42 and 39), reviewers found
+faults in the grader, in the check on the text and in two tools. Those were fixed,
+and all three models ran again. The first run is in `evals/results/first-run/`.
+[`/ask/scores`](https://the-cap-room.vercel.app/ask/scores) shows every question
+and each wrong answer.
 
 ### Limits
 
@@ -129,7 +135,7 @@ each wrong answer, and what was corrected in the grader after the run.
 
 ### Run the evals
 
-These call the Claude API and cost money (about $0.31 for the held-out questions
+These call the Claude API and cost money (about $0.32 for the held-out questions
 on Sonnet), except where noted:
 
 ```bash
