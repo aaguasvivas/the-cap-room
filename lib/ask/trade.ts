@@ -1,4 +1,4 @@
-import { statusLabel, classifyTotal, salaryFor } from "@/engine/capsheet";
+import { salaryFor } from "@/engine/capsheet";
 import { LEAGUE_YEAR } from "@/engine/constants";
 import { usd } from "@/engine/format";
 import { FIRST_FUTURE_DRAFT, STEPIEN_HORIZON_YEARS } from "@/engine/picks";
@@ -104,20 +104,19 @@ export function tradeCard(state: TradeUrlState, verdict: Verdict, league: League
 export function tradeReport(state: TradeUrlState, verdict: Verdict, league: League) {
   const a = sideOf(state.a, state.give, state.picksA, state.cashA, league);
   const b = sideOf(state.b, state.get, state.picksB, state.cashB, league);
-  const side = (s: typeof a, incoming: number) => {
-    const after = s.payroll - s.out + incoming;
-    return {
-      team: `${s.team} (${league.teamNames[s.team]})`,
-      sends: s.sends,
-      salary_out: usd(s.out),
-      salary_in: usd(incoming),
-      payroll_before: usd(s.payroll),
-      payroll_after: usd(after),
-      status_after: statusLabel(classifyTotal(after)),
-    };
-  };
+  const side = (s: typeof a, incoming: number) => ({
+    team: `${s.team} (${league.teamNames[s.team]})`,
+    sends: s.sends,
+    salary_out: usd(s.out),
+    salary_in: usd(incoming),
+    payroll_before: usd(s.payroll),
+    payroll_after: usd(s.payroll - s.out + incoming),
+  });
   const full = (c: RuleCheck) => ({ team: c.team, rule: c.id, headline: c.headline, detail: c.detail });
-  const short = (c: RuleCheck) => `${c.team} ${c.headline}`;
+  const short = (c: RuleCheck) => `${c.team} ${c.headline}`.trim();
+  // Both teams get the same long explanation, so the second line of a rule drops it.
+  const once = (c: RuleCheck, i: number, all: RuleCheck[]) =>
+    all.findIndex((x) => x.id === c.id) === i ? full(c) : { team: c.team, rule: c.id, headline: c.headline };
   const rest = verdict.checks.filter((c) => !isNotChecked(c));
   return {
     verdict: verdict.legal ? "legal" : "not legal",
@@ -125,8 +124,8 @@ export function tradeReport(state: TradeUrlState, verdict: Verdict, league: Leag
     side_2: side(b, a.out),
     failed: rest.filter((c) => c.status === "fail").map(full),
     flagged: rest.filter((c) => c.status === "warning").map(full),
-    not_checked: verdict.checks.filter(isNotChecked).map(full),
+    not_checked: verdict.checks.filter(isNotChecked).map(once),
     passed: rest.filter((c) => c.status === "pass").map((c) => (c.id === "salary-matching" ? full(c) : short(c))),
-    not_in_play: rest.filter((c) => c.status === "n/a").map(short),
+    other_lines: rest.filter((c) => c.status === "n/a").map(short),
   };
 }

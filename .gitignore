@@ -36,3 +36,8 @@ __pycache__/
 
 # vitest results cache
 .vitest/
+
+# Eval runs for tuning, and the local record of what they cost
+/evals/results/dev/
+/evals/spend.tsv
+/evals/.*

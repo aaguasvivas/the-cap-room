@@ -6,6 +6,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { loadLeague } from "@/lib/ask/league";
 import { MODELS, type Effort, type ModelId } from "@/lib/ask/models";
 import { ask } from "@/lib/ask/run";
+import { logSpend } from "./spend";
 
 async function main() {
   const [model, effort, ...questions] = process.argv.slice(2);
@@ -22,6 +23,7 @@ async function main() {
     console.log(
       `[${run.status}] ${run.ms} ms, first text ${run.firstTextMs} ms, $${run.costUsd.toFixed(5)}, ${run.requests} requests, ${JSON.stringify(run.tokens)}`,
     );
+    logSpend(`one question, ${model} ${effort}`, run.costUsd);
     for (const c of run.calls) console.log(`  ${c.name} ${JSON.stringify(c.input)} -> ${c.label}`);
     for (const r of run.rejected) console.log(`  rejected: ${r.problem}\n    ${r.text}`);
     console.log(run.answer);

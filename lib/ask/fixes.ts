@@ -129,12 +129,18 @@ export function findFixes(state: TradeUrlState, league: League): { fixes: Fix[];
     )
     .sort((p, q) => p.size - q.size);
   const fixes: Fix[] = [];
+  const used = new Map<string, number>();
   for (const { x, y } of pairs) {
+    // Five versions of one idea help nobody, so each half appears in two fixes at most.
+    if ([x, y].some((e) => (used.get(e.target) ?? 0) >= PER_KIND)) continue;
     const next = y.apply(x.apply(state));
     const picks = [...next.picksA.map((year) => `a${year}`), ...next.picksB.map((year) => `b${year}`)];
     if (new Set(picks).size < picks.length) continue; // both edits landed on one pick
     const fix = attempt(next, `${x.text}, and ${y.text}`);
-    if (fix) fixes.push(fix);
+    if (fix) {
+      fixes.push(fix);
+      for (const e of [x, y]) used.set(e.target, (used.get(e.target) ?? 0) + 1);
+    }
     if (fixes.length === MAX_FIXES) break;
   }
   return { fixes, tried };

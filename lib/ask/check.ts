@@ -23,7 +23,8 @@ interface Money {
   slack: number;
 }
 
-function moneyIn(text: string): Money[] {
+/** Dollar figures in a text, with how far each one is rounded. */
+export function moneyIn(text: string): Money[] {
   return [...text.matchAll(MONEY)].map((m) => {
     const digits = (m[1] ?? m[3] ?? m[4] ?? "").replace(/,/g, "");
     const unit = UNIT[(m[2] ?? m[5] ?? "").toLowerCase()] ?? 1;
@@ -31,6 +32,9 @@ function moneyIn(text: string): Money[] {
     return { text: m[0].trim(), value: Number(digits) * unit, slack: unit === 1 ? 0 : (unit / 10 ** decimals) * 0.5 };
   });
 }
+
+/** True when the written figure is the exact value or a correct rounding of it. */
+export const covers = (m: Money, value: number): boolean => Math.abs(value - m.value) <= m.slack;
 
 function daysIn(text: string): string[] {
   const written = [...text.matchAll(DAY)].map((m) => `${MONTHS.findIndex((name) => name.startsWith(m[1]!.toLowerCase().slice(0, 3))) + 1}-${Number(m[2])}`);
@@ -64,7 +68,7 @@ export class Sources {
   /** Figures, dates and years in the text that no tool returned. */
   unsupported(text: string): string[] {
     const money = moneyIn(text)
-      .filter((m) => !this.money.some((v) => Math.abs(v - m.value) <= m.slack))
+      .filter((m) => !this.money.some((v) => covers(m, v)))
       .map((m) => m.text);
     const days = daysIn(text).some((d) => !this.days.has(d)) ? [...text.matchAll(DAY)].map((m) => m[0]) : [];
     const years = yearsIn(text).filter((y) => !this.years.has(y));

@@ -67,6 +67,14 @@ const player = (m: Match, league: League) => ({
   salary: salaries(m.player),
   ...(m.player.options?.length ? { options: m.player.options.map((o) => `${o.year} ${o.type} option`) } : {}),
   ...(m.player.tradeRestrictions?.length ? { restrictions: m.player.tradeRestrictions } : {}),
+  ...(m.player.unlikelyBonus ? { unlikely_bonus_this_season: `${usd(m.player.unlikelyBonus)}, counts toward the aprons only` } : {}),
+});
+
+/** The aprons count some money that payroll does not, so both totals are given. */
+const totals = (sheet: TeamCapSheet) => ({
+  payroll: usd(sheet.totalSalary),
+  ...(sheet.capCharges?.apronOnly ? { counted_toward_the_aprons: usd(sheet.totalSalary + sheet.capCharges.apronOnly) } : {}),
+  status: statusLabel(sheet.status),
 });
 
 /** "$2,100,000 under" or "$2,100,000 over", so the model never subtracts. */
@@ -176,10 +184,12 @@ export const TOOLS = {
         result: {
           team: `${team} (${league.teamNames[team]})`,
           season: LEAGUE_YEAR,
-          payroll: usd(sheet.totalSalary),
-          status: statusLabel(sheet.status),
+          ...totals(sheet),
           distance_to_lines: lines(sheet),
           dead_money: usd(sheet.deadMoney),
+          ...(sheet.capCharges
+            ? { cap_holds: usd(sheet.capCharges.capHolds), unused_trade_exceptions: usd(sheet.capCharges.tradeExceptions) }
+            : {}),
           standard_players: sheet.standardCount,
           two_way_players: sheet.twoWayCount,
           exceptions: sheet.exceptions.map((e) => ({ name: e.name, available: e.available, amount: usd(e.amount), reason: e.reason })),
@@ -206,14 +216,13 @@ export const TOOLS = {
           season: LEAGUE_YEAR,
           teams_over_each_line: Object.fromEntries(
             CAP_LINES.map((l) => {
-              const over = sheets.filter((s) => s.totalSalary > l.amount).map((s) => s.team);
+              const over = sheets.filter((s) => s.distances.some((d) => d.key === l.key && d.distance < 0)).map((s) => s.team);
               return [`${l.label.toLowerCase()} (${usd(l.amount)})`, { count: over.length, teams: over }];
             }),
           ),
           teams: sheets.map((s) => ({
             team: `${s.team} (${league.teamNames[s.team]})`,
-            payroll: usd(s.totalSalary),
-            status: statusLabel(s.status),
+            ...totals(s),
             ...lines(s),
           })),
         },
@@ -250,11 +259,10 @@ export const NOT_COVERED = [
   "trades of three or more teams",
   "second-round picks, and first-round picks that came from another team",
   "pick ownership for any team other than Sacramento",
-  "trade exceptions a team already holds",
+  "using a trade exception a team already holds",
   "sign-and-trade deals, base-year compensation and the poison pill",
   "dates when a newly signed or newly traded player can be moved",
-  "hard caps from earlier moves this season",
-  "unlikely bonuses, which count toward the aprons",
+  "hard caps from earlier moves this season, and cash a team already sent or received",
   "future cap projections",
 ];
 
@@ -277,6 +285,6 @@ export function runTool(name: string, input: unknown, league: League): { call: T
 }
 
 export const TOOL_DEFINITIONS = Object.entries(TOOLS).map(([name, t]) => {
-  const { $schema: _, ...schema } = z.toJSONSchema(t.input, { io: "input" });
-  return { name, description: t.description, input_schema: schema as { type: "object"; [k: string]: unknown } };
+  const { properties, required, additionalProperties } = z.toJSONSchema(t.input, { io: "input" });
+  return { name, description: t.description, input_schema: { type: "object" as const, properties, required, additionalProperties } };
 });

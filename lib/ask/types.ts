@@ -49,3 +49,10 @@ export type AskEvent =
   | { type: "failed"; reason: FailReason };
 
 export type FailReason = "limit" | "busy" | "timeout" | "unavailable";
+
+/** An answer saved from a real run, shown when Claude is not available. */
+export interface Recording {
+  question: string;
+  recordedOn: string;
+  events: AskEvent[];
+}

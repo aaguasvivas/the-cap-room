@@ -29,7 +29,7 @@ describe("check_trade", () => {
   it("sends every rule line to the model exactly once", () => {
     const { call, json } = run("check_trade", { side_1: { players: ["Zach LaVine"], first_round_picks: [2027, 2028] }, side_2: { players: ["Luka Doncic"] } });
     if (call.view.kind !== "trade") throw new Error("no trade card");
-    const sent = [...json.failed, ...json.flagged, ...json.not_checked, ...json.passed, ...json.not_in_play];
+    const sent = [...json.failed, ...json.flagged, ...json.not_checked, ...json.passed, ...json.other_lines];
     expect(sent).toHaveLength(call.view.trade.verdict.checks.length);
     expect(json.verdict).toBe("not legal");
     expect(json.failed.map((c: { rule: string }) => c.rule)).toContain("stepien");
