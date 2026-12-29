@@ -82,13 +82,13 @@ export const RosterFileSchema = z
   .superRefine((file, ctx) => {
     const bonuses = file.players.reduce((sum, p) => sum + (p.unlikelyBonus ?? 0), 0);
     if (bonuses > file.capCharges.apronOnly) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "unlikely bonuses add up to more than apronOnly" });
+      ctx.addIssue({ code: "custom", message: "unlikely bonuses add up to more than apronOnly" });
     }
     const seen = new Set<string>();
     for (const p of file.players) {
       if (seen.has(p.playerId)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: `duplicate playerId "${p.playerId}" in ${file.team}`,
         });
       }

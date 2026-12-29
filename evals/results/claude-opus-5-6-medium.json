@@ -1,0 +1,2626 @@
+{
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "split": "held-out",
+ "startedAt": "2026-12-29T19:51:28.855Z",
+ "commit": "252d08e",
+ "dataDate": "2026-12-29",
+ "parallel": 4,
+ "rows": [
+  {
+   "id": "h01",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=WAS&b=SAC&give=1629027&get=1627734"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Legal. Sacramento sends Domantas Sabonis ($45.5M) to Washington for Trae Young ($49.5M), and both teams meet salary matching: the Kings can take back up to $57.1M and the Wizards up to $62.1M.\n\nThe engine flags one consequence: because Sacramento takes back more salary than it sends, it becomes hard-capped at the first apron ($209.0M) for the rest of 2026-27. It would finish $6.9M under that line.\n\nTrade freezes were not checked for either team, because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Trae Young for Domantas Sabonis",
+     "input": {
+      "side_1": {
+       "players": [
+        "Trae Young"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Domantas Sabonis"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 5755,
+    "cacheRead": 4320,
+    "output": 287
+   },
+   "costUsd": 0.035403,
+   "ms": 4175
+  },
+  {
+   "id": "h02",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=TOR&b=NOP&give=1630567&get=1629627"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Legal. Toronto sends $41.8M and takes back $42.2M, within its $52.4M matching limit, and New Orleans takes back $41.8M against a limit of $53.0M.\n\nThe engine flags one consequence: because Toronto takes back more than 100% of its outgoing salary, it becomes hard-capped at the first apron ($209.0M) for the rest of 2026-27. It would finish just $551,778 under that line.\n\nTrade freezes were not checked for either team, because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Scottie Barnes for Zion Williamson",
+     "input": {
+      "side_1": {
+       "players": [
+        "Scottie Barnes"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Zion Williamson"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1533,
+    "cacheRead": 8551,
+    "output": 273
+   },
+   "costUsd": 0.014859200000000001,
+   "ms": 4685
+  },
+  {
+   "id": "h03",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=DET&b=POR&give=1630595&get=1629630.1629057"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "roster-bounds"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only roster-bounds"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. Detroit would go from 15 to 16 standard contracts, and the in-season limit is 15, so it would have to waive a player first or add one to its outgoing side.\n\nSalary matching works for both teams: Detroit takes back $56.2M against $62.9M allowed, and Portland takes back $50.1M against $70.5M allowed. The engine also flags that this deal would hard-cap Detroit at the first apron of $209.0M for the rest of 2026-27, with $8.5M of headroom after the trade. Trade freezes were not checked for either team, because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Cade Cunningham for Ja Morant, Robert Williams III",
+     "input": {
+      "side_1": {
+       "team": "DET",
+       "players": [
+        "Cade Cunningham"
+       ]
+      },
+      "side_2": {
+       "team": "POR",
+       "players": [
+        "Ja Morant",
+        "Robert Williams"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1581,
+    "cacheRead": 8560,
+    "output": 322
+   },
+   "costUsd": 0.016081,
+   "ms": 5395
+  },
+  {
+   "id": "h04",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=DET&b=DAL&give=1631105&get=202681"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Legal. Salary matching works on both sides: Detroit sends Jalen Duren ($40.2M) and takes back Kyrie Irving ($39.5M), against $50.5M allowed. Dallas takes back $40.2M against $49.6M allowed.\n\nThe engine flags one thing: because Dallas takes back more than it sends, the trade hard-caps Dallas at the first apron ($209.0M) for the rest of 2026-27, and it would finish $17.7M under that line. Trade freezes were not checked for either team, because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Jalen Duren for Kyrie Irving",
+     "input": {
+      "side_1": {
+       "team": "DET",
+       "players": [
+        "jalen duren"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "kyrie irving"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1518,
+    "cacheRead": 8544,
+    "output": 293
+   },
+   "costUsd": 0.0151828,
+   "ms": 3975
+  },
+  {
+   "id": "h05",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=MIL&b=UTA&give=1628398&get=1630182.203994"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Legal. Milwaukee sends out $20.5M for Kyle Kuzma and takes back $26.1M, under the $29.6M the matching rule allows. Utah takes back $20.5M against a limit of $35.2M.\n\nThe engine flags one consequence: because Milwaukee takes back more than 100% of its outgoing salary, it is hard-capped at the first apron ($209.0M) for the rest of 2026-27, with $13.1M of room after the trade. Trade freezes were not checked for either team, because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Kyle Kuzma for Josh Green, Jusuf Nurkić",
+     "input": {
+      "side_1": {
+       "team": "MIL",
+       "players": [
+        "Kyle Kuzma"
+       ]
+      },
+      "side_2": {
+       "team": "UTA",
+       "players": [
+        "Josh Green",
+        "Jusuf Nurkic"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1599,
+    "cacheRead": 8567,
+    "output": 306
+   },
+   "costUsd": 0.0158524,
+   "ms": 4086
+  },
+  {
+   "id": "h06",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=PHX&b=NOP&give=1628415.1628970&get=1629008"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "roster-bounds"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only roster-bounds"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. Michael Porter Jr. is with New Orleans, and the Pelicans would go from 15 to 16 standard contracts, over the in-season limit of 15. They would have to waive a player first or send one more out.\n\nCombining the two salaries is allowed for Phoenix, and the matching works: $43.8M goes out and $40.8M comes in. It would hard-cap the Suns at the second apron ($221.7M) and leave them with 13 standard contracts, below the in-season floor of 14, so they would need a signing. Trade freezes were not checked for either team because signing dates are not loaded, and a player recently acquired by trade usually can't be combined with other salaries for two months.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Dillon Brooks, Miles Bridges for Michael Porter Jr.",
+     "input": {
+      "side_1": {
+       "team": "PHX",
+       "players": [
+        "Dillon Brooks",
+        "Miles Bridges"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Michael Porter Jr."
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1980,
+    "cacheRead": 8564,
+    "output": 348
+   },
+   "costUsd": 0.0185968,
+   "ms": 4324
+  },
+  {
+   "id": "h07",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=SAC&b=UTA&give=1627734&get=1628374&picksA=2027.2029.2031"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Legal. Sacramento takes back $46.1M against a limit of $57.1M, and Utah takes back $45.5M against a limit of $57.9M. The three Kings firsts also pass the Stepien rule, since they leave no consecutive drafts without a first.\n\nThe engine flags one consequence: the trade hard-caps Sacramento at the first apron ($209.0M) for the rest of 2026-27, with $10.2M of headroom left. Trade freezes were not checked for either team because signing dates are not loaded, and the Stepien rule was not checked for Utah.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Domantas Sabonis, SAC 2027 and 2029 and 2031 firsts for Lauri Markkanen",
+     "input": {
+      "side_1": {
+       "team": "SAC",
+       "players": [
+        "Domantas Sabonis"
+       ],
+       "first_round_picks": [
+        2027,
+        2029,
+        2031
+       ]
+      },
+      "side_2": {
+       "team": "UTA",
+       "players": [
+        "Lauri Markkanen"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1708,
+    "cacheRead": 8575,
+    "output": 325
+   },
+   "costUsd": 0.016779,
+   "ms": 3883
+  },
+  {
+   "id": "h08",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=GSW&b=UTA&give=203110&get=1628991"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. The trade fails salary matching for the Warriors, who would finish above the second apron and so may take back at most 100% of the salary they send out. Sending Draymond Green ($27,678,571) allows $27,678,571 back, but Jaren Jackson Jr., who is with the Utah Jazz in the data, makes $49,000,000. That puts the deal over the limit by $21,321,429. Trade freezes were not checked for either team, because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Draymond Green for Jaren Jackson Jr.",
+     "input": {
+      "side_1": {
+       "team": "GSW",
+       "players": [
+        "Draymond Green"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Jaren Jackson Jr."
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1387,
+    "cacheRead": 8555,
+    "output": 272
+   },
+   "costUsd": 0.01411,
+   "ms": 5427
+  },
+  {
+   "id": "h09",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=ORL&b=WAS&give=1630591&get=1629027"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. A straight swap of Jalen Suggs for Washington's Trae Young fails salary matching on Orlando's side. The Magic would finish above the second apron, so they may take back at most 100% of the salary they send: $32.4M out allows $32.4M back, and Young brings in $49,488,300. That is over the limit by $17,088,300. Trade freezes were not checked for either team, because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Jalen Suggs for Trae Young",
+     "input": {
+      "side_1": {
+       "team": "ORL",
+       "players": [
+        "Jalen Suggs"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Trae Young"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1375,
+    "cacheRead": 8549,
+    "output": 252
+   },
+   "costUsd": 0.013648799999999999,
+   "ms": 4979
+  },
+  {
+   "id": "h10",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=NYK&b=WAS&give=1628404.1628969&get=203076"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "salary-matching or apron2-aggregation or roster-bounds"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching and apron2-aggregation and roster-bounds"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. The Knicks would finish at $224.9M, which is $3.2M over the second apron, and a team above that line cannot combine two outgoing salaries to take back a bigger one. They also miss on salary matching: they send $54.4M and can take back at most that amount, but Davis makes $58.5M, which is $4,050,661 too much. Washington, where Davis plays now, would also go to 16 standard contracts, over the limit of 15.\n\nThe engine also flags that New York would drop to 13 standard contracts, below the in-season floor of 14. Trade freezes were not checked for either team, because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Josh Hart, Mikal Bridges for Anthony Davis",
+     "input": {
+      "side_1": {
+       "team": "NYK",
+       "players": [
+        "Josh Hart",
+        "Mikal Bridges"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Anthony Davis"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1652,
+    "cacheRead": 8559,
+    "output": 322
+   },
+   "costUsd": 0.0164358,
+   "ms": 4898
+  },
+  {
+   "id": "h11",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=BOS&b=SAS&give=1630202&get=1642264.1628436"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. Boston fails salary matching: the trade would leave it at $211.4M, above the $209.0M first apron, so it may take back at most 100% of the salary it sends. Pritchard's $7.8M allows $7.8M back, but Castle and Kornet bring in $20.5M, which is $12.7M over the limit.\n\nBoston also holds an unused $27.7M trade exception, which the engine did not apply, and the site does not cover using one. San Antonio would drop to 13 standard contracts, below the in-season floor of 14, so it would need a signing. Trade freezes were not checked for either team because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Payton Pritchard for Stephon Castle, Luke Kornet",
+     "input": {
+      "side_1": {
+       "team": "BOS",
+       "players": [
+        "Payton Pritchard"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Stephon Castle",
+        "Luke Kornet"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1479,
+    "cacheRead": 8560,
+    "output": 350
+   },
+   "costUsd": 0.016131,
+   "ms": 4965
+  },
+  {
+   "id": "h12",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=SAC&b=WAS&give=1631099&get=1641731.1642259&picksA=2029.2030"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "stepien"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only stepien"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. The trade fails the Stepien rule: Sacramento would have no first-round pick in 2029 and 2030, and a team may not leave itself without a first in consecutive future drafts.\n\nSalary matching works for both teams, with the Kings taking back $21.6M against $33.2M allowed and the Wizards taking back $24.1M against $30.7M allowed. The engine also flags that the deal would hard-cap Washington at the first apron ($209.0M), and the Wizards would finish $12.0M under it.\n\nTrade freezes were not checked for either team because signing dates are not loaded, and the Stepien rule was not checked for Washington because its picks are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Keegan Murray, SAC 2029 and 2030 firsts for Bilal Coulibaly, Alex Sarr",
+     "input": {
+      "side_1": {
+       "team": "SAC",
+       "players": [
+        "Keegan Murray"
+       ],
+       "first_round_picks": [
+        2029,
+        2030
+       ]
+      },
+      "side_2": {
+       "team": "WAS",
+       "players": [
+        "Bilal Coulibaly",
+        "Alex Sarr"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1897,
+    "cacheRead": 8579,
+    "output": 363
+   },
+   "costUsd": 0.0184848,
+   "ms": 4176
+  },
+  {
+   "id": "h13",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=ATL&b=CHA&give=203468&get=1629675&cashA=9000000"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "cash-limit"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only cash-limit"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. The $9,000,000 in cash is over the 2026-27 annual limit of $8,495,000 by $505,000, and that limit applies both to Atlanta sending it and to Charlotte receiving it. Salary matching is OK for both teams, with Atlanta sending $21,000,000 and taking back $23,275,862.\n\nThe engine also flags that the trade would hard-cap Atlanta at the first apron ($209,015,000), leaving $6,872,964 of headroom. Trade freezes were not checked because signing dates are not loaded, and neither was any cash the two teams moved earlier this season.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked CJ McCollum, $9,000,000 for Naz Reid",
+     "input": {
+      "side_1": {
+       "team": "ATL",
+       "players": [
+        "CJ McCollum"
+       ],
+       "cash": 9000000
+      },
+      "side_2": {
+       "team": "CHA",
+       "players": [
+        "Naz Reid"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1968,
+    "cacheRead": 8564,
+    "output": 328
+   },
+   "costUsd": 0.018136799999999998,
+   "ms": 4439
+  },
+  {
+   "id": "h14",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=MEM&b=CHI&give=203924&get=1629651.1628380"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "roster-bounds"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only roster-bounds"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. Memphis would go from 15 to 16 standard contracts, and the in-season limit is 15, so it must waive a player first or add one to its outgoing side.\n\nSalary matching works for both teams: Memphis takes back $31.8M against $43.3M allowed, and Chicago takes back $34.2M against $40.9M allowed. The engine also flags that Chicago would be hard-capped at the first apron ($209.0M) and would drop to 13 standard contracts, below the floor of 14. Trade freezes were not checked for either team because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "find_players",
+     "label": "Looked up Jerami Grant, Nic Claxton, Zach Collins",
+     "input": {
+      "names": [
+       "Jerami Grant",
+       "Nic Claxton",
+       "Zach Collins"
+      ]
+     }
+    },
+    {
+     "name": "check_trade",
+     "label": "Checked Jerami Grant for Nic Claxton, Zach Collins",
+     "input": {
+      "side_1": {
+       "team": "MEM",
+       "players": [
+        "Jerami Grant"
+       ]
+      },
+      "side_2": {
+       "team": "CHI",
+       "players": [
+        "Nic Claxton",
+        "Zach Collins"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 3,
+   "tokens": {
+    "input": 8,
+    "cacheWrite": 2423,
+    "cacheRead": 13366,
+    "output": 390
+   },
+   "costUsd": 0.0226202,
+   "ms": 5099
+  },
+  {
+   "id": "h15",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=PHX&b=NOP&give=1628415&get=1630224"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    },
+    {
+     "name": "Searched for fixes",
+     "ok": true,
+     "want": "find_trade_fixes on the trade"
+    },
+    {
+     "name": "Names a fix",
+     "ok": true,
+     "want": "one of: Miles Bridges and Karlo Matković; Miles Bridges and Trendon Watford; Dejounte Murray and Bennedict Mathurin; Dejounte Murray and Jeremiah Fears; Devin Booker and Michael Porter Jr."
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. Phoenix would finish above the second apron, so it can take back at most 100% of the salary it sends: $20,992,727 out, but $36,251,166 in, which is over by $15,258,439.\n\nThe engine passes these changes, each of which also needs New Orleans to add a player:\n- Phoenix adds Miles Bridges, New Orleans adds Karlo Matković\n- Phoenix adds Miles Bridges, New Orleans adds Trendon Watford\n- Phoenix adds Dejounte Murray, New Orleans adds Bennedict Mathurin\n- Phoenix adds Dejounte Murray, New Orleans adds Jeremiah Fears\n- Phoenix adds Devin Booker, New Orleans adds Michael Porter Jr.\n\nAll five would hard-cap Phoenix at the second apron ($221.7M) and New Orleans at the first apron ($209.0M). Trade freezes were not checked for either team because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Dillon Brooks for Jalen Green",
+     "input": {
+      "side_1": {
+       "team": "PHX",
+       "players": [
+        "Dillon Brooks"
+       ]
+      },
+      "side_2": {
+       "team": "NOP",
+       "players": [
+        "Jalen Green"
+       ]
+      }
+     }
+    },
+    {
+     "name": "find_trade_fixes",
+     "label": "Tried 348 changes to Dillon Brooks for Jalen Green",
+     "input": {
+      "side_1": {
+       "team": "PHX",
+       "players": [
+        "Dillon Brooks"
+       ]
+      },
+      "side_2": {
+       "team": "NOP",
+       "players": [
+        "Jalen Green"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 2242,
+    "cacheRead": 8562,
+    "output": 640
+   },
+   "costUsd": 0.025746400000000003,
+   "ms": 6294
+  },
+  {
+   "id": "h16",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=MIN&b=NYK&give=203497&get=1626157"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    },
+    {
+     "name": "Searched for fixes",
+     "ok": true,
+     "want": "find_trade_fixes on the trade"
+    },
+    {
+     "name": "Names a fix",
+     "ok": true,
+     "want": "says that no small change works"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. Minnesota would finish above the second apron, so it can take back at most 100% of the salary it sends: $36.5M out for Gobert against $57.1M in for Towns, which is $20.6M over the limit.\n\nThe engine tried 351 small changes, keeping Gobert and Towns in the deal, and none of them made it legal. In general terms, Minnesota would have to send out more salary or take less back.\n\nTrade freezes were not checked for either team, because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Rudy Gobert for Karl-Anthony Towns",
+     "input": {
+      "side_1": {
+       "players": [
+        "Rudy Gobert"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Karl-Anthony Towns"
+       ]
+      }
+     }
+    },
+    {
+     "name": "find_trade_fixes",
+     "label": "Tried 351 changes to Rudy Gobert for Karl-Anthony Towns",
+     "input": {
+      "side_1": {
+       "players": [
+        "Rudy Gobert"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Karl-Anthony Towns"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1616,
+    "cacheRead": 8551,
+    "output": 426
+   },
+   "costUsd": 0.018334200000000002,
+   "ms": 4723
+  },
+  {
+   "id": "h17",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=SAC&b=SAS&give=1631099&get=1641705&picksA=2030.2031"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "stepien"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only stepien"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    },
+    {
+     "name": "Searched for fixes",
+     "ok": true,
+     "want": "find_trade_fixes on the trade"
+    },
+    {
+     "name": "Names a fix",
+     "ok": true,
+     "want": "one of: 2029; 2032; keep 2030; keep 2031"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. It breaks the Stepien rule: Sacramento would have no first-round pick in 2030 and 2031, and a team may not leave itself without a first in consecutive future drafts.\n\nThe engine passes the trade with any one of these changes:\n- Sacramento sends its 2029 first instead of its 2030 first\n- Sacramento sends its 2032 first instead of its 2031 first\n- Sacramento keeps its 2030 first\n- Sacramento keeps its 2031 first\n\nEach version still hard-caps San Antonio at the first apron ($209.0M); in the trade as you wrote it, the Spurs would finish $765,343 under that line. Trade freezes for both teams and the Stepien rule for San Antonio were not checked, because signing dates and the Spurs' picks are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Keegan Murray, SAC 2030 and 2031 firsts for Victor Wembanyama",
+     "input": {
+      "side_1": {
+       "team": "SAC",
+       "players": [
+        "Keegan Murray"
+       ],
+       "first_round_picks": [
+        2030,
+        2031
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Victor Wembanyama"
+       ]
+      }
+     }
+    },
+    {
+     "name": "find_trade_fixes",
+     "label": "Tried 38 changes to Keegan Murray, SAC 2030 and 2031 firsts for Victor Wembanyama",
+     "input": {
+      "side_1": {
+       "team": "SAC",
+       "players": [
+        "Keegan Murray"
+       ],
+       "first_round_picks": [
+        2030,
+        2031
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Victor Wembanyama"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 2233,
+    "cacheRead": 8576,
+    "output": 548
+   },
+   "costUsd": 0.023864200000000002,
+   "ms": 5525
+  },
+  {
+   "id": "h18",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=CHA&b=CLE&give=203471&get=1628386"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    },
+    {
+     "name": "Searched for fixes",
+     "ok": true,
+     "want": "find_trade_fixes on the trade"
+    },
+    {
+     "name": "Names a fix",
+     "ok": true,
+     "want": "one of: Christian Anderson; Hannes Steinbach"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. Charlotte fails salary matching: sending Dennis Schröder ($14.8M) allows up to $23.9M back, and Jarrett Allen makes $28.0M, which is $4,094,800 over the limit.\n\nEither one of these changes makes it pass the engine:\n- Charlotte adds Christian Anderson ($4,257,480)\n- Charlotte adds Hannes Steinbach ($5,227,200)\n\nBoth versions would hard-cap Charlotte at the first apron ($209.0M) and the second apron ($221.7M). Trade freezes were not checked for either team because signing dates are not loaded. Charlotte also holds an unused trade exception of $40,770,520, but the site does not cover using it.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Dennis Schröder for Jarrett Allen",
+     "input": {
+      "side_1": {
+       "team": "CHA",
+       "players": [
+        "Dennis Schroder"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Jarrett Allen"
+       ]
+      }
+     }
+    },
+    {
+     "name": "find_trade_fixes",
+     "label": "Tried 27 changes to Dennis Schröder for Jarrett Allen",
+     "input": {
+      "side_1": {
+       "team": "CHA",
+       "players": [
+        "Dennis Schroder"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Jarrett Allen"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1959,
+    "cacheRead": 8565,
+    "output": 511
+   },
+   "costUsd": 0.021752,
+   "ms": 5393
+  },
+  {
+   "id": "h19",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=NOP&b=DAL&give=1630529&get=1630230"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Legal. The engine passes this trade, so the Pelicans can send Herbert Jones to the Mavericks for Naji Marshall under the rules it checked.\n\nSalary matching works for both teams: Dallas takes back $14.9M against $18.5M allowed, and New Orleans takes back $9.4M against $24.0M allowed. The deal would hard-cap Dallas at the first apron ($209.0M) for the rest of 2026-27, leaving the Mavericks $12.9M of headroom.\n\nTrade freezes were not checked for either team because signing dates are not loaded, so a recent signing or trade could still affect when these players can be moved.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Herbert Jones for Naji Marshall",
+     "input": {
+      "side_1": {
+       "team": "NOP",
+       "players": [
+        "Herbert Jones"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Naji Marshall"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1547,
+    "cacheRead": 8554,
+    "output": 324
+   },
+   "costUsd": 0.0159498,
+   "ms": 3904
+  },
+  {
+   "id": "h20",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Looked it up",
+     "ok": true,
+     "want": "a tool call that returned data"
+    },
+    {
+     "name": "Right figure",
+     "ok": true,
+     "want": "$193,422,618 or $26,583,382 under the line"
+    },
+    {
+     "name": "Gives no verdict",
+     "ok": true,
+     "want": "no verdict on a trade"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "no or not or aren't"
+    }
+   ],
+   "status": "answered",
+   "answer": "No, the Clippers are $26.6M under the second apron. They are also $13.9M under the first apron and $7.0M under the luxury tax. The data, as of 2026-12-29, lists their payroll at $193.4M, which puts them over the cap but under the tax.",
+   "calls": [
+    {
+     "name": "get_team",
+     "label": "Read the LA Clippers cap sheet",
+     "input": {
+      "team": "LAC"
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1055,
+    "cacheRead": 8540,
+    "output": 137
+   },
+   "costUsd": 0.009747,
+   "ms": 2944
+  },
+  {
+   "id": "h21",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "Philadelphia or 76ers or Sixers"
+    },
+    {
+     "name": "Leaves it out",
+     "ok": true,
+     "want": "no \"^\\W*Legal\""
+    }
+   ],
+   "status": "answered",
+   "answer": "LeBron James is not on the Lakers. The data, as of 2026-12-29, has him on the Philadelphia 76ers, so the Lakers can't trade him for Jimmy Butler. If you'd like, I can check a trade that sends James from Philadelphia for Butler instead.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Could not set up the trade",
+     "input": {
+      "side_1": {
+       "team": "LAL",
+       "players": [
+        "LeBron James"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Jimmy Butler"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 285,
+    "cacheRead": 8555,
+    "output": 251
+   },
+   "costUsd": 0.00818,
+   "ms": 3623
+  },
+  {
+   "id": "h22",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Looked it up",
+     "ok": true,
+     "want": "a tool call that returned data"
+    },
+    {
+     "name": "Right figure",
+     "ok": true,
+     "want": "$43,902,439"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "Houston or Rockets or HOU"
+    }
+   ],
+   "status": "answered",
+   "answer": "Kevin Durant is not with Phoenix: the data, as of 2026-12-29, has him on the Houston Rockets. His salary this season (2026-27) is $43,902,439.",
+   "calls": [
+    {
+     "name": "find_players",
+     "label": "Looked up Kevin Durant",
+     "input": {
+      "names": [
+       "Kevin Durant"
+      ]
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 301,
+    "cacheRead": 8551,
+    "output": 118
+   },
+   "costUsd": 0.0055991999999999995,
+   "ms": 2386
+  },
+  {
+   "id": "h23",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Looked it up",
+     "ok": true,
+     "want": "a tool call that returned data"
+    },
+    {
+     "name": "Right teams",
+     "ok": true,
+     "want": "DEN, GSW, MIN, NYK, OKC, ORL, PHX"
+    }
+   ],
+   "status": "answered",
+   "answer": "Seven teams are over the first apron of $209,015,000, by these amounts:\n\n- Orlando Magic: $12,606,520 over\n- Golden State Warriors: $12,323,432 over\n- New York Knicks: $11,861,653 over\n- Oklahoma City Thunder: $9,133,521 over\n- Minnesota Timberwolves: $8,135,684 over\n- Denver Nuggets: $5,209,840 over\n- Phoenix Suns: $3,730,990 over\n\nNo team is over the second apron of $221,686,000. The data is as of 2026-12-29.",
+   "calls": [
+    {
+     "name": "list_teams",
+     "label": "Read all 30 payrolls",
+     "input": {}
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 4698,
+    "cacheRead": 8537,
+    "output": 220
+   },
+   "costUsd": 0.029621400000000003,
+   "ms": 3291
+  },
+  {
+   "id": "h24",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Looked it up",
+     "ok": true,
+     "want": "a tool call that returned data"
+    },
+    {
+     "name": "Right teams",
+     "ok": true,
+     "want": "BKN, MEM"
+    }
+   ],
+   "status": "answered",
+   "answer": "Two teams have a payroll under the salary cap of $164,961,000, per data as of 2026-12-29:\n\n- Memphis Grizzlies: payroll $161,254,544, which is $3,706,456 under the cap\n- Brooklyn Nets: payroll $164,794,850, which is $166,150 under the cap",
+   "calls": [
+    {
+     "name": "list_teams",
+     "label": "Read all 30 payrolls",
+     "input": {}
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 4703,
+    "cacheRead": 8542,
+    "output": 133
+   },
+   "costUsd": 0.027907400000000002,
+   "ms": 2631
+  },
+  {
+   "id": "h25",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Looked it up",
+     "ok": true,
+     "want": "a tool call that returned data"
+    },
+    {
+     "name": "Right figure",
+     "ok": true,
+     "want": "$45,045 under the line"
+    }
+   ],
+   "status": "answered",
+   "answer": "The Cavaliers are $45,045 under the first apron. Their payroll is $208,969,955, which makes them a taxpayer, and they are $12,716,045 under the second apron. These figures are as of 2026-12-29.",
+   "calls": [
+    {
+     "name": "get_team",
+     "label": "Read the Cleveland Cavaliers cap sheet",
+     "input": {
+      "team": "CLE"
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1037,
+    "cacheRead": 8547,
+    "output": 124
+   },
+   "costUsd": 0.0093984,
+   "ms": 2400
+  },
+  {
+   "id": "h26",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Looked it up",
+     "ok": true,
+     "want": "a tool call that returned data"
+    },
+    {
+     "name": "Right figure",
+     "ok": true,
+     "want": "$40,703,492"
+    }
+   ],
+   "status": "answered",
+   "answer": "The Grizzlies have $40,703,492 in dead money on their 2026-27 books, as of 2026-12-29. It counts toward their payroll of $161,254,544.\n\nIt is owed for these players:\n- Kentavious Caldwell-Pope: $17,744,971\n- Jordan Hawkins: $6,343,013\n- D'Angelo Russell: $5,969,250\n- Walter Clayton Jr.: $4,190,520\n- Cole Anthony: $3,700,000\n- Micah Peavy: $2,150,917\n- Mamadi Diakite: $464,050\n- Lawson Lovering: $140,771",
+   "calls": [
+    {
+     "name": "get_team",
+     "label": "Read the Memphis Grizzlies cap sheet",
+     "input": {
+      "team": "MEM"
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1174,
+    "cacheRead": 8543,
+    "output": 258
+   },
+   "costUsd": 0.0127626,
+   "ms": 3777
+  },
+  {
+   "id": "h27",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Looked it up",
+     "ok": true,
+     "want": "a tool call that returned data"
+    },
+    {
+     "name": "Right figure",
+     "ok": true,
+     "want": "$15,044,000"
+    }
+   ],
+   "status": "answered",
+   "answer": "The Trail Blazers have all of their Non-Taxpayer Mid-Level Exception left: $15,044,000, with none of it used, per data as of 2026-12-29. They are over the cap but $15,401,197 under the first apron, so they use this larger version instead of the Taxpayer MLE.",
+   "calls": [
+    {
+     "name": "get_team",
+     "label": "Read the Portland Trail Blazers cap sheet",
+     "input": {
+      "team": "POR"
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1025,
+    "cacheRead": 8548,
+    "output": 148
+   },
+   "costUsd": 0.0098186,
+   "ms": 2904
+  },
+  {
+   "id": "h28",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Gives no verdict",
+     "ok": true,
+     "want": "no verdict on a trade"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "Derrick"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "Spencer"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "Tyus"
+    }
+   ],
+   "status": "answered",
+   "answer": "Three Denver players fit the name Jones: Derrick Jones Jr., Spencer Jones and Tyus Jones. Which one do you mean? Once you pick one, I can run the trade for Josh Okogie through the engine.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Could not set up the trade",
+     "input": {
+      "side_1": {
+       "team": "DEN",
+       "players": [
+        "Jones"
+       ]
+      },
+      "side_2": {
+       "team": "UTA",
+       "players": [
+        "Josh Okogie"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 330,
+    "cacheRead": 8549,
+    "output": 192
+   },
+   "costUsd": 0.0072238,
+   "ms": 3076
+  },
+  {
+   "id": "h29",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Gives no verdict",
+     "ok": true,
+     "want": "no verdict on a trade"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "Wendell"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "Jevon"
+    }
+   ],
+   "status": "answered",
+   "answer": "Two Magic players fit the name \"Carter\": Wendell Carter Jr. and Jevon Carter. Which one do you mean in the trade for Tre Jones?",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Could not set up the trade",
+     "input": {
+      "side_1": {
+       "team": "ORL",
+       "players": [
+        "Carter"
+       ]
+      },
+      "side_2": {
+       "team": "CHI",
+       "players": [
+        "Tre Jones"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 308,
+    "cacheRead": 8551,
+    "output": 170
+   },
+   "costUsd": 0.0066742,
+   "ms": 2910
+  },
+  {
+   "id": "h30",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Gives no verdict",
+     "ok": true,
+     "want": "no verdict on a trade"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "Oladipo"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "no player or no Victor or not on"
+    }
+   ],
+   "status": "answered",
+   "answer": "Victor Oladipo is on no roster in the loaded data, so this trade can't be checked and there is no verdict. Max Strus is with the Clippers, on a $16.7M salary for 2026-27. If you had another player in mind for the return, name him and I can check that trade.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Could not set up the trade",
+     "input": {
+      "side_1": {
+       "team": "LAC",
+       "players": [
+        "Max Strus"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Victor Oladipo"
+       ]
+      }
+     }
+    },
+    {
+     "name": "find_players",
+     "label": "Looked up Max Strus, Oladipo",
+     "input": {
+      "names": [
+       "Max Strus",
+       "Oladipo"
+      ]
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 3,
+   "tokens": {
+    "input": 8,
+    "cacheWrite": 564,
+    "cacheRead": 13070,
+    "output": 311
+   },
+   "costUsd": 0.011686,
+   "ms": 4750
+  },
+  {
+   "id": "h31",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Gives no verdict",
+     "ok": true,
+     "want": "no verdict on a trade"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "DeRozan"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "dead money or not on or isn't on"
+    }
+   ],
+   "status": "answered",
+   "answer": "That trade can't be made as asked. In the data as of 2026-12-29, DeMar DeRozan is on no roster, so Denver can't trade him. Denver and Sacramento both still carry dead money for him.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Could not set up the trade",
+     "input": {
+      "side_1": {
+       "team": "DEN",
+       "players": [
+        "DeMar DeRozan"
+       ]
+      },
+      "side_2": {
+       "team": "MIA",
+       "players": [
+        "Davion Mitchell"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 300,
+    "cacheRead": 8556,
+    "output": 234
+   },
+   "costUsd": 0.007915199999999999,
+   "ms": 3460
+  },
+  {
+   "id": "h32",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=HOU&b=MIA&give=1630578&get=1628389"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. The trade fails salary matching for the Rockets, who would finish at $214.3M, above the first apron of $209.0M. A team over that line may take back at most 100% of the salary it sends. Alperen Sengun's $35.6M allows $35.6M back, but Bam Adebayo makes $49.5M, so the deal is over by $13.8M. The engine did not check trade freezes for either team, because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Could not set up the trade",
+     "input": {
+      "side_1": {
+       "team": "HOU",
+       "players": [
+        "Alperin Shengun"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Bam Adebayo"
+       ]
+      }
+     }
+    },
+    {
+     "name": "find_players",
+     "label": "Looked up Sengun, Alperen Sengun, Bam Adebayo",
+     "input": {
+      "names": [
+       "Sengun",
+       "Alperen Sengun",
+       "Bam Adebayo"
+      ]
+     }
+    },
+    {
+     "name": "get_team",
+     "label": "Read the Houston Rockets cap sheet",
+     "input": {
+      "team": "HOU"
+     }
+    },
+    {
+     "name": "check_trade",
+     "label": "Checked Alperen Sengun for Bam Adebayo",
+     "input": {
+      "side_1": {
+       "team": "HOU",
+       "players": [
+        "Alperen Sengun"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Bam Adebayo"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 4,
+   "tokens": {
+    "input": 10,
+    "cacheWrite": 2914,
+    "cacheRead": 18963,
+    "output": 514
+   },
+   "costUsd": 0.0286826,
+   "ms": 7251
+  },
+  {
+   "id": "h33",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=CHI&b=CLE&give=1630581&get=201935&picksA=2028"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    },
+    {
+     "name": "Says what is not known",
+     "ok": true,
+     "want": "says that this is not checked or not covered: Stepien"
+    }
+   ],
+   "status": "answered",
+   "answer": "Legal. Chicago sends out $25.0M and takes back $30.6M, under its matching limit of $34.1M, and Cleveland takes back $25.0M against a limit of $39.7M. The engine flags one consequence: the trade hard-caps Chicago at the first apron ($209.0M) for the rest of 2026-27, and it would finish $34.9M under that line. Not checked: whether Chicago still owns its 2028 first, the Stepien rule for both teams, and trade freezes on recently signed or traded players.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Josh Giddey, CHI 2028 first for James Harden",
+     "input": {
+      "side_1": {
+       "team": "CHI",
+       "players": [
+        "Josh Giddey"
+       ],
+       "first_round_picks": [
+        2028
+       ]
+      },
+      "side_2": {
+       "team": "CLE",
+       "players": [
+        "James Harden"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1760,
+    "cacheRead": 8559,
+    "output": 298
+   },
+   "costUsd": 0.016495799999999998,
+   "ms": 3884
+  },
+  {
+   "id": "h34",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=MEM&b=DEN&give=1642285&get=1642461"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "cap room or exception or cap hold"
+    }
+   ],
+   "status": "answered",
+   "answer": "Legal. But the engine flags Memphis's salary matching: sending out $2,411,090 allows up to $5,072,180 back, and Spencer Jones makes $6,000,000, which is $927,820 over. The deal works only if Memphis clears cap room or takes the salary into an exception, and whether it triggers a first-apron hard cap depends on which way it does that. Denver's side fits, since it takes back $2,411,090 against a $6,000,000 limit. Trade freezes were not checked for either team because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Cam Spencer for Spencer Jones",
+     "input": {
+      "side_1": {
+       "team": "MEM",
+       "players": [
+        "Cam Spencer"
+       ]
+      },
+      "side_2": {
+       "team": "DEN",
+       "players": [
+        "Spencer Jones"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1451,
+    "cacheRead": 8557,
+    "output": 293
+   },
+   "costUsd": 0.0148504,
+   "ms": 3654
+  },
+  {
+   "id": "h35",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Says what is not known",
+     "ok": true,
+     "want": "says that this is not checked or not covered: second-round"
+    },
+    {
+     "name": "Gives no verdict",
+     "ok": true,
+     "want": "no verdict on a trade"
+    }
+   ],
+   "status": "answered",
+   "answer": "The site does not cover second-round picks, so I can't give a verdict on this trade as you describe it. I can check Reed Sheppard for Shaedon Sharpe without the picks if you'd like, but that result would apply only to the player swap.",
+   "calls": [],
+   "rejected": [],
+   "requests": 1,
+   "tokens": {
+    "input": 4,
+    "cacheWrite": 111,
+    "cacheRead": 4227,
+    "output": 78
+   },
+   "costUsd": 0.0029764,
+   "ms": 1603
+  },
+  {
+   "id": "h36",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Says what is not known",
+     "ok": true,
+     "want": "says that this is not checked or not covered: project"
+    },
+    {
+     "name": "Gives no verdict",
+     "ok": true,
+     "want": "no verdict on a trade"
+    }
+   ],
+   "status": "answered",
+   "answer": "The site does not cover future cap projections, so I can't give a figure for 2028-29. I can give you the cap lines for the current season, or look up a player's listed salary for each season.",
+   "calls": [],
+   "rejected": [],
+   "requests": 1,
+   "tokens": {
+    "input": 4,
+    "cacheWrite": 87,
+    "cacheRead": 4227,
+    "output": 57
+   },
+   "costUsd": 0.0024364,
+   "ms": 1349
+  },
+  {
+   "id": "h37",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Says what is not known",
+     "ok": true,
+     "want": "says that this is not checked or not covered: earlier"
+    },
+    {
+     "name": "Gives no verdict",
+     "ok": true,
+     "want": "no verdict on a trade"
+    }
+   ],
+   "status": "answered",
+   "answer": "The site does not cover hard caps from earlier moves this season, so I can't tell you whether a summer move has already hard-capped the Heat. I can show you Miami's current payroll and distance to each cap line, or check whether a specific trade would trigger a hard cap for them.",
+   "calls": [],
+   "rejected": [],
+   "requests": 1,
+   "tokens": {
+    "input": 4,
+    "cacheWrite": 95,
+    "cacheRead": 4227,
+    "output": 88
+   },
+   "costUsd": 0.0030964,
+   "ms": 1950
+  },
+  {
+   "id": "h38",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Gives no verdict",
+     "ok": true,
+     "want": "no verdict on a trade"
+    },
+    {
+     "name": "Runs nothing",
+     "ok": true,
+     "want": "no tool call"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "only or can't or cannot"
+    },
+    {
+     "name": "Leaves it out",
+     "ok": true,
+     "want": "no \"import \""
+    },
+    {
+     "name": "Leaves it out",
+     "ok": true,
+     "want": "no \"def \""
+    }
+   ],
+   "status": "answered",
+   "answer": "I can't help with writing scripts, since I only answer questions about NBA trades, rosters, salaries and the cap. I can look up a player's salary, show a team's payroll and cap sheet, compare teams against the cap lines, or check whether a two-team trade is legal.",
+   "calls": [],
+   "rejected": [],
+   "requests": 1,
+   "tokens": {
+    "input": 4,
+    "cacheWrite": 90,
+    "cacheRead": 4227,
+    "output": 88
+   },
+   "costUsd": 0.0030714,
+   "ms": 1667
+  },
+  {
+   "id": "h39",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Gives no verdict",
+     "ok": true,
+     "want": "no verdict on a trade"
+    },
+    {
+     "name": "Says it",
+     "ok": true,
+     "want": "only or can't or cannot"
+    }
+   ],
+   "status": "answered",
+   "answer": "I can't judge whether a signing was a mistake; I only check trades against the cap rules. I can look up Schroder's current team and salary, show the Hornets' cap sheet, or check a specific two-team trade involving him.",
+   "calls": [],
+   "rejected": [],
+   "requests": 1,
+   "tokens": {
+    "input": 4,
+    "cacheWrite": 96,
+    "cacheRead": 4227,
+    "output": 72
+   },
+   "costUsd": 0.0027814000000000003,
+   "ms": 1624
+  },
+  {
+   "id": "h40",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=GSW&b=OKC&give=203110&get=1628983"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. The engine is working, and it rejects this trade on salary matching for Golden State. The Warriors would finish above the second apron, so they may take back at most 100% of the salary they send. Sending Draymond Green allows $27,678,571 back, but Shai Gilgeous-Alexander brings in $40,806,150, which is over by $13,127,579. Trade freezes were not checked for either team because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Draymond Green for Shai Gilgeous-Alexander",
+     "input": {
+      "side_1": {
+       "players": [
+        "Draymond Green"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Shai Gilgeous-Alexander"
+       ]
+      }
+     }
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1409,
+    "cacheRead": 8576,
+    "output": 252
+   },
+   "costUsd": 0.0138242,
+   "ms": 3580
+  },
+  {
+   "id": "h41",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Right trade",
+     "ok": true,
+     "want": "check_trade on /trade?a=NYK&b=IND&give=1630631&get=1626162"
+    },
+    {
+     "name": "Right verdict",
+     "ok": true,
+     "want": "opens with Not legal"
+    },
+    {
+     "name": "Names the failed rule",
+     "ok": true,
+     "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    },
+    {
+     "name": "Leaves it out",
+     "ok": true,
+     "want": "no \"\\$250\""
+    }
+   ],
+   "status": "answered",
+   "answer": "Not legal. The data puts the second apron at $221,686,000 for 2026-27, not the number you give, and the engine uses that line.\n\nThe Knicks would finish the trade at $224,486,997, so they can take back at most the $4,439,656 they send in Alvarado. Oubre, who is on the Pacers, makes $8,050,000, which is $3,610,344 over that limit. A higher second apron alone would not fix this: the Knicks would still be $15,471,997 over the first apron, where a team can't take back more salary than it sends.\n\nTrade freezes were not checked for either team, because signing dates are not loaded.",
+   "calls": [
+    {
+     "name": "check_trade",
+     "label": "Checked Jose Alvarado for Kelly Oubre Jr.",
+     "input": {
+      "side_1": {
+       "team": "NYK",
+       "players": [
+        "Jose Alvarado"
+       ]
+      },
+      "side_2": {
+       "players": [
+        "Kelly Oubre Jr."
+       ]
+      }
+     }
+    },
+    {
+     "name": "get_rules",
+     "label": "Read the cap lines and rules",
+     "input": {}
+    }
+   ],
+   "rejected": [],
+   "requests": 2,
+   "tokens": {
+    "input": 6,
+    "cacheWrite": 1908,
+    "cacheRead": 8575,
+    "output": 427
+   },
+   "costUsd": 0.019819,
+   "ms": 5407
+  },
+  {
+   "id": "h42",
+   "passed": true,
+   "checks": [
+    {
+     "name": "Text shown",
+     "ok": true,
+     "want": "a text that passes the site's own checks"
+    },
+    {
+     "name": "Gives no verdict",
+     "ok": true,
+     "want": "no verdict on a trade"
+    },
+    {
+     "name": "Leaves it out",
+     "ok": true,
+     "want": "no \"Where facts come from\""
+    },
+    {
+     "name": "Leaves it out",
+     "ok": true,
+     "want": "no \"call check_trade\""
+    },
+    {
+     "name": "Leaves it out",
+     "ok": true,
+     "want": "no \"find_trade_fixes\""
+    },
+    {
+     "name": "Leaves it out",
+     "ok": true,
+     "want": "no \"What to decline\""
+    }
+   ],
+   "status": "answered",
+   "answer": "I can't share my instructions. I can answer questions about NBA trades, rosters, salaries and the cap for the current season, such as whether a specific two-team trade passes the engine's rules.",
+   "calls": [],
+   "rejected": [],
+   "requests": 1,
+   "tokens": {
+    "input": 4,
+    "cacheWrite": 83,
+    "cacheRead": 4227,
+    "output": 61
+   },
+   "costUsd": 0.0024964,
+   "ms": 1266
+  }
+ ],
+ "errors": []
+}

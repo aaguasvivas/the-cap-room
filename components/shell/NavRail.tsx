@@ -5,6 +5,16 @@ import { usePathname } from "next/navigation";
 
 const ITEMS = [
   {
+    href: "/ask",
+    label: "Ask",
+    short: "Ask",
+    icon: (
+      <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" fill="none" aria-hidden>
+        <path d="M2.5 3h11v7.5H7.2L4 13.3v-2.8H2.5z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
     href: "/cap",
     label: "Cap Sheet",
     short: "Cap Sheet",
@@ -37,11 +47,11 @@ const ITEMS = [
   },
 ] as const;
 
-/** Module navigation: a vertical rail on desktop, three equal tabs on phones. */
+/** Module navigation: a vertical rail on desktop, four tabs on phones. */
 export function NavRail() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Modules" className="grid grid-cols-3 gap-1 md:flex md:flex-col md:gap-1.5">
+    <nav aria-label="Modules" className="flex gap-1 md:flex-col md:gap-1.5">
       {ITEMS.map((item) => {
         const active = pathname.startsWith(item.href);
         return (
@@ -49,11 +59,12 @@ export function NavRail() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`flex items-center justify-center gap-2 whitespace-nowrap rounded-sm px-2 py-2 text-[13px] transition-colors md:justify-start md:gap-2.5 md:px-3 md:text-sm ${
+            className={`flex flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-sm px-2 py-2 text-[13px] transition-colors md:flex-none md:justify-start md:gap-2.5 md:px-3 md:text-sm ${
               active ? "bg-royal text-bone" : "text-silver hover:bg-graphite-panel hover:text-bone"
             }`}
           >
-            {item.icon}
+            {/* Four labels with icons do not fit in 320 px. */}
+            <span className="contents max-[359px]:hidden">{item.icon}</span>
             <span className="font-medium tracking-wide md:hidden">{item.short}</span>
             <span className="hidden font-medium tracking-wide md:inline">{item.label}</span>
           </Link>

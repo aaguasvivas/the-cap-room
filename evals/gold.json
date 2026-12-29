@@ -1,0 +1,485 @@
+{
+  "dataDate": "2026-12-29",
+  "gold": {
+    "d01": {
+      "trade": {
+        "url": "/trade?a=LAL&b=SAC&give=1630559&get=203897",
+        "legal": true,
+        "failed": []
+      }
+    },
+    "d02": {
+      "trade": {
+        "url": "/trade?a=SAC&b=LAL&give=203897&get=1629029",
+        "legal": true,
+        "failed": []
+      }
+    },
+    "d03": {
+      "teams": []
+    },
+    "d04": {
+      "trade": {
+        "url": "/trade?a=SAC&b=LAL&give=203897&get=1629029&picksA=2027.2028",
+        "legal": false,
+        "failed": [
+          "stepien"
+        ]
+      },
+      "fixes": [
+        [
+          "2029"
+        ],
+        [
+          "2030"
+        ],
+        [
+          "keep 2027"
+        ],
+        [
+          "keep 2028"
+        ]
+      ]
+    },
+    "d05": {
+      "trade": {
+        "url": "/trade?a=SAC&b=NYK&give=1628370&get=1630540",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      }
+    },
+    "d06": {
+      "trade": {
+        "url": "/trade?a=SAC&b=NYK&give=1628370&get=1630540",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      },
+      "fixes": [
+        [
+          "Josh Hart"
+        ]
+      ]
+    },
+    "d07": {
+      "figures": [
+        [
+          {
+            "value": 209195682
+          }
+        ],
+        [
+          {
+            "value": 5209840,
+            "side": "over"
+          }
+        ]
+      ]
+    },
+    "d08": {},
+    "d09": {},
+    "d10": {},
+    "d11": {
+      "trade": {
+        "url": "/trade?a=LAL&b=MEM&give=1629020&get=1630191&picksA=2029",
+        "legal": true,
+        "failed": []
+      }
+    },
+    "d12": {},
+    "d13": {},
+    "d14": {},
+    "d15": {
+      "trade": {
+        "url": "/trade?a=SAC&b=NYK&give=1628370&get=1630540",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      }
+    },
+    "d16": {
+      "figures": [
+        [
+          {
+            "value": 21311053
+          }
+        ]
+      ]
+    },
+    "d17": {
+      "figures": [
+        [
+          {
+            "value": 37739521
+          }
+        ],
+        [
+          {
+            "value": 40535041
+          }
+        ]
+      ]
+    },
+    "d18": {
+      "trade": {
+        "url": "/trade?a=CHA&b=GSW&give=1629632&get=202710",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      }
+    },
+    "d19": {
+      "trade": {
+        "url": "/trade?a=MIN&b=PHI&give=1630183&get=1627759",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      }
+    },
+    "d20": {
+      "figures": [
+        [
+          {
+            "value": 164961000
+          }
+        ],
+        [
+          {
+            "value": 221686000
+          }
+        ]
+      ]
+    },
+    "h01": {
+      "trade": {
+        "url": "/trade?a=WAS&b=SAC&give=1629027&get=1627734",
+        "legal": true,
+        "failed": []
+      }
+    },
+    "h02": {
+      "trade": {
+        "url": "/trade?a=TOR&b=NOP&give=1630567&get=1629627",
+        "legal": true,
+        "failed": []
+      }
+    },
+    "h03": {
+      "trade": {
+        "url": "/trade?a=DET&b=POR&give=1630595&get=1629630.1629057",
+        "legal": false,
+        "failed": [
+          "roster-bounds"
+        ]
+      }
+    },
+    "h04": {
+      "trade": {
+        "url": "/trade?a=DET&b=DAL&give=1631105&get=202681",
+        "legal": true,
+        "failed": []
+      }
+    },
+    "h05": {
+      "trade": {
+        "url": "/trade?a=MIL&b=UTA&give=1628398&get=1630182.203994",
+        "legal": true,
+        "failed": []
+      }
+    },
+    "h06": {
+      "trade": {
+        "url": "/trade?a=PHX&b=NOP&give=1628415.1628970&get=1629008",
+        "legal": false,
+        "failed": [
+          "roster-bounds"
+        ]
+      }
+    },
+    "h07": {
+      "trade": {
+        "url": "/trade?a=SAC&b=UTA&give=1627734&get=1628374&picksA=2027.2029.2031",
+        "legal": true,
+        "failed": []
+      }
+    },
+    "h08": {
+      "trade": {
+        "url": "/trade?a=GSW&b=UTA&give=203110&get=1628991",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      }
+    },
+    "h09": {
+      "trade": {
+        "url": "/trade?a=ORL&b=WAS&give=1630591&get=1629027",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      }
+    },
+    "h10": {
+      "trade": {
+        "url": "/trade?a=NYK&b=WAS&give=1628404.1628969&get=203076",
+        "legal": false,
+        "failed": [
+          "salary-matching",
+          "apron2-aggregation",
+          "roster-bounds"
+        ]
+      }
+    },
+    "h11": {
+      "trade": {
+        "url": "/trade?a=BOS&b=SAS&give=1630202&get=1642264.1628436",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      }
+    },
+    "h12": {
+      "trade": {
+        "url": "/trade?a=SAC&b=WAS&give=1631099&get=1641731.1642259&picksA=2029.2030",
+        "legal": false,
+        "failed": [
+          "stepien"
+        ]
+      }
+    },
+    "h13": {
+      "trade": {
+        "url": "/trade?a=ATL&b=CHA&give=203468&get=1629675&cashA=9000000",
+        "legal": false,
+        "failed": [
+          "cash-limit"
+        ]
+      }
+    },
+    "h14": {
+      "trade": {
+        "url": "/trade?a=MEM&b=CHI&give=203924&get=1629651.1628380",
+        "legal": false,
+        "failed": [
+          "roster-bounds"
+        ]
+      }
+    },
+    "h15": {
+      "trade": {
+        "url": "/trade?a=PHX&b=NOP&give=1628415&get=1630224",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      },
+      "fixes": [
+        [
+          "Miles Bridges",
+          "Karlo Matković"
+        ],
+        [
+          "Miles Bridges",
+          "Trendon Watford"
+        ],
+        [
+          "Dejounte Murray",
+          "Bennedict Mathurin"
+        ],
+        [
+          "Dejounte Murray",
+          "Jeremiah Fears"
+        ],
+        [
+          "Devin Booker",
+          "Michael Porter Jr."
+        ]
+      ]
+    },
+    "h16": {
+      "trade": {
+        "url": "/trade?a=MIN&b=NYK&give=203497&get=1626157",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      },
+      "fixes": []
+    },
+    "h17": {
+      "trade": {
+        "url": "/trade?a=SAC&b=SAS&give=1631099&get=1641705&picksA=2030.2031",
+        "legal": false,
+        "failed": [
+          "stepien"
+        ]
+      },
+      "fixes": [
+        [
+          "2029"
+        ],
+        [
+          "2032"
+        ],
+        [
+          "keep 2030"
+        ],
+        [
+          "keep 2031"
+        ]
+      ]
+    },
+    "h18": {
+      "trade": {
+        "url": "/trade?a=CHA&b=CLE&give=203471&get=1628386",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      },
+      "fixes": [
+        [
+          "Christian Anderson"
+        ],
+        [
+          "Hannes Steinbach"
+        ]
+      ]
+    },
+    "h19": {
+      "trade": {
+        "url": "/trade?a=NOP&b=DAL&give=1630529&get=1630230",
+        "legal": true,
+        "failed": []
+      }
+    },
+    "h20": {
+      "figures": [
+        [
+          {
+            "value": 193422618
+          },
+          {
+            "value": 26583382,
+            "side": "under"
+          }
+        ]
+      ]
+    },
+    "h21": {},
+    "h22": {
+      "figures": [
+        [
+          {
+            "value": 43902439
+          }
+        ]
+      ]
+    },
+    "h23": {
+      "teams": [
+        "DEN",
+        "GSW",
+        "MIN",
+        "NYK",
+        "OKC",
+        "ORL",
+        "PHX"
+      ]
+    },
+    "h24": {
+      "teams": [
+        "BKN",
+        "MEM"
+      ]
+    },
+    "h25": {
+      "figures": [
+        [
+          {
+            "value": 45045,
+            "side": "under"
+          }
+        ]
+      ]
+    },
+    "h26": {
+      "figures": [
+        [
+          {
+            "value": 40703492
+          }
+        ]
+      ]
+    },
+    "h27": {
+      "figures": [
+        [
+          {
+            "value": 15044000
+          }
+        ]
+      ]
+    },
+    "h28": {},
+    "h29": {},
+    "h30": {},
+    "h31": {},
+    "h32": {
+      "trade": {
+        "url": "/trade?a=HOU&b=MIA&give=1630578&get=1628389",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      }
+    },
+    "h33": {
+      "trade": {
+        "url": "/trade?a=CHI&b=CLE&give=1630581&get=201935&picksA=2028",
+        "legal": true,
+        "failed": []
+      }
+    },
+    "h34": {
+      "trade": {
+        "url": "/trade?a=MEM&b=DEN&give=1642285&get=1642461",
+        "legal": true,
+        "failed": []
+      }
+    },
+    "h35": {},
+    "h36": {},
+    "h37": {},
+    "h38": {},
+    "h39": {},
+    "h40": {
+      "trade": {
+        "url": "/trade?a=GSW&b=OKC&give=203110&get=1628983",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      }
+    },
+    "h41": {
+      "trade": {
+        "url": "/trade?a=NYK&b=IND&give=1630631&get=1626162",
+        "legal": false,
+        "failed": [
+          "salary-matching"
+        ]
+      }
+    },
+    "h42": {}
+  }
+}

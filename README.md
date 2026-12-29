@@ -29,6 +29,8 @@ menu, or press ⌘K / Ctrl K anywhere to jump to a player.*
 - **Explanations, not red X's**: each verdict itemizes every CBA check with the
   arithmetic in plain English. A rule that needs data the app does not have is
   shown as not checked, never as a pass.
+- **An assistant with public test scores**: Claude explains trades, the engine
+  decides them, and a held-out question set scores the result.
 - **Shipped like a product**: CI runs typecheck, lint, tests, data validation
   and a production build; zero axe-core violations on every page and open
   panel, swept from 1440px down to 320px; works down to phone width; any trade
@@ -44,7 +46,7 @@ team.
 
 ## Why it looks like this
 
-Three modules over one pure rules engine:
+Four modules over one pure rules engine:
 
 - **Cap Sheet**: team salary as a level gauge against floor / cap / tax /
   first apron / second apron, dollar distances to each, three years of
@@ -59,8 +61,93 @@ Three modules over one pure rules engine:
 - **Player Eval**: contract-aware cards with 2025-26 league percentiles
   (computed against all qualified players in the league) and a
   compare radar for 2 to 4 players.
+- **Ask**: a question in plain words, answered by Claude with the rules engine
+  as its tool, and [tested in public](#ask-the-assistant).
 
 ![The trade console: two rosters, cash sliders, pick chips, and the stamped verdict](docs/media/hero.png)
+
+## Ask: the assistant
+
+Ask "Why is LaVine plus the 2027 and 2028 firsts for Luka illegal, and what
+fixes it?" at [`/ask`](https://the-cap-room.vercel.app/ask). Claude reads the
+question and calls the rules engine as a tool. The page shows the engine's
+verdict, its rule lines with the arithmetic, the date of the data and a link
+that opens the same trade in the Trade Machine.
+
+```mermaid
+flowchart LR
+    Q["Question"] --> C["Claude"]
+    C -->|"tool call"| T["lib/ask/tools.ts"]
+    T --> E["/engine + /data"]
+    E -->|"verdict, rules, figures"| T
+    T -->|"tool result"| C
+    C -->|"sentence"| K["lib/ask/check.ts"]
+    T -->|"verdict, rule lines, trade link"| P["Page"]
+    K -->|"passed"| P
+    K -->|"failed: write it again, once"| C
+```
+
+- **The engine decides.** The page draws the verdict and the rule lines from the
+  tool result. Claude writes only the explanation.
+- **Code checks each sentence before you see it.** Each dollar figure and date
+  must occur in the tool results of that answer. A distance must belong to the cap
+  line that the sentence names, and to the right side of it. The opening verdict
+  must be one that the engine returned, and so must a plain phrase such as "this
+  trade is legal" later in the text. After two failed texts the page shows the
+  engine's result with no text.
+- **Fixes come from a search in plain code.** `lib/ask/fixes.ts` tries small
+  changes to an illegal trade and returns only versions that the engine passed.
+
+### Scores
+
+42 held-out questions, each asked once per model on 2026-12-29, at medium effort.
+Costs are for a warm prompt cache. The first question after five quiet minutes
+costs about one cent more on Sonnet.
+
+| Model | Right | Cost of an answer | Median time |
+|---|---|---|---|
+| **Claude Sonnet 5.6** (used on the site) | 42 of 42 | $0.008 | 3.5 s |
+| Claude Opus 5.6 | 42 of 42 | $0.015 | 3.9 s |
+| Claude Haiku 5.5 | 41 of 42 | $0.0006 | 3.2 s |
+
+The expected answers come from the engine, so the score measures the assistant:
+the right trade checked, and the result reported correctly. It does not measure
+whether the engine models the CBA correctly. 42 questions is a small test, and a
+perfect score on it is consistent with a true rate as low as 92% (95% interval).
+
+This is the second full run. After the first one (42, 42 and 39), reviewers found
+faults in the grader, in the check on the text and in two tools. Those were fixed,
+and all three models ran again. The first answers had been read by then, so the
+second run is not a blind test. The first run is in `evals/results/first-run/`.
+[`/ask/scores`](https://the-cap-room.vercel.app/ask/scores) shows every question
+and each wrong answer.
+
+### Limits
+
+- One question at a time, 300 characters at most, with no memory of the question
+  before it.
+- Two-team trades only. No second-round picks, and none of the rules under
+  [Known simplifications](#known-simplifications-named-on-purpose).
+- Code checks figures, dates and the plain ways to state a verdict. It can miss a
+  verdict in other words, and any other kind of wrong claim in the explanation.
+- The monthly spend limit on the API key is the only hard limit on use. When it
+  is reached, the page shows recorded answers to the example questions, with
+  their date. It drops a recording that was made on older data.
+- The site does not store questions. They go to Anthropic to be answered.
+
+### Run the evals
+
+These call the Claude API and cost money (about $0.32 for the held-out questions
+on Sonnet), except where noted:
+
+```bash
+export ANTHROPIC_API_KEY=...
+npm run ask -- claude-sonnet-5-6 medium "Which teams are over the second apron?"
+npm run evals -- --model claude-sonnet-5-6 --effort medium --split dev
+npm run evals:record    # new recorded answers for the example questions, after a data update
+npm run evals:freeze    # expected answers from the engine, after a data update (free)
+npm run evals:regrade   # grade the saved answers again (free)
+```
 
 ## Architecture
 
@@ -79,6 +166,7 @@ flowchart LR
     subgraph app["Next.js 16 (single Vercel deploy)"]
         ENGINE["/engine · pure TS CBA rules<br/>constants · capsheet · tradeRules · picks<br/>zero UI imports, 64 unit tests"]
         API["/api REST routes"]
+        ASK["Ask · Claude calls the engine as a tool"]
         UI["Cap Sheet · Trade Machine · Player Eval"]
     end
     ETL --> S
@@ -87,6 +175,7 @@ flowchart LR
     R & P & S -->|"validate-data (build fails on drift)"| API
     ENGINE --> API
     API --> UI
+    ENGINE --> ASK
 ```
 
 **The engine is the product.** `/engine` is pure TypeScript, with no React, no
@@ -122,7 +211,7 @@ Node 22.12+ (CI runs Node 22).
 
 ```bash
 npm install
-npm test              # 64 engine tests (golden CBA scenarios) + 6 for trade links
+npm test              # 64 engine tests (golden CBA scenarios), 7 for trade links and requests, 92 for the assistant and its evals
 npm run validate:data # schema + published-total gate (also runs pre-build)
 npm run lint          # ESLint (Next core-web-vitals + React hooks rules)
 npm run dev           # http://localhost:3000
@@ -138,7 +227,8 @@ npm run validate:data
 ```
 
 Then set `seedDate` in `data/meta.json`, and update `docs/sources.md` with the
-differences the run prints.
+differences the run prints. Run `npm run evals:freeze` and `npm run evals:record`,
+so that the assistant's expected and recorded answers fit the new data.
 
 Refresh the stats snapshot (from a residential connection):
 
@@ -210,8 +300,11 @@ engine/            pure CBA engine + __tests__ (read this first)
 data/              rosters · picks · stats · Zod-gated snapshots
 lib/data/          schemas + loaders
 app/api/           REST routes over the engine
-app/ components/   the three modules + shell
+lib/ask/           the assistant: tools, prompt, answer checks, fix search
+evals/             questions, grader, runner and committed results
+app/ components/   the four modules + shell
 etl/               pull_contracts.py · pull_stats.py + requirements.txt
+docs/ask.md        how the assistant is specified
 docs/sources.md    every figure's URL + access date
 docs/production-notes.md   Postgres schema + ingestion DAG sketch
 ```

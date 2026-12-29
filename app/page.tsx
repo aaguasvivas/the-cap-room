@@ -27,6 +27,12 @@ function countEngineTests(): number | null {
 
 const MODULES = [
   {
+    href: "/ask",
+    title: "Ask",
+    blurb:
+      "Ask in plain words whether a trade works, why it fails or what would fix it. Claude calls the rules engine and explains the result. The engine decides the verdict. Test scores are public, wrong answers included.",
+  },
+  {
     href: "/trade",
     title: "Trade Machine",
     blurb:
@@ -58,13 +64,18 @@ const BUILD_NOTES = [
     link: { label: "scripts/validate-data.ts", href: sourceUrl("scripts/validate-data.ts") },
   },
   {
+    title: "An assistant that is tested",
+    body: "Claude gets rosters, salaries and verdicts from tools over the engine. Code compares every dollar figure in an answer with those results before you see it. A held-out question set measures three models on accuracy, cost and time.",
+    link: { label: "lib/ask/run.ts", href: sourceUrl("lib/ask/run.ts") },
+  },
+  {
     title: "It runs on its own API",
     body: "The UI reads the same REST routes you can curl. POST /api/trade/validate takes a proposal and returns the full ledger, so the trade logic is reusable outside this interface.",
     link: { label: "app/api/", href: sourceUrl("app/api/") },
   },
 ] as const;
 
-const STACK = ["Next.js 16", "React 19", "TypeScript strict", "Zod", "Vitest", "Tailwind CSS", "Python ETL", "GitHub Actions", "Vercel"];
+const STACK = ["Next.js 16", "React 19", "TypeScript strict", "Claude API", "Zod", "Vitest", "Tailwind CSS", "Python ETL", "GitHub Actions", "Vercel"];
 
 export default function Home() {
   const meta = loadMeta();
@@ -104,9 +115,20 @@ export default function Home() {
             proposed trade against salary matching, both aprons, hard-cap triggers, cash limits, roster bounds
             and the Stepien rule, then explains the verdict with the arithmetic.
           </p>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-bone md:text-base">
+            Its AI assistant answers questions in plain words. Claude writes the answer, the engine decides what
+            is legal, and code blocks any dollar figure that is not in the data it looked up. See the{" "}
+            <Link href="/ask/scores" className="link">
+              test scores
+            </Link>
+            .
+          </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link href={SCENARIOS[2]!.url} className="btn btn-primary btn-lg">
               Try a trade <ArrowRightIcon />
+            </Link>
+            <Link href="/ask" className="btn btn-primary btn-lg">
+              Ask a question
             </Link>
             <a href={SITE.repoUrl} target="_blank" rel="noreferrer" className="btn btn-ghost btn-lg">
               <GitHubIcon className="h-3.5 w-3.5" /> Read the source
@@ -181,8 +203,8 @@ export default function Home() {
 
       {/* Modules */}
       <section aria-labelledby="modules-title">
-        <SectionHead id="modules-title" eyebrow="Three modules" title="One rules engine underneath" />
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+        <SectionHead id="modules-title" eyebrow="Four modules" title="One rules engine underneath" />
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {MODULES.map((m) => (
             <Link
               key={m.href}
@@ -201,7 +223,7 @@ export default function Home() {
       {/* How it's built */}
       <section aria-labelledby="built-title">
         <SectionHead id="built-title" eyebrow="Under the hood" title="How it's built" />
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {BUILD_NOTES.map((n) => (
             <article key={n.title} className="flex flex-col rounded-md border border-graphite-line bg-graphite-raised p-4">
               <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-bone">{n.title}</h3>

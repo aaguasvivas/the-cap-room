@@ -1,0 +1,508 @@
+[
+ {
+  "question": "Can the Lakers trade Austin Reaves for Zach LaVine?",
+  "recordedOn": "2026-12-29",
+  "events": [
+   {
+    "type": "tool",
+    "call": {
+     "name": "check_trade",
+     "label": "Checked Austin Reaves for Zach LaVine",
+     "view": {
+      "kind": "trade",
+      "trade": {
+       "url": "/trade?a=LAL&b=SAC&give=1630559&get=203897",
+       "sides": [
+        {
+         "team": "LAL",
+         "sends": [
+          "Austin Reaves ($41,240,250)"
+         ]
+        },
+        {
+         "team": "SAC",
+         "sends": [
+          "Zach LaVine ($48,967,380)"
+         ]
+        }
+       ],
+       "verdict": {
+        "legal": true,
+        "checks": [
+         {
+          "id": "structure",
+          "team": "",
+          "status": "pass",
+          "headline": "Two-team trade: LAL ↔ SAC",
+          "detail": "Each side sends at least one asset. Evaluated under the 2026-27 CBA rules with the rosters as seeded."
+         },
+         {
+          "id": "salary-matching",
+          "team": "LAL",
+          "status": "pass",
+          "headline": "Salary matching: OK ($49.0M in vs $51.8M allowed)",
+          "detail": "Outgoing $41,240,250 allows up to $51,800,313 back: the greater of 125% + $250K ($51,800,313) and the lesser of 200% + $250K ($82,730,500) and outgoing + $9,096,000 ($50,336,250). LAL takes back $48,967,380."
+         },
+         {
+          "id": "aggregation",
+          "team": "LAL",
+          "status": "n/a",
+          "headline": "Aggregation: not in play",
+          "detail": "LAL sends a single matched salary, so nothing is aggregated."
+         },
+         {
+          "id": "cash-limit",
+          "team": "LAL",
+          "status": "n/a",
+          "headline": "Cash: none in this deal",
+          "detail": "No cash moves in this trade. The 2026-27 limit is $8,495,000 sent and the same received; what LAL has used so far is not loaded."
+         },
+         {
+          "id": "roster-bounds",
+          "team": "LAL",
+          "status": "pass",
+          "headline": "Roster: 15 standard contracts",
+          "detail": "LAL moves from 15 to 15 standard contracts, inside the 14 to 15 band."
+         },
+         {
+          "id": "player-restrictions",
+          "team": "LAL",
+          "status": "pass",
+          "headline": "No-trade clauses: none on the players sent",
+          "detail": "No player LAL sends has a no-trade clause in the loaded contract data."
+         },
+         {
+          "id": "trade-freezes",
+          "team": "LAL",
+          "status": "n/a",
+          "headline": "Trade freezes: not checked, signing dates are not loaded",
+          "detail": "A newly signed free agent can't be traded for three months or until December 15, whichever is later, and some re-signed players wait until January 15. A player acquired by trade usually can't be combined with other salaries for two months. No dates are loaded for the players LAL sends, so check them before you rely on this verdict."
+         },
+         {
+          "id": "stepien",
+          "team": "LAL",
+          "status": "n/a",
+          "headline": "Stepien rule: no picks in this deal",
+          "detail": "LAL sends and receives no first-round picks here, so pick-protection rules aren't engaged."
+         },
+         {
+          "id": "hardcap-apron1",
+          "team": "LAL",
+          "status": "warning",
+          "headline": "Hard cap triggered at the first apron ($209.0M)",
+          "detail": "Legal in itself, but taking back more than 100% of outgoing salary ($48,967,380 in vs $41,240,250 out) via the expanded traded-player exception hard-caps LAL at the first apron ($209,015,000) for the rest of 2026-27. LAL finishes at $208,624,452, leaving $390,548 of headroom."
+         },
+         {
+          "id": "hardcap-apron2",
+          "team": "LAL",
+          "status": "pass",
+          "headline": "Second-apron hard cap: not created by this trade",
+          "detail": "LAL neither aggregates salaries nor sends cash, so this trade creates no second-apron hard cap. Hard caps from earlier moves are not loaded."
+         },
+         {
+          "id": "salary-floor",
+          "team": "LAL",
+          "status": "pass",
+          "headline": "Salary floor: satisfied",
+          "detail": "LAL finishes at $208,624,452, above the $148,465,000 minimum team salary."
+         },
+         {
+          "id": "salary-matching",
+          "team": "SAC",
+          "status": "pass",
+          "headline": "Salary matching: OK ($41.2M in vs $61.5M allowed)",
+          "detail": "Outgoing $48,967,380 allows up to $61,459,225 back: the greater of 125% + $250K ($61,459,225) and the lesser of 200% + $250K ($98,184,760) and outgoing + $9,096,000 ($58,063,380). SAC takes back $41,240,250."
+         },
+         {
+          "id": "aggregation",
+          "team": "SAC",
+          "status": "n/a",
+          "headline": "Aggregation: not in play",
+          "detail": "SAC sends a single matched salary, so nothing is aggregated."
+         },
+         {
+          "id": "cash-limit",
+          "team": "SAC",
+          "status": "n/a",
+          "headline": "Cash: none in this deal",
+          "detail": "No cash moves in this trade. The 2026-27 limit is $8,495,000 sent and the same received; what SAC has used so far is not loaded."
+         },
+         {
+          "id": "roster-bounds",
+          "team": "SAC",
+          "status": "pass",
+          "headline": "Roster: 14 standard contracts",
+          "detail": "SAC moves from 14 to 14 standard contracts, inside the 14 to 15 band."
+         },
+         {
+          "id": "player-restrictions",
+          "team": "SAC",
+          "status": "pass",
+          "headline": "No-trade clauses: none on the players sent",
+          "detail": "No player SAC sends has a no-trade clause in the loaded contract data."
+         },
+         {
+          "id": "trade-freezes",
+          "team": "SAC",
+          "status": "n/a",
+          "headline": "Trade freezes: not checked, signing dates are not loaded",
+          "detail": "A newly signed free agent can't be traded for three months or until December 15, whichever is later, and some re-signed players wait until January 15. A player acquired by trade usually can't be combined with other salaries for two months. No dates are loaded for the players SAC sends, so check them before you rely on this verdict."
+         },
+         {
+          "id": "stepien",
+          "team": "SAC",
+          "status": "n/a",
+          "headline": "Stepien rule: no picks in this deal",
+          "detail": "SAC sends and receives no first-round picks here, so pick-protection rules aren't engaged."
+         },
+         {
+          "id": "hardcap-apron1",
+          "team": "SAC",
+          "status": "pass",
+          "headline": "First-apron hard cap: not created by this trade",
+          "detail": "SAC doesn't take back more than 100% of outgoing salary, so this trade creates no first-apron hard cap. Hard caps from earlier moves are not loaded."
+         },
+         {
+          "id": "hardcap-apron2",
+          "team": "SAC",
+          "status": "pass",
+          "headline": "Second-apron hard cap: not created by this trade",
+          "detail": "SAC neither aggregates salaries nor sends cash, so this trade creates no second-apron hard cap. Hard caps from earlier moves are not loaded."
+         },
+         {
+          "id": "salary-floor",
+          "team": "SAC",
+          "status": "pass",
+          "headline": "Salary floor: satisfied",
+          "detail": "SAC finishes at $188,906,395, above the $148,465,000 minimum team salary."
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "text",
+    "text": "Legal. "
+   },
+   {
+    "type": "text",
+    "text": "The engine passes salary matching for the Lakers, who take back $49.0M with up to $51.8M allowed, and for the Kings, where LaVine currently plays. "
+   },
+   {
+    "type": "text",
+    "text": "The catch is that this hard-caps the Lakers at the first apron ($209.0M) for the rest of 2026-27, and they would finish $390,548 under it. "
+   },
+   {
+    "type": "text",
+    "text": "Trade freezes were not checked for either team because signing dates are not loaded, so confirm those before relying on this verdict."
+   },
+   {
+    "type": "done",
+    "status": "answered",
+    "model": "claude-sonnet-5-6",
+    "dataDate": "2026-12-29",
+    "ms": 3353
+   }
+  ]
+ },
+ {
+  "question": "Why is LaVine plus the 2027 and 2028 firsts for Luka illegal, and what fixes it?",
+  "recordedOn": "2026-12-29",
+  "events": [
+   {
+    "type": "tool",
+    "call": {
+     "name": "check_trade",
+     "label": "Checked Zach LaVine, SAC 2027 and 2028 firsts for Luka Dončić",
+     "view": {
+      "kind": "trade",
+      "trade": {
+       "url": "/trade?a=SAC&b=LAL&give=203897&get=1629029&picksA=2027.2028",
+       "sides": [
+        {
+         "team": "SAC",
+         "sends": [
+          "Zach LaVine ($48,967,380)",
+          "2027 first-round pick",
+          "2028 first-round pick"
+         ]
+        },
+        {
+         "team": "LAL",
+         "sends": [
+          "Luka Dončić ($49,488,300)"
+         ]
+        }
+       ],
+       "verdict": {
+        "legal": false,
+        "checks": [
+         {
+          "id": "structure",
+          "team": "",
+          "status": "pass",
+          "headline": "Two-team trade: SAC ↔ LAL",
+          "detail": "Each side sends at least one asset. Evaluated under the 2026-27 CBA rules with the rosters as seeded."
+         },
+         {
+          "id": "salary-matching",
+          "team": "SAC",
+          "status": "pass",
+          "headline": "Salary matching: OK ($49.5M in vs $61.5M allowed)",
+          "detail": "Outgoing $48,967,380 allows up to $61,459,225 back: the greater of 125% + $250K ($61,459,225) and the lesser of 200% + $250K ($98,184,760) and outgoing + $9,096,000 ($58,063,380). SAC takes back $49,488,300."
+         },
+         {
+          "id": "aggregation",
+          "team": "SAC",
+          "status": "n/a",
+          "headline": "Aggregation: not in play",
+          "detail": "SAC sends a single matched salary, so nothing is aggregated."
+         },
+         {
+          "id": "cash-limit",
+          "team": "SAC",
+          "status": "n/a",
+          "headline": "Cash: none in this deal",
+          "detail": "No cash moves in this trade. The 2026-27 limit is $8,495,000 sent and the same received; what SAC has used so far is not loaded."
+         },
+         {
+          "id": "roster-bounds",
+          "team": "SAC",
+          "status": "pass",
+          "headline": "Roster: 14 standard contracts",
+          "detail": "SAC moves from 14 to 14 standard contracts, inside the 14 to 15 band."
+         },
+         {
+          "id": "player-restrictions",
+          "team": "SAC",
+          "status": "pass",
+          "headline": "No-trade clauses: none on the players sent",
+          "detail": "No player SAC sends has a no-trade clause in the loaded contract data."
+         },
+         {
+          "id": "trade-freezes",
+          "team": "SAC",
+          "status": "n/a",
+          "headline": "Trade freezes: not checked, signing dates are not loaded",
+          "detail": "A newly signed free agent can't be traded for three months or until December 15, whichever is later, and some re-signed players wait until January 15. A player acquired by trade usually can't be combined with other salaries for two months. No dates are loaded for the players SAC sends, so check them before you rely on this verdict."
+         },
+         {
+          "id": "stepien",
+          "team": "SAC",
+          "status": "fail",
+          "headline": "Stepien rule: no first in 2027 & 2028",
+          "detail": "A team may not leave itself without a first-round pick in consecutive future drafts. After this trade SAC would have no first in 2027 and 2028 (swap-encumbered years still count as having a pick)."
+         },
+         {
+          "id": "hardcap-apron1",
+          "team": "SAC",
+          "status": "warning",
+          "headline": "Hard cap triggered at the first apron ($209.0M)",
+          "detail": "Legal in itself, but taking back more than 100% of outgoing salary ($49,488,300 in vs $48,967,380 out) via the expanded traded-player exception hard-caps SAC at the first apron ($209,015,000) for the rest of 2026-27. SAC finishes at $201,264,618 counted toward the aprons ($197,154,445 of salary plus $4,110,173 that only the aprons count, with $3,850,000 of unlikely bonuses in it), leaving $7,750,382 of headroom."
+         },
+         {
+          "id": "hardcap-apron2",
+          "team": "SAC",
+          "status": "pass",
+          "headline": "Second-apron hard cap: not created by this trade",
+          "detail": "SAC neither aggregates salaries nor sends cash, so this trade creates no second-apron hard cap. Hard caps from earlier moves are not loaded."
+         },
+         {
+          "id": "salary-floor",
+          "team": "SAC",
+          "status": "pass",
+          "headline": "Salary floor: satisfied",
+          "detail": "SAC finishes at $197,154,445, above the $148,465,000 minimum team salary."
+         },
+         {
+          "id": "salary-matching",
+          "team": "LAL",
+          "status": "pass",
+          "headline": "Salary matching: OK ($49.0M in vs $62.1M allowed)",
+          "detail": "Outgoing $49,488,300 allows up to $62,110,375 back: the greater of 125% + $250K ($62,110,375) and the lesser of 200% + $250K ($99,226,600) and outgoing + $9,096,000 ($58,584,300). LAL takes back $48,967,380."
+         },
+         {
+          "id": "aggregation",
+          "team": "LAL",
+          "status": "n/a",
+          "headline": "Aggregation: not in play",
+          "detail": "LAL sends a single matched salary, so nothing is aggregated."
+         },
+         {
+          "id": "cash-limit",
+          "team": "LAL",
+          "status": "n/a",
+          "headline": "Cash: none in this deal",
+          "detail": "No cash moves in this trade. The 2026-27 limit is $8,495,000 sent and the same received; what LAL has used so far is not loaded."
+         },
+         {
+          "id": "roster-bounds",
+          "team": "LAL",
+          "status": "pass",
+          "headline": "Roster: 15 standard contracts",
+          "detail": "LAL moves from 15 to 15 standard contracts, inside the 14 to 15 band."
+         },
+         {
+          "id": "player-restrictions",
+          "team": "LAL",
+          "status": "pass",
+          "headline": "No-trade clauses: none on the players sent",
+          "detail": "No player LAL sends has a no-trade clause in the loaded contract data."
+         },
+         {
+          "id": "trade-freezes",
+          "team": "LAL",
+          "status": "n/a",
+          "headline": "Trade freezes: not checked, signing dates are not loaded",
+          "detail": "A newly signed free agent can't be traded for three months or until December 15, whichever is later, and some re-signed players wait until January 15. A player acquired by trade usually can't be combined with other salaries for two months. No dates are loaded for the players LAL sends, so check them before you rely on this verdict."
+         },
+         {
+          "id": "stepien",
+          "team": "LAL",
+          "status": "n/a",
+          "headline": "Stepien rule: not checked, LAL's picks are not loaded",
+          "detail": "First-round picks are loaded for SAC only. Which firsts LAL has already traded is not known here, so this rule can't be checked for LAL."
+         },
+         {
+          "id": "hardcap-apron1",
+          "team": "LAL",
+          "status": "pass",
+          "headline": "First-apron hard cap: not created by this trade",
+          "detail": "LAL doesn't take back more than 100% of outgoing salary, so this trade creates no first-apron hard cap. Hard caps from earlier moves are not loaded."
+         },
+         {
+          "id": "hardcap-apron2",
+          "team": "LAL",
+          "status": "pass",
+          "headline": "Second-apron hard cap: not created by this trade",
+          "detail": "LAL neither aggregates salaries nor sends cash, so this trade creates no second-apron hard cap. Hard caps from earlier moves are not loaded."
+         },
+         {
+          "id": "salary-floor",
+          "team": "LAL",
+          "status": "pass",
+          "headline": "Salary floor: satisfied",
+          "detail": "LAL finishes at $200,376,402, above the $148,465,000 minimum team salary."
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "tool",
+    "call": {
+     "name": "find_trade_fixes",
+     "label": "Tried 39 changes to Zach LaVine, SAC 2027 and 2028 firsts for Luka Dončić",
+     "view": {
+      "kind": "fixes",
+      "tried": 39,
+      "fixes": [
+       {
+        "change": "SAC sends its 2029 first instead of its 2028 first",
+        "url": "/trade?a=SAC&b=LAL&give=203897&get=1629029&picksA=2027.2029"
+       },
+       {
+        "change": "SAC sends its 2030 first instead of its 2028 first",
+        "url": "/trade?a=SAC&b=LAL&give=203897&get=1629029&picksA=2027.2030"
+       },
+       {
+        "change": "SAC keeps its 2027 first",
+        "url": "/trade?a=SAC&b=LAL&give=203897&get=1629029&picksA=2028"
+       },
+       {
+        "change": "SAC keeps its 2028 first",
+        "url": "/trade?a=SAC&b=LAL&give=203897&get=1629029&picksA=2027"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "text",
+    "text": "Not legal. "
+   },
+   {
+    "type": "text",
+    "text": "The Stepien rule fails for Sacramento: sending both picks would leave the Kings with no first-round pick in 2027 and 2028, and a team may not go without one in consecutive future drafts. "
+   },
+   {
+    "type": "text",
+    "text": "Salary matching passes for both teams, and the engine found these fixes:\n\n"
+   },
+   {
+    "type": "text",
+    "text": "- Sacramento sends its 2029 first instead of its 2028 first\n"
+   },
+   {
+    "type": "text",
+    "text": "- Sacramento sends its 2030 first instead of its 2028 first\n"
+   },
+   {
+    "type": "text",
+    "text": "- Sacramento keeps its 2027 first\n"
+   },
+   {
+    "type": "text",
+    "text": "- Sacramento keeps its 2028 first\n\n"
+   },
+   {
+    "type": "text",
+    "text": "Each fix still hard-caps Sacramento at the $209.0M first apron, and the engine did not check trade freezes for either team or the Stepien rule for the Lakers."
+   },
+   {
+    "type": "done",
+    "status": "answered",
+    "model": "claude-sonnet-5-6",
+    "dataDate": "2026-12-29",
+    "ms": 5655
+   }
+  ]
+ },
+ {
+  "question": "Which teams are over the second apron?",
+  "recordedOn": "2026-12-29",
+  "events": [
+   {
+    "type": "tool",
+    "call": {
+     "name": "list_teams",
+     "label": "Read all 30 payrolls",
+     "view": {
+      "kind": "lookup"
+     }
+    }
+   },
+   {
+    "type": "text",
+    "text": "No team is over the second apron of $221,686,000, based on data as of 2026-12-29. "
+   },
+   {
+    "type": "text",
+    "text": "The closest are:\n\n"
+   },
+   {
+    "type": "text",
+    "text": "- Orlando Magic: $64,480 under\n"
+   },
+   {
+    "type": "text",
+    "text": "- Golden State Warriors: $347,568 under\n"
+   },
+   {
+    "type": "text",
+    "text": "- New York Knicks: $809,347 under"
+   },
+   {
+    "type": "done",
+    "status": "answered",
+    "model": "claude-sonnet-5-6",
+    "dataDate": "2026-12-29",
+    "ms": 2924
+   }
+  ]
+ }
+]
