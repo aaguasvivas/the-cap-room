@@ -63,7 +63,8 @@ export function NavRail() {
               active ? "bg-royal text-bone" : "text-silver hover:bg-graphite-panel hover:text-bone"
             }`}
           >
-            {item.icon}
+            {/* Four labels with icons do not fit in 320 px. */}
+            <span className="contents max-[359px]:hidden">{item.icon}</span>
             <span className="font-medium tracking-wide md:hidden">{item.short}</span>
             <span className="hidden font-medium tracking-wide md:inline">{item.label}</span>
           </Link>

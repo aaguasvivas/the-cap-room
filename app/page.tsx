@@ -115,11 +115,19 @@ export default function Home() {
             proposed trade against salary matching, both aprons, hard-cap triggers, cash limits, roster bounds
             and the Stepien rule, then explains the verdict with the arithmetic.
           </p>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-bone md:text-base">
+            Its AI assistant answers questions in plain words. Claude writes the answer, the engine decides what
+            is legal, and code blocks any dollar figure that is not in the data it looked up. See the{" "}
+            <Link href="/ask/scores" className="link">
+              test scores
+            </Link>
+            .
+          </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link href={SCENARIOS[2]!.url} className="btn btn-primary btn-lg">
               Try a trade <ArrowRightIcon />
             </Link>
-            <Link href="/ask" className="btn btn-ghost btn-lg">
+            <Link href="/ask" className="btn btn-primary btn-lg">
               Ask a question
             </Link>
             <a href={SITE.repoUrl} target="_blank" rel="noreferrer" className="btn btn-ghost btn-lg">

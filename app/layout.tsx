@@ -22,7 +22,7 @@ const mono = JetBrains_Mono({
 });
 
 const description =
-  "A front-office console for NBA roster construction under the 2023 CBA: a trade machine whose verdicts explain themselves rule by rule, cap sheets against the five lines, and league-percentile player evaluation. Unofficial demo.";
+  "A front-office console for NBA roster construction under the 2023 CBA: a trade machine whose verdicts explain themselves rule by rule, an AI assistant that answers from the same engine, cap sheets against the five lines, and league-percentile player evaluation. Unofficial demo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
