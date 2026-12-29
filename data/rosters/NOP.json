@@ -1,0 +1,269 @@
+{
+  "team": "NOP",
+  "teamName": "New Orleans Pelicans",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 195097480
+  },
+  "exceptionsLeft": {
+    "nt-mle": 7544000,
+    "bae": 5477000
+  },
+  "players": [
+    {
+      "playerId": "1629627",
+      "name": "Zion Williamson",
+      "pos": "PF",
+      "age": 26,
+      "salary": {
+        "2026-27": 42166510,
+        "2027-28": 44886930
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629008",
+      "name": "Michael Porter Jr.",
+      "pos": "SF",
+      "age": 28,
+      "salary": {
+        "2026-27": 40806150
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630224",
+      "name": "Jalen Green",
+      "pos": "SG",
+      "age": 24,
+      "salary": {
+        "2026-27": 36251166,
+        "2027-28": 36000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629611",
+      "name": "Terance Mann",
+      "pos": "SG",
+      "age": 30,
+      "salary": {
+        "2026-27": 15500000,
+        "2027-28": 16000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630529",
+      "name": "Herbert Jones",
+      "pos": "SF",
+      "age": 28,
+      "salary": {
+        "2026-27": 14898786,
+        "2027-28": 20858300,
+        "2028-29": 22526964
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642847",
+      "name": "Jeremiah Fears",
+      "pos": "PG",
+      "age": 20,
+      "salary": {
+        "2026-27": 7896240,
+        "2027-28": 8271960,
+        "2028-29": 10505389
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631097",
+      "name": "Bennedict Mathurin",
+      "pos": "SF",
+      "age": 24,
+      "salary": {
+        "2026-27": 7500000,
+        "2027-28": 7875000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630180",
+      "name": "Saddiq Bey",
+      "pos": "SF",
+      "age": 27,
+      "salary": {
+        "2026-27": 6557080,
+        "2027-28": 20108695,
+        "2028-29": 18500000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642852",
+      "name": "Derik Queen",
+      "pos": "C",
+      "age": 21,
+      "salary": {
+        "2026-27": 5416080,
+        "2027-28": 5673840,
+        "2028-29": 8107918
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "201599",
+      "name": "DeAndre Jordan",
+      "pos": "C",
+      "age": 38,
+      "salary": {
+        "2026-27": 3876529,
+        "2027-28": 4070354
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642274",
+      "name": "Yves Missi",
+      "pos": "C",
+      "age": 22,
+      "salary": {
+        "2026-27": 3512760,
+        "2027-28": 5595827
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642358",
+      "name": "AJ Johnson",
+      "pos": "SG",
+      "age": 21,
+      "salary": {
+        "2026-27": 3237120
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631121",
+      "name": "Bryce McGowens",
+      "pos": "SG",
+      "age": 23,
+      "salary": {
+        "2026-27": 2584539,
+        "2027-28": 2934742
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630570",
+      "name": "Trendon Watford",
+      "pos": "PF",
+      "age": 25,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1631255",
+      "name": "Karlo Matković",
+      "pos": "PF",
+      "age": 25,
+      "salary": {
+        "2026-27": 2296271
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "201959-dead",
+      "name": "Taj Gibson",
+      "pos": "PF",
+      "age": 41,
+      "salary": {
+        "2026-27": 148828
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643555",
+      "name": "Jaron Pierre Jr.",
+      "pos": "PG",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642882",
+      "name": "Julian Reese",
+      "pos": "PF",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643738",
+      "name": "Malik Dia",
+      "pos": "PF",
+      "age": 22,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

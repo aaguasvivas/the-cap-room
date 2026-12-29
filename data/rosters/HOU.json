@@ -1,0 +1,231 @@
+{
+  "team": "HOU",
+  "teamName": "Houston Rockets",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 200413923
+  },
+  "exceptionsLeft": {
+    "nt-mle": 8980000,
+    "bae": 5477000
+  },
+  "players": [
+    {
+      "playerId": "201142",
+      "name": "Kevin Durant",
+      "pos": "SF",
+      "age": 38,
+      "salary": {
+        "2026-27": 43902439,
+        "2027-28": 46097561
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630578",
+      "name": "Alperen Sengun",
+      "pos": "C",
+      "age": 24,
+      "salary": {
+        "2026-27": 35642202,
+        "2027-28": 37339450,
+        "2028-29": 39036697
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627832",
+      "name": "Fred VanVleet",
+      "pos": "PG",
+      "age": 32,
+      "salary": {
+        "2026-27": 25000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631095",
+      "name": "Jabari Smith Jr.",
+      "pos": "PF",
+      "age": 23,
+      "salary": {
+        "2026-27": 23643411,
+        "2027-28": 21751940,
+        "2028-29": 23643411
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631106",
+      "name": "Tari Eason",
+      "pos": "PF",
+      "age": 25,
+      "salary": {
+        "2026-27": 14053356,
+        "2027-28": 15177624,
+        "2028-29": 16301892
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203500",
+      "name": "Steven Adams",
+      "pos": "C",
+      "age": 33,
+      "salary": {
+        "2026-27": 13000000,
+        "2027-28": 11869566
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641708",
+      "name": "Amen Thompson",
+      "pos": "SF",
+      "age": 23,
+      "salary": {
+        "2026-27": 12258609,
+        "2027-28": 35862069,
+        "2028-29": 38731034
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642263",
+      "name": "Reed Sheppard",
+      "pos": "SG",
+      "age": 22,
+      "salary": {
+        "2026-27": 11108880,
+        "2027-28": 14041624
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203991",
+      "name": "Clint Capela",
+      "pos": "C",
+      "age": 32,
+      "salary": {
+        "2026-27": 7035000,
+        "2027-28": 7370000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203935",
+      "name": "Marcus Smart",
+      "pos": "PG",
+      "age": 32,
+      "salary": {
+        "2026-27": 6064000,
+        "2027-28": 6367200
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "203992",
+      "name": "Bogdan Bogdanović",
+      "pos": "SG",
+      "age": 34,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642384",
+      "name": "Isaiah Crawford",
+      "pos": "SF",
+      "age": 24,
+      "salary": {
+        "2026-27": 2449421,
+        "2027-28": 2664401,
+        "2028-29": 2888193
+      },
+      "contractType": "standard",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1630256",
+      "name": "Jae'Sean Tate",
+      "pos": "SF",
+      "age": 30,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643570",
+      "name": "Bruce Thornton",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 1357763,
+        "2027-28": 2294371,
+        "2028-29": 2694363
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641763",
+      "name": "Julian Phillips",
+      "pos": "SF",
+      "age": 22,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1631131",
+      "name": "Oscar Tshiebwe",
+      "pos": "C",
+      "age": 26,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643595",
+      "name": "Quadir Copeland",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

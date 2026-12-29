@@ -15,8 +15,9 @@ export interface BoardTeam {
  * five CBA lines drawn straight across and the tax/apron territory shaded.
  * The first three seconds of the demo say "cap tool" before a word is read.
  *
- * Columns on wide screens; on narrower ones the same chart turns sideways
- * into rows, so nothing is cropped or needs a horizontal scroll.
+ * Columns on wide screens, with each salary set inside its bar so 30 of them
+ * never collide; below that width the same chart turns sideways into rows, so
+ * nothing is cropped or needs a horizontal scroll.
  */
 const MIN = 130_000_000;
 const MAX = 235_000_000;
@@ -54,13 +55,13 @@ export function LeagueBoard({ teams, asOf }: { teams: BoardTeam[]; asOf: string 
   return (
     <figure>
       <figcaption className="sr-only">
-        2026-27 team salary for {teams.length} seeded teams against the salary floor, cap, luxury tax and both aprons.
+        2026-27 team salary for {teams.length} teams against the salary floor, cap, luxury tax and both aprons.
         Each team links to its cap sheet.
       </figcaption>
-      <div className="hidden lg:block">
+      <div className="hidden xl:block">
         <Columns teams={teams} />
       </div>
-      <div className="lg:hidden">
+      <div className="xl:hidden">
         <Rows teams={teams} />
       </div>
       <p className="mt-3 font-mono text-[10px] text-dim">
@@ -71,8 +72,8 @@ export function LeagueBoard({ teams, asOf }: { teams: BoardTeam[]; asOf: string 
 }
 
 function Columns({ teams }: { teams: BoardTeam[] }) {
-  const W = 760;
-  const H = 316;
+  const W = 1000;
+  const H = 380;
   const TOP = 22;
   const BOTTOM = 30;
   const LEFT = 8;
@@ -82,7 +83,7 @@ function Columns({ teams }: { teams: BoardTeam[] }) {
   const yFor = (v: number) => TOP + plotH - frac(v) * plotH;
   const yBase = yFor(MIN);
   const slot = plotW / teams.length;
-  const colW = Math.min(46, slot * 0.55);
+  const colW = Math.min(46, slot * 0.72);
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
@@ -150,7 +151,7 @@ function Columns({ teams }: { teams: BoardTeam[] }) {
               strokeWidth={home ? 1.5 : 0}
               style={{
                 transformOrigin: `${x + colW / 2}px ${yBase}px`,
-                animation: `thermo-rise 800ms cubic-bezier(.2,.7,.2,1) ${i * 60}ms both`,
+                animation: `thermo-rise 800ms cubic-bezier(.2,.7,.2,1) ${i * 20}ms both`,
               }}
               className="transition-[filter] group-hover:brightness-125"
             />
@@ -160,26 +161,26 @@ function Columns({ teams }: { teams: BoardTeam[] }) {
               x={x + colW / 2}
               y={yBase + 17}
               textAnchor="middle"
-              fontSize={11}
+              fontSize={10.5}
               className={`font-mono ${home ? "fill-royal-ink" : "fill-silver"} group-hover:fill-bone`}
             >
-              {home ? "◆ SAC" : t.team}
+              {t.team}
             </text>
-            {/* Halo keeps the figure legible when it lands on a line */}
             <text
-              x={x + colW / 2}
-              y={yTop - 7}
-              textAnchor="middle"
-              fontSize={11.5}
+              transform={`translate(${x + colW / 2} ${yTop + 8}) rotate(-90)`}
+              textAnchor="end"
+              dominantBaseline="central"
+              fontSize={13}
               fontWeight={600}
-              stroke="#1E1D22"
-              strokeWidth={4}
-              strokeLinejoin="round"
-              paintOrder="stroke"
               className="tnum fill-bone font-display"
             >
               {usdM(t.total)}
             </text>
+            {home && (
+              <text x={x + colW / 2} y={yTop - 6} textAnchor="middle" fontSize={10} className="fill-royal-ink" aria-hidden>
+                ◆
+              </text>
+            )}
           </Link>
         );
       })}
@@ -258,7 +259,7 @@ function Rows({ teams }: { teams: BoardTeam[] }) {
                     : "linear-gradient(90deg, #3D2462, #6E48A6)",
                   boxShadow: home ? "inset 0 0 0 1px #B39BDF" : undefined,
                   transformOrigin: "left",
-                  animation: `bar-grow 700ms cubic-bezier(.2,.7,.2,1) ${i * 50}ms both`,
+                  animation: `bar-grow 700ms cubic-bezier(.2,.7,.2,1) ${i * 20}ms both`,
                 }}
               />
             </span>

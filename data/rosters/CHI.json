@@ -1,0 +1,298 @@
+{
+  "team": "CHI",
+  "teamName": "Chicago Bulls",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 166185509
+  },
+  "exceptionsLeft": {
+    "room-mle": 9366000
+  },
+  "players": [
+    {
+      "playerId": "1630581",
+      "name": "Josh Giddey",
+      "pos": "PG",
+      "age": 24,
+      "salary": {
+        "2026-27": 25000000,
+        "2027-28": 25000000,
+        "2028-29": 25000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629651",
+      "name": "Nic Claxton",
+      "pos": "C",
+      "age": 27,
+      "salary": {
+        "2026-27": 23320738,
+        "2027-28": 21099720
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1626181",
+      "name": "Norman Powell",
+      "pos": "SG",
+      "age": 33,
+      "salary": {
+        "2026-27": 21500000,
+        "2027-28": 22575000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630172",
+      "name": "Patrick Williams",
+      "pos": "PF",
+      "age": 25,
+      "salary": {
+        "2026-27": 18000000,
+        "2027-28": 18000000,
+        "2028-29": 18000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630171",
+      "name": "Isaac Okoro",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 11814814
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643410",
+      "name": "Caleb Wilson",
+      "pos": "PF",
+      "age": 20,
+      "salary": {
+        "2026-27": 10683720,
+        "2027-28": 11218080,
+        "2028-29": 11752320
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627741",
+      "name": "Buddy Hield",
+      "pos": "SG",
+      "age": 33,
+      "salary": {
+        "2026-27": 9658536,
+        "2027-28": 10097560
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630188",
+      "name": "Jalen Smith",
+      "pos": "C",
+      "age": 26,
+      "salary": {
+        "2026-27": 9428571
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628380",
+      "name": "Zach Collins",
+      "pos": "C",
+      "age": 28,
+      "salary": {
+        "2026-27": 8500000,
+        "2027-28": 8500000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630200",
+      "name": "Tre Jones",
+      "pos": "PG",
+      "age": 26,
+      "salary": {
+        "2026-27": 8000000,
+        "2027-28": 8000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641824",
+      "name": "Matas Buzelis",
+      "pos": "SF",
+      "age": 22,
+      "salary": {
+        "2026-27": 5715360,
+        "2027-28": 7584283
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642855",
+      "name": "Noa Essengue",
+      "pos": "PF",
+      "age": 19,
+      "salary": {
+        "2026-27": 5701200,
+        "2027-28": 5972760,
+        "2028-29": 8230464
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643517",
+      "name": "Dailyn Swain",
+      "pos": "SG",
+      "age": 21,
+      "salary": {
+        "2026-27": 4965480,
+        "2027-28": 5213640,
+        "2028-29": 5461920
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631159",
+      "name": "Leonard Miller",
+      "pos": "SF",
+      "age": 22,
+      "salary": {
+        "2026-27": 2406205
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642880-dead",
+      "name": "Kam Jones",
+      "pos": "SG",
+      "age": 24,
+      "salary": {
+        "2026-27": 1075459
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631115-dead",
+      "name": "Orlando Robinson",
+      "pos": "C",
+      "age": 26,
+      "salary": {
+        "2026-27": 211257
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641809-dead",
+      "name": "Drew Peterson",
+      "pos": "PF",
+      "age": 26,
+      "salary": {
+        "2026-27": 204169
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641722",
+      "name": "Jordan Hawkins",
+      "pos": "SG",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643591",
+      "name": "Tobe Awaka",
+      "pos": "PF",
+      "age": 22,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643637",
+      "name": "Jaylin Sellers",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

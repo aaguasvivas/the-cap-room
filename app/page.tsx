@@ -76,6 +76,8 @@ export default function Home() {
     .map((s) => ({ team: s.team, teamName: names.get(s.team) ?? s.team, total: s.totalSalary, status: s.status }))
     .sort((a, b) => b.total - a.total);
   const sac = sheets.find((s) => s.team === "SAC");
+  const overSecond = sheets.filter((s) => s.status === "second-apron").length;
+  const overFirst = overSecond + sheets.filter((s) => s.status === "first-apron").length;
   const leagueTotal = sheets.reduce((sum, s) => sum + s.totalSalary, 0);
   const qualified = buildProfiles(loadStats().players).qualifiedCount;
   const tests = countEngineTests();
@@ -146,7 +148,8 @@ export default function Home() {
               The league board
             </h2>
             <p className="mt-1 text-[13px] text-silver">
-              {meta.leagueYear} team salary against the five lines. August is when contenders duck the second apron.
+              {meta.leagueYear} team salary against the five lines. {overFirst} teams sit above the first apron,{" "}
+              {overSecond === 0 ? "none" : overSecond} above the second.
             </p>
           </div>
           {sac && (

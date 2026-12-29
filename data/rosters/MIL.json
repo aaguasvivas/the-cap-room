@@ -1,0 +1,308 @@
+{
+  "team": "MIL",
+  "teamName": "Milwaukee Bucks",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 187760790
+  },
+  "exceptionsLeft": {
+    "nt-mle": 15044000,
+    "bae": 5477000
+  },
+  "players": [
+    {
+      "playerId": "1629639",
+      "name": "Tyler Herro",
+      "pos": "SG",
+      "age": 26,
+      "salary": {
+        "2026-27": 33000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1626167",
+      "name": "Myles Turner",
+      "pos": "C",
+      "age": 30,
+      "salary": {
+        "2026-27": 26584164,
+        "2027-28": 27850077,
+        "2028-29": 29115990
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628398",
+      "name": "Kyle Kuzma",
+      "pos": "PF",
+      "age": 31,
+      "salary": {
+        "2026-27": 20490152
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627747",
+      "name": "Caris LeVert",
+      "pos": "SG",
+      "age": 32,
+      "salary": {
+        "2026-27": 14809200
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631260",
+      "name": "AJ Green",
+      "pos": "SG",
+      "age": 27,
+      "salary": {
+        "2026-27": 10044644,
+        "2027-28": 10848215,
+        "2028-29": 11651786
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643415",
+      "name": "Brayden Burries",
+      "pos": "SG",
+      "age": 21,
+      "salary": {
+        "2026-27": 6417360,
+        "2027-28": 6738120,
+        "2028-29": 7058520
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631170",
+      "name": "Jaime Jaquez Jr.",
+      "pos": "SF",
+      "age": 25,
+      "salary": {
+        "2026-27": 5939141
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631172",
+      "name": "Ousmane Dieng",
+      "pos": "C",
+      "age": 23,
+      "salary": {
+        "2026-27": 5750000,
+        "2027-28": 5750000,
+        "2028-29": 5750000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643417",
+      "name": "Nate Ament",
+      "pos": "SF",
+      "age": 19,
+      "salary": {
+        "2026-27": 5502000,
+        "2027-28": 5777160,
+        "2028-29": 6052200
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642276",
+      "name": "Kel'el Ware",
+      "pos": "C",
+      "age": 22,
+      "salary": {
+        "2026-27": 4654920,
+        "2027-28": 7135992
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631157",
+      "name": "Ryan Rollins",
+      "pos": "PG",
+      "age": 24,
+      "salary": {
+        "2026-27": 4000000,
+        "2027-28": 4000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642857",
+      "name": "Kasparas Jakučionis",
+      "pos": "SG",
+      "age": 20,
+      "salary": {
+        "2026-27": 3841680,
+        "2027-28": 4024440,
+        "2028-29": 6205687
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630579",
+      "name": "Jericho Sims",
+      "pos": "C",
+      "age": 28,
+      "salary": {
+        "2026-27": 2801346
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642881",
+      "name": "Bogoljub Marković",
+      "pos": "PF",
+      "age": 21,
+      "salary": {
+        "2026-27": 1357763,
+        "2027-28": 2294371,
+        "2028-29": 2694363
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203081-dead",
+      "name": "Damian Lillard",
+      "pos": "PG",
+      "age": 36,
+      "salary": {
+        "2026-27": 21311053,
+        "2027-28": 21311052,
+        "2028-29": 21311053
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629018-dead",
+      "name": "Gary Trent Jr.",
+      "pos": "SG",
+      "age": 27,
+      "salary": {
+        "2026-27": 15200000,
+        "2027-28": 16400000
+      },
+      "contractType": "dead",
+      "unpricedYears": [
+        "2028-29"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629645-dead",
+      "name": "Kevin Porter Jr.",
+      "pos": "SG",
+      "age": 26,
+      "salary": {
+        "2026-27": 5390700
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203995-dead",
+      "name": "Vasilije Micić",
+      "pos": "PG",
+      "age": 32,
+      "salary": {
+        "2026-27": 666667,
+        "2027-28": 666667
+      },
+      "contractType": "dead",
+      "unpricedYears": [
+        "2028-29"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642880",
+      "name": "Kam Jones",
+      "pos": "SG",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642504",
+      "name": "Cormac Ryan",
+      "pos": "SG",
+      "age": 27,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1631250",
+      "name": "Pete Nance",
+      "pos": "PF",
+      "age": 26,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "team": "IND",
+  "teamName": "Indiana Pacers",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 207890648
+  },
+  "exceptionsLeft": {
+    "nt-mle": 6994000,
+    "bae": 5477000
+  },
+  "players": [
+    {
+      "playerId": "1630169",
+      "name": "Tyrese Haliburton",
+      "pos": "PG",
+      "age": 26,
+      "salary": {
+        "2026-27": 48924624,
+        "2027-28": 52298736,
+        "2028-29": 55672848
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627783",
+      "name": "Pascal Siakam",
+      "pos": "PF",
+      "age": 32,
+      "salary": {
+        "2026-27": 48924624,
+        "2027-28": 52298736
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627826",
+      "name": "Ivica Zubac",
+      "pos": "C",
+      "age": 29,
+      "salary": {
+        "2026-27": 20342140,
+        "2027-28": 21790300
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629614",
+      "name": "Andrew Nembhard",
+      "pos": "PG",
+      "age": 26,
+      "salary": {
+        "2026-27": 19550160,
+        "2027-28": 20998320
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630167",
+      "name": "Obi Toppin",
+      "pos": "PF",
+      "age": 28,
+      "salary": {
+        "2026-27": 15000000,
+        "2027-28": 16025000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "204456",
+      "name": "T.J. McConnell",
+      "pos": "PG",
+      "age": 34,
+      "salary": {
+        "2026-27": 11000000,
+        "2027-28": 11800000,
+        "2028-29": 11800000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        },
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630174",
+      "name": "Aaron Nesmith",
+      "pos": "SF",
+      "age": 27,
+      "salary": {
+        "2026-27": 11000000,
+        "2027-28": 19418000,
+        "2028-29": 20971440
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641716",
+      "name": "Jarace Walker",
+      "pos": "PF",
+      "age": 23,
+      "salary": {
+        "2026-27": 8478541
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1626162",
+      "name": "Kelly Oubre Jr.",
+      "pos": "SF",
+      "age": 30,
+      "salary": {
+        "2026-27": 8050000,
+        "2027-28": 8450000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641767",
+      "name": "Ben Sheppard",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 5031668
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630643",
+      "name": "Jay Huff",
+      "pos": "C",
+      "age": 28,
+      "salary": {
+        "2026-27": 2667944,
+        "2027-28": 3005085
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631245",
+      "name": "Quenton Jackson",
+      "pos": "PG",
+      "age": 28,
+      "salary": {
+        "2026-27": 2584539,
+        "2027-28": 2934742
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1626204",
+      "name": "Larry Nance Jr.",
+      "pos": "PF",
+      "age": 33,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642277",
+      "name": "Johnny Furphy",
+      "pos": "SG",
+      "age": 21,
+      "salary": {
+        "2026-27": 2296271,
+        "2027-28": 2486995,
+        "2028-29": 3056337
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631104",
+      "name": "Blake Wesley",
+      "pos": "SG",
+      "age": 23,
+      "salary": {
+        "2026-27": 1590716
+      },
+      "contractType": "standard",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1641738",
+      "name": "Kobe Brown",
+      "pos": "PF",
+      "age": 26,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1641771",
+      "name": "Jalen Slawson",
+      "pos": "SF",
+      "age": 26,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643552",
+      "name": "Braden Smith",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

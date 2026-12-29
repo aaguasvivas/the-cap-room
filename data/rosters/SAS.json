@@ -1,0 +1,243 @@
+{
+  "team": "SAS",
+  "teamName": "San Antonio Spurs",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 198279967
+  },
+  "exceptionsLeft": {
+    "nt-mle": 0,
+    "bae": 5477000
+  },
+  "players": [
+    {
+      "playerId": "1628368",
+      "name": "De'Aaron Fox",
+      "pos": "PG",
+      "age": 28,
+      "salary": {
+        "2026-27": 49488300,
+        "2027-28": 53447364,
+        "2028-29": 57406428
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630170",
+      "name": "Devin Vassell",
+      "pos": "SG",
+      "age": 26,
+      "salary": {
+        "2026-27": 27500000,
+        "2027-28": 25108686,
+        "2028-29": 27500000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629640",
+      "name": "Keldon Johnson",
+      "pos": "SF",
+      "age": 27,
+      "salary": {
+        "2026-27": 18000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641705",
+      "name": "Victor Wembanyama",
+      "pos": "C",
+      "age": 22,
+      "salary": {
+        "2026-27": 16868246
+      },
+      "contractType": "rookie-scale",
+      "unpricedYears": [
+        "2027-28",
+        "2028-29"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630577",
+      "name": "Julian Champagnie",
+      "pos": "SF",
+      "age": 25,
+      "salary": {
+        "2026-27": 15350000,
+        "2027-28": 15000000,
+        "2028-29": 14650000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "202699",
+      "name": "Tobias Harris",
+      "pos": "PF",
+      "age": 34,
+      "salary": {
+        "2026-27": 15044000,
+        "2027-28": 15796200
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642844",
+      "name": "Dylan Harper",
+      "pos": "SG",
+      "age": 20,
+      "salary": {
+        "2026-27": 12989040,
+        "2027-28": 13607760,
+        "2028-29": 17172994
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628436",
+      "name": "Luke Kornet",
+      "pos": "C",
+      "age": 31,
+      "salary": {
+        "2026-27": 10450000,
+        "2027-28": 9900000,
+        "2028-29": 9350000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642264",
+      "name": "Stephon Castle",
+      "pos": "PG",
+      "age": 21,
+      "salary": {
+        "2026-27": 10015920,
+        "2027-28": 12670139
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203084",
+      "name": "Harrison Barnes",
+      "pos": "PF",
+      "age": 34,
+      "salary": {
+        "2026-27": 8000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642868",
+      "name": "Carter Bryant",
+      "pos": "PF",
+      "age": 20,
+      "salary": {
+        "2026-27": 5145360,
+        "2027-28": 5390640,
+        "2028-29": 7983539
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643519",
+      "name": "Jayden Quaintance",
+      "pos": "PF",
+      "age": 19,
+      "salary": {
+        "2026-27": 3902760,
+        "2027-28": 4098000,
+        "2028-29": 4292880
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643542",
+      "name": "Tarris Reed Jr.",
+      "pos": "C",
+      "age": 23,
+      "salary": {
+        "2026-27": 3076920,
+        "2027-28": 3230640,
+        "2028-29": 3384480
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629162",
+      "name": "Jordan McLaughlin",
+      "pos": "PG",
+      "age": 30,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643576",
+      "name": "Maliq Brown",
+      "pos": "PF",
+      "age": 22,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643551",
+      "name": "Ja'Kobi Gillespie",
+      "pos": "PG",
+      "age": 22,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

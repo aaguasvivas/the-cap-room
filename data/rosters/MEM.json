@@ -1,0 +1,377 @@
+{
+  "team": "MEM",
+  "teamName": "Memphis Grizzlies",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 161254544
+  },
+  "exceptionsLeft": {
+    "nt-mle": 4694000,
+    "bae": 5477000
+  },
+  "players": [
+    {
+      "playerId": "203924",
+      "name": "Jerami Grant",
+      "pos": "PF",
+      "age": 32,
+      "salary": {
+        "2026-27": 34206898,
+        "2027-28": 36413790
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630191",
+      "name": "Isaiah Stewart",
+      "pos": "C",
+      "age": 25,
+      "salary": {
+        "2026-27": 15000000,
+        "2027-28": 15000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643409",
+      "name": "Cameron Boozer",
+      "pos": "PF",
+      "age": 19,
+      "salary": {
+        "2026-27": 11849760,
+        "2027-28": 12441960,
+        "2028-29": 13034880
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629660",
+      "name": "Ty Jerome",
+      "pos": "SG",
+      "age": 29,
+      "salary": {
+        "2026-27": 9220050,
+        "2027-28": 9659100
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642366",
+      "name": "Quinten Post",
+      "pos": "PF",
+      "age": 26,
+      "salary": {
+        "2026-27": 9000000,
+        "2027-28": 8550000,
+        "2028-29": 8550000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641707",
+      "name": "Taylor Hendricks",
+      "pos": "PF",
+      "age": 22,
+      "salary": {
+        "2026-27": 7805900
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641744",
+      "name": "Zach Edey",
+      "pos": "C",
+      "age": 24,
+      "salary": {
+        "2026-27": 6332760,
+        "2027-28": 8067936
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642907",
+      "name": "Cedric Coward",
+      "pos": "SG",
+      "age": 23,
+      "salary": {
+        "2026-27": 6001080,
+        "2027-28": 6286920,
+        "2028-29": 8342743
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631200",
+      "name": "Kris Murray",
+      "pos": "SF",
+      "age": 26,
+      "salary": {
+        "2026-27": 5315004
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643510",
+      "name": "Karim Lopez",
+      "age": 19,
+      "salary": {
+        "2026-27": 3746760,
+        "2027-28": 3934200,
+        "2028-29": 4121760
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641765",
+      "name": "Olivier-Maxence Prosper",
+      "pos": "PF",
+      "age": 24,
+      "salary": {
+        "2026-27": 2497812
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630590",
+      "name": "Scotty Pippen Jr.",
+      "pos": "PG",
+      "age": 25,
+      "salary": {
+        "2026-27": 2461462,
+        "2027-28": 2789215
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642285",
+      "name": "Cam Spencer",
+      "pos": "SG",
+      "age": 26,
+      "salary": {
+        "2026-27": 2411090,
+        "2027-28": 2616754,
+        "2028-29": 2830685
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641713",
+      "name": "GG Jackson",
+      "pos": "PF",
+      "age": 21,
+      "salary": {
+        "2026-27": 2406205
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642377",
+      "name": "Jaylen Wells",
+      "pos": "SG",
+      "age": 23,
+      "salary": {
+        "2026-27": 2296271,
+        "2027-28": 2486995
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "203484-dead",
+      "name": "Kentavious Caldwell-Pope",
+      "pos": "SG",
+      "age": 33,
+      "salary": {
+        "2026-27": 17744971
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641722-dead",
+      "name": "Jordan Hawkins",
+      "pos": "SG",
+      "age": 24,
+      "salary": {
+        "2026-27": 6343013
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1626156-dead",
+      "name": "D'Angelo Russell",
+      "pos": "PG",
+      "age": 30,
+      "salary": {
+        "2026-27": 5969250
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642383-dead",
+      "name": "Walter Clayton Jr.",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 4190520
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630175-dead",
+      "name": "Cole Anthony",
+      "pos": "PG",
+      "age": 26,
+      "salary": {
+        "2026-27": 3700000,
+        "2027-28": 3700000
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642877-dead",
+      "name": "Micah Peavy",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 2150917
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629603-dead",
+      "name": "Mamadi Diakite",
+      "pos": "PF",
+      "age": 29,
+      "salary": {
+        "2026-27": 464050
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643133-dead",
+      "name": "Lawson Lovering",
+      "pos": "C",
+      "age": 23,
+      "salary": {
+        "2026-27": 140771
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642942",
+      "name": "Jahmai Mashack",
+      "pos": "SG",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642914",
+      "name": "Javon Small",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643563",
+      "name": "Richie Saunders",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

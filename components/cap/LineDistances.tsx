@@ -13,7 +13,7 @@ function describe(d: CapLineDistance): { text: string; tone: string } {
     case "floor":
       return over ? { text: `${gap} above`, tone: "text-legal" } : { text: `${gap} short`, tone: "text-warn" };
     case "cap":
-      return over ? { text: `${gap} over`, tone: "text-silver" } : { text: `${gap} of cap room`, tone: "text-legal" };
+      return over ? { text: `${gap} over`, tone: "text-silver" } : { text: `${gap} below`, tone: "text-legal" };
     default:
       return over ? { text: `${gap} over`, tone: "text-warn" } : { text: `${gap} below`, tone: "text-silver" };
   }

@@ -1,0 +1,326 @@
+{
+  "team": "DAL",
+  "teamName": "Dallas Mavericks",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 189066095
+  },
+  "exceptionsLeft": {
+    "nt-mle": 12044000,
+    "bae": 278017
+  },
+  "players": [
+    {
+      "playerId": "202681",
+      "name": "Kyrie Irving",
+      "pos": "PG",
+      "age": 34,
+      "salary": {
+        "2026-27": 39491282,
+        "2027-28": 42416562
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629023",
+      "name": "P.J. Washington",
+      "pos": "PF",
+      "age": 28,
+      "salary": {
+        "2026-27": 19813044,
+        "2027-28": 21398088,
+        "2028-29": 22983132
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629655",
+      "name": "Daniel Gafford",
+      "pos": "C",
+      "age": 28,
+      "salary": {
+        "2026-27": 17263584,
+        "2027-28": 18126763,
+        "2028-29": 18989942
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630583",
+      "name": "Santi Aldama",
+      "pos": "PF",
+      "age": 25,
+      "salary": {
+        "2026-27": 17007043,
+        "2027-28": 17007043
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642843",
+      "name": "Cooper Flagg",
+      "pos": "SF",
+      "age": 19,
+      "salary": {
+        "2026-27": 14517480,
+        "2027-28": 15208680,
+        "2028-29": 19178146
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642258",
+      "name": "Zaccharie Risacher",
+      "pos": "SF",
+      "age": 21,
+      "salary": {
+        "2026-27": 13826040,
+        "2027-28": 17434636
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628997",
+      "name": "Caleb Martin",
+      "pos": "SF",
+      "age": 31,
+      "salary": {
+        "2026-27": 10001494,
+        "2027-28": 9371351
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630230",
+      "name": "Naji Marshall",
+      "pos": "SF",
+      "age": 28,
+      "salary": {
+        "2026-27": 9428571,
+        "2027-28": 18195600,
+        "2028-29": 17323584
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631108",
+      "name": "Max Christie",
+      "pos": "SG",
+      "age": 23,
+      "salary": {
+        "2026-27": 8285714,
+        "2027-28": 8857143
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641726",
+      "name": "Dereck Lively II",
+      "pos": "C",
+      "age": 22,
+      "salary": {
+        "2026-27": 7239131
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643516",
+      "name": "Morez Johnson",
+      "pos": "PF",
+      "age": 20,
+      "salary": {
+        "2026-27": 6754800,
+        "2027-28": 7093080,
+        "2028-29": 7430640
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631204",
+      "name": "Marcus Sasser",
+      "pos": "PG",
+      "age": 26,
+      "salary": {
+        "2026-27": 5198983
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643547",
+      "name": "Sergio De Larrea",
+      "pos": "PG",
+      "age": 20,
+      "salary": {
+        "2026-27": 3182280,
+        "2027-28": 3341280,
+        "2028-29": 3500880
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641844",
+      "name": "Tarik Biberovic",
+      "pos": "SF",
+      "age": 25,
+      "salary": {
+        "2026-27": 3000000,
+        "2027-28": 3000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630619",
+      "name": "Moussa Cisse",
+      "pos": "C",
+      "age": 24,
+      "salary": {
+        "2026-27": 2185116,
+        "2027-28": 2571895
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "202691-dead",
+      "name": "Klay Thompson",
+      "pos": "SG",
+      "age": 36,
+      "salary": {
+        "2026-27": 7660317
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "201580-dead",
+      "name": "JaVale McGee",
+      "pos": "C",
+      "age": 38,
+      "salary": {
+        "2026-27": 2208856,
+        "2027-28": 2208856
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641765-dead",
+      "name": "Olivier-Maxence Prosper",
+      "pos": "PF",
+      "age": 24,
+      "salary": {
+        "2026-27": 1002360,
+        "2027-28": 1002360
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203939-dead",
+      "name": "Dwight Powell",
+      "pos": "C",
+      "age": 35,
+      "salary": {
+        "2026-27": 1000000
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641724",
+      "name": "Jett Howard",
+      "pos": "SF",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643588",
+      "name": "Tobi Lawal",
+      "pos": "PF",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642383",
+      "name": "Walter Clayton Jr.",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

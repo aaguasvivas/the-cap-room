@@ -1,14 +1,17 @@
 {
   "team": "XXX",
   "teamName": "Team Name",
-  "asOf": "2026-07-12",
-  "source": "docs/sources.md#anchor-for-this-team (record the URL + access date there)",
+  "asOf": "YYYY-MM-DD",
+  "source": "docs/sources.md#rosters",
   "publishedTotal": {
     "2026-27": 0
   },
+  "exceptionsLeft": {
+    "nt-mle": 15044000
+  },
   "players": [
     {
-      "playerId": "nba.com person id where known, else a stable slug like xxx-lastname",
+      "playerId": "nba.com person id",
       "name": "Player Name",
       "pos": "PG",
       "age": 25,
@@ -17,6 +20,7 @@
         "2027-28": 10500000,
         "2028-29": 11000000
       },
+      "unpricedYears": ["2028-29 (only for a year with no settled salary, then leave it out of salary)"],
       "contractType": "standard | two-way | rookie-scale | min | dead",
       "options": [
         {

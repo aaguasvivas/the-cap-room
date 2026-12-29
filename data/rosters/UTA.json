@@ -1,0 +1,288 @@
+{
+  "team": "UTA",
+  "teamName": "Utah Jazz",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 183577722
+  },
+  "exceptionsLeft": {
+    "nt-mle": 3044000
+  },
+  "players": [
+    {
+      "playerId": "1628991",
+      "name": "Jaren Jackson Jr.",
+      "pos": "C",
+      "age": 27,
+      "salary": {
+        "2026-27": 49000000,
+        "2027-28": 50500000,
+        "2028-29": 52000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628374",
+      "name": "Lauri Markkanen",
+      "pos": "PF",
+      "age": 29,
+      "salary": {
+        "2026-27": 46113154,
+        "2027-28": 49824681,
+        "2028-29": 53536209
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630182",
+      "name": "Josh Green",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 14679012
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643408",
+      "name": "Darryn Peterson",
+      "pos": "SG",
+      "age": 19,
+      "salary": {
+        "2026-27": 13195320,
+        "2027-28": 13855320,
+        "2028-29": 14515320
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "203994",
+      "name": "Jusuf Nurkić",
+      "pos": "C",
+      "age": 32,
+      "salary": {
+        "2026-27": 11458333,
+        "2027-28": 10541667
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642846",
+      "name": "Ace Bailey",
+      "pos": "SF",
+      "age": 20,
+      "salary": {
+        "2026-27": 9523080,
+        "2027-28": 9976560,
+        "2028-29": 12640302
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641718",
+      "name": "Keyonte George",
+      "pos": "PG",
+      "age": 22,
+      "salary": {
+        "2026-27": 6563925,
+        "2027-28": 28703704,
+        "2028-29": 29851852
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629637",
+      "name": "Jaxson Hayes",
+      "pos": "C",
+      "age": 26,
+      "salary": {
+        "2026-27": 6000000,
+        "2027-28": 6000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629006",
+      "name": "Josh Okogie",
+      "pos": "SG",
+      "age": 28,
+      "salary": {
+        "2026-27": 6000000,
+        "2027-28": 6000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641729",
+      "name": "Brice Sensabaugh",
+      "pos": "SF",
+      "age": 22,
+      "salary": {
+        "2026-27": 4862237
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629004",
+      "name": "Svi Mykhailiuk",
+      "pos": "SF",
+      "age": 29,
+      "salary": {
+        "2026-27": 3850000,
+        "2027-28": 4025000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628964",
+      "name": "Mo Bamba",
+      "pos": "C",
+      "age": 28,
+      "salary": {
+        "2026-27": 3506659,
+        "2027-28": 3700320
+      },
+      "contractType": "min",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642271",
+      "name": "Kyle Filipowski",
+      "pos": "C",
+      "age": 22,
+      "salary": {
+        "2026-27": 3000000,
+        "2027-28": 3000000
+      },
+      "contractType": "min",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642268",
+      "name": "Isaiah Collier",
+      "pos": "PG",
+      "age": 22,
+      "salary": {
+        "2026-27": 2763960
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630560",
+      "name": "Cam Thomas",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 2175301,
+        "2027-28": 3219450
+      },
+      "contractType": "min",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": false
+    },
+    {
+      "playerId": "1628396-dead",
+      "name": "Tony Bradley",
+      "pos": "C",
+      "age": 28,
+      "salary": {
+        "2026-27": 886741
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643265",
+      "name": "Jonas Aidoo",
+      "pos": "PF",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1641723",
+      "name": "Kobe Bufkin",
+      "pos": "SG",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1631127",
+      "name": "Harrison Ingram",
+      "pos": "SF",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

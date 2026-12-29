@@ -1,0 +1,238 @@
+{
+  "team": "TOR",
+  "teamName": "Toronto Raptors",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 201188889
+  },
+  "exceptionsLeft": {
+    "nt-mle": 13686237,
+    "bae": 5477000
+  },
+  "players": [
+    {
+      "playerId": "202695",
+      "name": "Kawhi Leonard",
+      "pos": "SF",
+      "age": 35,
+      "salary": {
+        "2026-27": 50300000,
+        "2027-28": 56100000,
+        "2028-29": 58900000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630567",
+      "name": "Scottie Barnes",
+      "pos": "PF",
+      "age": 25,
+      "salary": {
+        "2026-27": 41754690,
+        "2027-28": 44847630,
+        "2028-29": 47940570
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630193",
+      "name": "Immanuel Quickley",
+      "pos": "PG",
+      "age": 27,
+      "salary": {
+        "2026-27": 32500000,
+        "2027-28": 32500000,
+        "2028-29": 32500000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629628",
+      "name": "RJ Barrett",
+      "pos": "SG",
+      "age": 26,
+      "salary": {
+        "2026-27": 29616071
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627751",
+      "name": "Jakob Poeltl",
+      "pos": "C",
+      "age": 31,
+      "salary": {
+        "2026-27": 19500000,
+        "2027-28": 27300000,
+        "2028-29": 29484000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642867",
+      "name": "Collin Murray-Boyles",
+      "pos": "PF",
+      "age": 21,
+      "salary": {
+        "2026-27": 6649560,
+        "2027-28": 6966000,
+        "2028-29": 8874684
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643512",
+      "name": "Allen Graves",
+      "pos": "PF",
+      "age": 20,
+      "salary": {
+        "2026-27": 4065720,
+        "2027-28": 4268880,
+        "2028-29": 4472640
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642266",
+      "name": "Ja'Kobe Walter",
+      "pos": "SG",
+      "age": 22,
+      "salary": {
+        "2026-27": 3811800,
+        "2027-28": 5870172
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203937",
+      "name": "Kyle Anderson",
+      "pos": "SF",
+      "age": 33,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631218",
+      "name": "Trayce Jackson-Davis",
+      "pos": "C",
+      "age": 26,
+      "salary": {
+        "2026-27": 2406205
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642419",
+      "name": "Jamison Battle",
+      "pos": "SF",
+      "age": 25,
+      "salary": {
+        "2026-27": 2296271
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642347",
+      "name": "Jamal Shead",
+      "pos": "PG",
+      "age": 24,
+      "salary": {
+        "2026-27": 2296271,
+        "2027-28": 8000000,
+        "2028-29": 8000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642918",
+      "name": "Alijah Martin",
+      "pos": "SG",
+      "age": 24,
+      "salary": {
+        "2026-27": 2185117,
+        "2027-28": 2571894
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643558",
+      "name": "Jaden Bradley",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 1357763,
+        "2027-28": 2294371,
+        "2028-29": 2694363
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641869",
+      "name": "Malachi Smith",
+      "pos": "SG",
+      "age": 26,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1641755",
+      "name": "Kevin McCullar Jr.",
+      "pos": "SF",
+      "age": 25,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642927",
+      "name": "Nate Bittle",
+      "pos": "C",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

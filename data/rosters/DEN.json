@@ -1,0 +1,247 @@
+{
+  "team": "DEN",
+  "teamName": "Denver Nuggets",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 209195682
+  },
+  "exceptionsLeft": {
+    "tp-mle": 6064000
+  },
+  "players": [
+    {
+      "playerId": "203999",
+      "name": "Nikola Jokić",
+      "pos": "C",
+      "age": 31,
+      "salary": {
+        "2026-27": 59033114,
+        "2027-28": 62841702
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627750",
+      "name": "Jamal Murray",
+      "pos": "PG",
+      "age": 29,
+      "salary": {
+        "2026-27": 50105628,
+        "2027-28": 53817156,
+        "2028-29": 57528684
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629661",
+      "name": "Cameron Johnson",
+      "pos": "PF",
+      "age": 30,
+      "salary": {
+        "2026-27": 23062500
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631128",
+      "name": "Christian Braun",
+      "pos": "SG",
+      "age": 25,
+      "salary": {
+        "2026-27": 21551726,
+        "2027-28": 23275863,
+        "2028-29": 25000000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629060",
+      "name": "Rui Hachimura",
+      "pos": "PF",
+      "age": 28,
+      "salary": {
+        "2026-27": 14000000,
+        "2027-28": 14000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627884",
+      "name": "Derrick Jones Jr.",
+      "pos": "SF",
+      "age": 29,
+      "salary": {
+        "2026-27": 10828407
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642461",
+      "name": "Spencer Jones",
+      "pos": "SF",
+      "age": 25,
+      "salary": {
+        "2026-27": 6000000,
+        "2027-28": 5750000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627739",
+      "name": "Kris Dunn",
+      "pos": "PG",
+      "age": 32,
+      "salary": {
+        "2026-27": 5684800
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631124",
+      "name": "Julian Strawther",
+      "pos": "SG",
+      "age": 24,
+      "salary": {
+        "2026-27": 4826931
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641747",
+      "name": "DaRon Holmes II",
+      "pos": "PF",
+      "age": 24,
+      "salary": {
+        "2026-27": 3372120
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1628963",
+      "name": "Marvin Bagley III",
+      "pos": "PF",
+      "age": 27,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1626145",
+      "name": "Tyus Jones",
+      "pos": "PG",
+      "age": 30,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642350",
+      "name": "Trevon Brazile",
+      "pos": "PF",
+      "age": 23,
+      "salary": {
+        "2026-27": 1357763,
+        "2027-28": 2294371,
+        "2028-29": 2694363
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "26864",
+      "name": "Alpha Diallo",
+      "age": 29,
+      "salary": {
+        "2026-27": 1357763
+      },
+      "contractType": "min",
+      "guaranteed": true
+    },
+    {
+      "playerId": "201942-dead",
+      "name": "DeMar DeRozan",
+      "pos": "SG",
+      "age": 37,
+      "salary": {
+        "2026-27": 2449421
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "202685-dead",
+      "name": "Jonas Valančiūnas",
+      "pos": "C",
+      "age": 34,
+      "salary": {
+        "2026-27": 666667,
+        "2027-28": 666667
+      },
+      "contractType": "dead",
+      "unpricedYears": [
+        "2028-29"
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641715",
+      "name": "Cam Whitmore",
+      "pos": "SF",
+      "age": 22,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643624",
+      "name": "Bryce Hopkins",
+      "pos": "SF",
+      "age": 24,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1642948",
+      "name": "Ryan Nembhard",
+      "pos": "PG",
+      "age": 23,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "team": "LAC",
+  "teamName": "LA Clippers",
+  "asOf": "2026-12-29",
+  "source": "docs/sources.md#rosters",
+  "publishedTotal": {
+    "2026-27": 193422618
+  },
+  "exceptionsLeft": {
+    "nt-mle": 1044000,
+    "bae": 5477000
+  },
+  "players": [
+    {
+      "playerId": "1629636",
+      "name": "Darius Garland",
+      "pos": "PG",
+      "age": 26,
+      "salary": {
+        "2026-27": 42166510,
+        "2027-28": 44886930
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1627742",
+      "name": "Brandon Ingram",
+      "pos": "SF",
+      "age": 29,
+      "salary": {
+        "2026-27": 40000000,
+        "2027-28": 41904762
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "203932",
+      "name": "Aaron Gordon",
+      "pos": "PF",
+      "age": 31,
+      "salary": {
+        "2026-27": 32818618,
+        "2027-28": 35376861,
+        "2028-29": 37094523
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1629622",
+      "name": "Max Strus",
+      "pos": "SF",
+      "age": 30,
+      "salary": {
+        "2026-27": 16660836
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1643413",
+      "name": "Keaton Wagler",
+      "pos": "SG",
+      "age": 19,
+      "salary": {
+        "2026-27": 9674760,
+        "2027-28": 10158120,
+        "2028-29": 10641960
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "201572",
+      "name": "Brook Lopez",
+      "pos": "C",
+      "age": 38,
+      "salary": {
+        "2026-27": 9187500
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630192",
+      "name": "Zeke Nnaji",
+      "pos": "PF",
+      "age": 25,
+      "salary": {
+        "2026-27": 7466667,
+        "2027-28": 7466667
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641711",
+      "name": "Gradey Dick",
+      "pos": "SG",
+      "age": 22,
+      "salary": {
+        "2026-27": 7131510
+      },
+      "contractType": "rookie-scale",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1630543",
+      "name": "Isaiah Jackson",
+      "pos": "C",
+      "age": 24,
+      "salary": {
+        "2026-27": 7000000,
+        "2027-28": 6400000
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "203078",
+      "name": "Bradley Beal",
+      "pos": "SG",
+      "age": 33,
+      "salary": {
+        "2026-27": 6424800,
+        "2027-28": 6746040
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2027-28",
+          "type": "player"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641757",
+      "name": "Jordan Miller",
+      "pos": "SF",
+      "age": 26,
+      "salary": {
+        "2026-27": 5300000,
+        "2027-28": 5000000,
+        "2028-29": 5000000
+      },
+      "contractType": "standard",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642949",
+      "name": "Yanic Konan Niederhäuser",
+      "pos": "C",
+      "age": 23,
+      "salary": {
+        "2026-27": 2880960,
+        "2027-28": 3018480,
+        "2028-29": 5448356
+      },
+      "contractType": "rookie-scale",
+      "options": [
+        {
+          "year": "2028-29",
+          "type": "team"
+        }
+      ],
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642920",
+      "name": "Kobe Sanders",
+      "pos": "SG",
+      "age": 24,
+      "salary": {
+        "2026-27": 2622139,
+        "2027-28": 2753246,
+        "2028-29": 2884353
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642394",
+      "name": "Baba Miller",
+      "pos": "SF",
+      "age": 22,
+      "salary": {
+        "2026-27": 1705630,
+        "2027-28": 2294371,
+        "2028-29": 2694363
+      },
+      "contractType": "standard",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1641780-dead",
+      "name": "Johni Broome",
+      "pos": "C",
+      "age": 24,
+      "salary": {
+        "2026-27": 2150917
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1631104-dead",
+      "name": "Blake Wesley",
+      "pos": "SG",
+      "age": 23,
+      "salary": {
+        "2026-27": 140771
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642353-dead",
+      "name": "Cam Christie",
+      "pos": "SG",
+      "age": 21,
+      "salary": {
+        "2026-27": 91000
+      },
+      "contractType": "dead",
+      "guaranteed": true
+    },
+    {
+      "playerId": "1642353",
+      "name": "Cam Christie",
+      "pos": "SG",
+      "age": 21,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1643568",
+      "name": "Nick Martinelli",
+      "pos": "PF",
+      "age": 22,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    },
+    {
+      "playerId": "1629618",
+      "name": "Jalen Pickett",
+      "pos": "SG",
+      "age": 26,
+      "salary": {
+        "2026-27": 678882
+      },
+      "contractType": "two-way",
+      "guaranteed": false
+    }
+  ]
+}
