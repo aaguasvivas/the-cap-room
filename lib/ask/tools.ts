@@ -296,7 +296,15 @@ export function runTool(name: string, input: unknown, league: League): { call: T
   };
 }
 
+/** Zod 4 writes a default before its description. The published scores were measured with the description first. */
+const descriptionFirst = (_key: string, value: unknown) => {
+  if (!value || typeof value !== "object" || !("description" in value)) return value;
+  const { description, ...rest } = value;
+  return { description, ...rest };
+};
+
 export const TOOL_DEFINITIONS = Object.entries(TOOLS).map(([name, t]) => {
-  const { properties, required, additionalProperties } = z.toJSONSchema(t.input, { io: "input" });
+  const schema = z.toJSONSchema(t.input, { io: "input" });
+  const { properties, required, additionalProperties }: typeof schema = JSON.parse(JSON.stringify(schema, descriptionFirst));
   return { name, description: t.description, input_schema: { type: "object" as const, properties, required, additionalProperties } };
 });

@@ -211,7 +211,7 @@ Node 22.12+ (CI runs Node 22).
 
 ```bash
 npm install
-npm test              # 64 engine tests (golden CBA scenarios), 6 for trade links, 91 for the assistant and its evals
+npm test              # 64 engine tests (golden CBA scenarios), 7 for trade links and requests, 92 for the assistant and its evals
 npm run validate:data # schema + published-total gate (also runs pre-build)
 npm run lint          # ESLint (Next core-web-vitals + React hooks rules)
 npm run dev           # http://localhost:3000

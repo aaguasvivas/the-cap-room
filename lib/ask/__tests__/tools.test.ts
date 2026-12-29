@@ -159,6 +159,12 @@ describe("tool input from the model", () => {
       expect(JSON.stringify(t)).not.toContain("$schema");
     }
   });
+
+  it("puts each description first, the order that the published scores were measured with", () => {
+    const later = /[,{]"(?!description")\w+":[^{}]*,"description":/;
+    expect(later.test('{"default":[],"description":"x"}')).toBe(true);
+    for (const t of TOOL_DEFINITIONS) expect(JSON.stringify(t.input_schema.properties)).not.toMatch(later);
+  });
 });
 
 describe("rules the engine does not check", () => {
