@@ -140,7 +140,8 @@ export function AnswerView({ answer, recordedOn }: { answer: Answer; recordedOn?
   const trades = tradesIn(answer);
   const done = answer.end?.type === "done" ? answer.end : null;
   return (
-    <article aria-busy={!answer.end} className="space-y-5">
+    // The minimum height keeps the footer of the site out of view on a phone, so it does not jump.
+    <article aria-busy={!answer.end} className="min-h-60 space-y-5 md:min-h-0">
       <header className="space-y-3">
         <h2 className="font-display text-2xl font-semibold leading-tight text-bone [overflow-wrap:anywhere]">{answer.question}</h2>
         {recordedOn && (
