@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { Card, PageHeader } from "@/components/ui/bits";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
+import goldJson from "@/evals/gold.json";
 import questionsJson from "@/evals/questions.json";
+import haikuFirst from "@/evals/results/first-run/claude-haiku-5-5-medium.json";
+import opusFirst from "@/evals/results/first-run/claude-opus-5-6-medium.json";
+import sonnetFirst from "@/evals/results/first-run/claude-sonnet-5-6-medium.json";
 import haiku from "@/evals/results/claude-haiku-5-5-medium.json";
 import opus from "@/evals/results/claude-opus-5-6-medium.json";
 import sonnet from "@/evals/results/claude-sonnet-5-6-medium.json";
 import { summarize } from "@/evals/summary";
-import type { Question, ResultFile, ResultRow } from "@/evals/types";
+import type { GoldFile, Question, ResultFile, ResultRow } from "@/evals/types";
 import { SITE_MODEL } from "@/lib/ask/models";
 import { sourceUrl } from "@/lib/site";
 
@@ -18,6 +22,8 @@ export const metadata = {
 
 const QUESTIONS = questionsJson as unknown as Question[];
 const FILES = [sonnet, opus, haiku] as unknown as ResultFile[];
+const FIRST_RUN = [sonnetFirst, opusFirst, haikuFirst] as unknown as ResultFile[];
+const { gold } = goldJson as unknown as GoldFile;
 
 const percent = (x: number) => `${Math.round(x * 100)}%`;
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
@@ -39,6 +45,8 @@ export default function ScoresPage() {
   const misses = runs.flatMap((r) => r.file.rows.filter((row) => !row.passed).map((row) => ({ name: r.name, row })));
   const errors = runs.reduce((sum, r) => sum + r.file.errors.length, 0);
   const notes = runs.flatMap((r) => r.file.notes ?? []);
+  const byHand = heldOut.filter((q) => !Object.keys(gold[q.id]!).length).length;
+  const first = FIRST_RUN.map((file) => `${shortName(summarize(file).name)} ${summarize(file).right}`).join(", ");
 
   return (
     <div className="max-w-3xl space-y-8">
@@ -109,11 +117,11 @@ export default function ScoresPage() {
             on {shortName(site.name)}.
           </li>
           <li>
-            Times run from the question to the end of the answer, on one computer with {site.file.parallel} questions at a time. One
-            answer in ten took longer than {seconds(site.slowMs)} on {shortName(site.name)}. The live site can be slower or faster.
+            Times run from the question to the end of the answer, on one computer, one model after the other, with{" "}
+            {site.file.parallel} questions at a time. One answer in ten took longer than {seconds(site.slowMs)} on {shortName(site.name)}. The live site can be slower or faster.
           </li>
           <li>
-            Each model ran once, on {day(site.file.startedAt)}, at {site.file.effort} effort, with the code of commit{" "}
+            Each model answered each question once, on {day(site.file.startedAt)}, at {site.file.effort} effort, with the code of commit{" "}
             <code className="font-mono text-[12px]">{site.file.commit}</code> and the data of {site.file.dataDate}.{" "}
             {errors ? `${errors} requests failed and are not scored.` : "No request failed."}
           </li>
@@ -126,23 +134,28 @@ export default function ScoresPage() {
         </h2>
         <ul className="list-disc space-y-2 pl-5 text-[14px] leading-relaxed text-silver marker:text-dim">
           <li>
-            The expected answers come from the trade engine and its data. The score shows whether the assistant checks the right trade
-            and reports the result correctly. It does not show whether the engine models the CBA correctly.
+            The expected verdicts, teams and figures come from the trade engine and its data. The score shows whether the assistant
+            checks the right trade and reports the result. It does not show whether the engine models the CBA correctly. {byHand} of
+            the {site.total} questions have no such value, for example a player on no roster. Their expected words were written by hand.
           </li>
           <li>
-            Code grades each answer. It checks the trade that ran, the verdict, the name of the failed rule, the figures, and whether
-            the answer says what was not checked. One missing part makes the whole answer wrong.
+            Code grades each answer. It checks the trade that ran, the verdict the answer opens with, the rule that failed, and the
+            teams or figures the question asks for. It also looks for known faults, such as a rule called checked when it was not. One
+            missing part makes the whole answer wrong. A wrong remark beside a right answer can pass.
           </li>
           <li>
-            The builder of the assistant wrote the questions, before tuning the prompt. Tuning used {tuning} other questions, which
-            are not in the score. The questions are not a sample of what visitors ask.
+            Claude Opus 5.6 helped to write the assistant, the questions and the grader, and it is also one of the three models in the
+            test. The questions were written before the prompt was tuned. Tuning used {tuning} other questions, which are not in the
+            score. The questions are not a sample of what visitors ask.
           </li>
           <li>
-            Code can miss a wrong claim, so Claude Opus 5.6 also read all {runs.length * site.total} answers. {notes.join(" ")}
+            Code can miss a wrong claim, so a separate Claude session that did not build the assistant read all{" "}
+            {runs.length * site.total} answers beside the tool results. {notes.join(" ")}
           </li>
           <li>
-            The first grading marked seven correct answers wrong, because it knew the roster rule by one name only. The grader was
-            corrected and the same answers were graded again. That raised {shortName(site.name)} from 39 to {site.right}.
+            This is the second full run. The first one gave {first}. Its grader had marked seven right answers wrong, because it knew
+            the roster rule by one name only, and that was corrected. Then a review wrote wrong answers that the grader still passed.
+            The grader and the site&apos;s own check became stricter, and all three models ran again.
           </li>
         </ul>
       </section>

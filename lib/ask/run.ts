@@ -81,7 +81,7 @@ export async function ask({ question, league, client, model, effort, signal, onE
     let firstTextMs: number | null = null;
 
     const show = (sentence: string) => {
-      if (problem || !sentence) return;
+      if (problem || !(text + sentence).trim()) return;
       problem = problemWith(sentence, !text.trim(), sources);
       text += sentence;
       if (problem) return;

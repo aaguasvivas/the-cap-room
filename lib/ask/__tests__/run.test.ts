@@ -51,6 +51,12 @@ describe("ask", () => {
     expect(events.at(-1)).toMatchObject({ type: "done", status: "withheld" });
   });
 
+  it("ignores blank lines before the answer", async () => {
+    const { run, seen } = await play([{ tools: [legalTrade] }, { text: "\n\nLegal. The engine passes it." }]);
+    expect(run.rejected).toEqual([]);
+    expect(seen).toBe("Legal. The engine passes it.");
+  });
+
   it("clears text that came before another tool call", async () => {
     const { seen } = await play([{ text: "Let me check. ", tools: [legalTrade] }, { text: "Legal. Done." }]);
     expect(seen).toBe("Legal. Done.");

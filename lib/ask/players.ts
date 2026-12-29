@@ -11,16 +11,16 @@ export interface Match {
  * Names fans use for one player that a search can't settle: "Luka" also fits
  * Luka Garza, and "SGA" fits nobody. A full name is never replaced.
  */
-const KNOWN_AS: Record<string, string> = {
-  luka: "Luka Dončić",
-  sga: "Shai Gilgeous-Alexander",
-  kat: "Karl-Anthony Towns",
-  wemby: "Victor Wembanyama",
-  kd: "Kevin Durant",
-  ad: "Anthony Davis",
-  ant: "Anthony Edwards",
-  dame: "Damian Lillard",
-};
+const KNOWN_AS = new Map([
+  ["luka", "Luka Dončić"],
+  ["sga", "Shai Gilgeous-Alexander"],
+  ["kat", "Karl-Anthony Towns"],
+  ["wemby", "Victor Wembanyama"],
+  ["kd", "Kevin Durant"],
+  ["ad", "Anthony Davis"],
+  ["ant", "Anthony Edwards"],
+  ["dame", "Damian Lillard"],
+]);
 
 const words = (text: string): string[] => foldForSearch(text).split(/[\s-]+/).filter(Boolean);
 
@@ -36,7 +36,7 @@ const isDead = (m: Match): boolean => m.player.contractType === "dead";
  * "Stephen": each word of the query must start a word of the name.
  */
 function search(asked: string, pool: Match[]): Match[] {
-  const name = KNOWN_AS[foldForSearch(asked)] ?? asked;
+  const name = KNOWN_AS.get(foldForSearch(asked)) ?? asked;
   const full = pool.filter((m) => normalizeName(m.player.name) === normalizeName(name));
   if (full.length) return full;
   const query = words(name);

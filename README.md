@@ -90,9 +90,10 @@ flowchart LR
 - **The engine decides.** The page draws the verdict and the rule lines from the
   tool result. Claude writes only the explanation.
 - **Code checks each sentence before you see it.** Each dollar figure and date
-  must occur in the tool results of that answer, and the verdict in the text must
-  match the engine. After two failed texts the page shows the engine's result
-  with no text.
+  must occur in the tool results of that answer. A distance must belong to the cap
+  line that the sentence names, and to the right side of it. A sentence that calls
+  the trade legal or not legal must match a verdict that the engine returned.
+  After two failed texts the page shows the engine's result with no text.
 - **Fixes come from a search in plain code.** `lib/ask/fixes.ts` tries small
   changes to an illegal trade and returns only versions that the engine passed.
 
@@ -123,7 +124,7 @@ each wrong answer, and what was corrected in the grader after the run.
   claim in the explanation.
 - The monthly spend limit on the API key is the only hard limit on use. When it
   is reached, the page shows recorded answers to the example questions, with
-  their date.
+  their date. It drops a recording that was made on older data.
 - The site does not store questions. They go to Anthropic to be answered.
 
 ### Run the evals
@@ -135,7 +136,7 @@ on Sonnet), except where noted:
 export ANTHROPIC_API_KEY=...
 npm run ask -- claude-sonnet-5-6 medium "Which teams are over the second apron?"
 npm run evals -- --model claude-sonnet-5-6 --effort medium --split dev
-npm run evals:record    # new recorded answers for the example questions
+npm run evals:record    # new recorded answers for the example questions, after a data update
 npm run evals:freeze    # expected answers from the engine, after a data update (free)
 npm run evals:regrade   # grade the saved answers again (free)
 ```
@@ -218,7 +219,8 @@ npm run validate:data
 ```
 
 Then set `seedDate` in `data/meta.json`, and update `docs/sources.md` with the
-differences the run prints.
+differences the run prints. Run `npm run evals:freeze` and `npm run evals:record`,
+so that the assistant's expected and recorded answers fit the new data.
 
 Refresh the stats snapshot (from a residential connection):
 

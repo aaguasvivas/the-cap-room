@@ -98,6 +98,23 @@ describe("find_trade_fixes", () => {
     expect(findFixes(illegal[0]!, league).fixes[0]!.change).toMatch(/sends its \d{4} first instead of its \d{4} first/);
   });
 
+  it("names what was not checked in a fix and was checked in the trade itself", () => {
+    // Raynaud plus a first for nothing. A fix that brings back a player also brings back that team's open checks.
+    const { json } = run("find_trade_fixes", { side_1: { team: "SAC", players: ["Maxime Raynaud"], first_round_picks: [2027] }, side_2: { team: "OKC" } });
+    const fix = json.fixes.find((f: { change: string }) => f.change.includes("OKC adds"));
+    expect(fix.also_not_checked.length).toBeGreaterThan(0);
+  });
+
+  it("does not claim more than it tried", () => {
+    // Without Markkanen the engine passes this one, but the search never takes out the best-paid player.
+    const { json } = run("find_trade_fixes", {
+      side_1: { players: ["Jaylin Williams"] },
+      side_2: { players: ["Keyonte George", "Lauri Markkanen"], first_round_picks: [2028] },
+    });
+    expect(json.fixes).toEqual([]);
+    expect(json.note).toContain("best-paid");
+  });
+
   it("says that a legal trade needs no fix", () => {
     const { json } = run("find_trade_fixes", { side_1: { players: ["Zach LaVine"] }, side_2: { players: ["Luka Doncic"] } });
     expect(json.fixes).toEqual([]);
@@ -124,6 +141,14 @@ describe("tool input from the model", () => {
   it("comes back as an error when it does not fit the schema or the tool does not exist", () => {
     for (const [name, input] of [["check_trade", {}], ["get_team", { team: "SEA" }], ["constructor", {}], ["find_players", { names: [] }], ["check_trade", null]] as const) {
       expect(run(name, input).isError, name).toBe(true);
+    }
+  });
+
+  it("can't plant a figure or a date, or crash on a word that JavaScript knows", () => {
+    expect(run("find_players", { names: ["LeBron $99,999,999"] }).isError).toBe(true);
+    expect(run("check_trade", { side_1: { players: ["LeBron January 5"] }, side_2: { players: ["Luka"] } }).isError).toBe(true);
+    for (const word of ["constructor", "__proto__", "toString"]) {
+      expect(run("find_players", { names: [word] }).json.players[0].matches, word).toEqual([]);
     }
   });
 

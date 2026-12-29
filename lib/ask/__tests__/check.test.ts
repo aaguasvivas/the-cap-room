@@ -29,7 +29,11 @@ describe("figures in an answer", () => {
   it("checks dates and years, and lets an answer repeat a year from the question", () => {
     expect(s.unsupported("The data is from December 29, 2026.")).toEqual([]);
     expect(s.unsupported("Wait until December 15.")).toEqual([]);
-    expect(s.unsupported("Wait until January 15.")).toEqual(["January 15"]);
+    for (const bad of ["January 15", "Jan. 15", "January 15th", "15 January", "15th of January", "2026-01-15", "1/15"]) {
+      expect(s.unsupported(`Wait until ${bad}.`), bad).toEqual([bad]);
+    }
+    expect(s.unsupported("The data is from Dec. 29th, 2026-12-29 or 12/29/2026.")).toEqual([]);
+    expect(s.unsupported("A team with 15 may not add one.")).toEqual([]);
     expect(s.unsupported("The 2029 first is gone.")).toEqual(["2029"]);
     expect(sources("{}", undefined, "Can they send a 2029 first?").unsupported("The 2029 first is gone.")).toEqual([]);
   });
@@ -54,6 +58,24 @@ describe("the opening verdict", () => {
     expect(problemWith("Not legal. ", true, sources("{}", true))).toContain("opposite");
   });
 
+  it("holds for every sentence that states a verdict on the trade", () => {
+    expect(problemWith("In fact this trade is legal and passes every rule. ", false, sources("{}", false))).toContain("did not return");
+    expect(problemWith("Yes. ", true, sources("{}"))).toBe(null);
+    expect(problemWith("That trade is legal and the engine passes it. ", false, sources("{}"))).toContain("did not return");
+    expect(problemWith("The deal is not legal. ", false, sources("{}", true))).toContain("did not return");
+    expect(problemWith("Yes, the engine passes it. ", true, sources("{}"))).toContain("did not return");
+    expect(problemWith("Even so, the engine passes this trade. ", false, sources("{}", false))).toContain("did not return");
+    expect(problemWith("The engine rejects it on salary matching. ", false, sources("{}", false))).toBe(null);
+    for (const ok of [
+      "The trade is illegal because of the Stepien rule. ",
+      "If Sacramento keeps its 2027 first, the trade is legal. ",
+      "The question says the trade is legal, but the engine rejects it. ",
+      "No change of one or two items makes this trade legal. ",
+    ]) {
+      expect(problemWith(ok, false, sources('{"year":"2027"}', false)), ok).toBe(null);
+    }
+  });
+
   it("is required after check_trade and refused without it", () => {
     expect(problemWith("The Lakers can do this. ", true, sources("{}", true))).toContain("must open");
     expect(problemWith("Legal. ", true, sources("{}"))).toContain("check_trade returned none");
@@ -69,6 +91,14 @@ describe("sentence splitting", () => {
     parts.push(s.rest());
     expect(parts.join("")).toBe(text);
     expect(parts).toContain("The Lakers send $41.2M and take $49.0M. ");
+  });
+
+  it("keeps a date and a label with the figure they belong to", () => {
+    const s = new Sentences();
+    expect(s.push("Wait until Jan. 15 for that. The distance to the second apron: $5 over. Next")).toEqual([
+      "Wait until Jan. 15 for that. ",
+      "The distance to the second apron: $5 over. ",
+    ]);
   });
 });
 
@@ -94,7 +124,17 @@ describe("a distance to a cap line", () => {
     expect(cle.misplaced("That is $45,045 short of the first apron.")).toEqual([]);
   });
 
+  it("must belong to the line that the text names", () => {
+    const gsw = sources('{"distance_to_lines":{"salary_cap":"$56,723,432 over","first_apron":"$12,323,432 over","second_apron":"$347,568 under"}}');
+    expect(gsw.misplaced("The Warriors are $347,568 under the first apron.")).toEqual(["$347,568 under"]);
+    expect(gsw.misplaced("They are over the second apron by $12.3M.")).toEqual(["$12.3M over"]);
+    expect(gsw.misplaced("They are $12,323,432 over the first apron and $347,568 under the first apron.")).toEqual(["$347,568 under"]);
+    expect(gsw.misplaced("They are $12,323,432 over the first apron, $347,568 under the second apron and over the cap by $56.7M.")).toEqual([]);
+    expect(s.misplaced("New York's distance to the second apron: $16,233,512 over.")).toEqual(["$16,233,512 over"]);
+  });
+
   it("is not confused with the amount over the matching limit", () => {
+    expect(s.misplaced("Salary matching (second apron) is over by $16,233,512.")).toEqual([]);
     expect(s.misplaced("That is over the salary-matching limit by $16.2M.")).toEqual([]);
     expect(s.misplaced("Teams above the second apron can take back 100% of outgoing salary, and this is over that limit by $16,233,512.")).toEqual([]);
     expect(s.misplaced("New York finishes at $221,686,000, over the second apron.")).toEqual([]);

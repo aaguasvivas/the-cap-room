@@ -46,7 +46,9 @@ async function main() {
   const only = args.only?.split(",");
   const questions = all.filter((q) => q.split === split && (!only || only.includes(q.id)));
   const client = new Anthropic({ maxRetries: 3 });
-  const dirty = execFileSync("git", ["status", "--porcelain", "--", "lib", "engine", "data", "evals"], { encoding: "utf8" }).trim();
+  // The results of another model's run do not change this one.
+  const paths = ["lib", "engine", "data", "evals", ":!evals/results", ":!evals/spend.tsv"];
+  const dirty = execFileSync("git", ["status", "--porcelain", "--", ...paths], { encoding: "utf8" }).trim();
   const file: ResultFile = {
     model,
     effort,

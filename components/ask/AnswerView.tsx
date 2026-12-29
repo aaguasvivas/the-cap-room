@@ -110,7 +110,9 @@ function Steps({ answer }: { answer: Answer }) {
 }
 
 function Fixes({ answer }: { answer: Answer }) {
-  const fixes = answer.calls.flatMap((c) => (c.view.kind === "fixes" ? c.view.fixes : []));
+  const all = answer.calls.flatMap((c) => (c.view.kind === "fixes" ? c.view.fixes : []));
+  // Claude can search the same trade twice.
+  const fixes = all.filter((f, i) => all.findIndex((x) => x.url === f.url) === i);
   if (!fixes.length) return null;
   return (
     <section aria-label="Changes the engine passes" className="rounded-md border border-graphite-line bg-graphite-raised">

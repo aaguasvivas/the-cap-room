@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { addEvent, emptyAnswer, readEvents, type Answer } from "@/lib/ask/answer";
 import { EXAMPLES } from "@/lib/ask/examples";
 import type { AskEvent, FailReason, Recording } from "@/lib/ask/types";
@@ -11,6 +11,7 @@ const FAILED: Record<FailReason, string> = {
   limit: "The assistant has reached its usage limit for now.",
   busy: "Claude is overloaded at the moment.",
   timeout: "This answer took too long, so it was stopped.",
+  stopped: "Claude stopped before it finished an answer. Other words can help.",
   unavailable: "The assistant is not available at the moment.",
 };
 
@@ -20,6 +21,9 @@ export function AskClient({ maxLength, recordings, children }: { maxLength: numb
   const [recording, setRecording] = useState<Recording | null>(null);
   const request = useRef<AbortController | null>(null);
   const busy = !!answer && !answer.end;
+
+  // Leaving the page stops the answer, so that it costs nothing more.
+  useEffect(() => () => request.current?.abort(), []);
 
   async function submit(text: string) {
     const question = text.trim();
@@ -64,6 +68,7 @@ export function AskClient({ maxLength, recordings, children }: { maxLength: numb
         <label htmlFor="question" className="eyebrow block">
           Your question
         </label>
+        {/* aria-disabled, because a button that turns disabled under the finger loses the keyboard focus. */}
         <div className="flex flex-col gap-2 sm:flex-row">
           <input
             id="question"
@@ -77,8 +82,8 @@ export function AskClient({ maxLength, recordings, children }: { maxLength: numb
           />
           <button
             type="submit"
-            disabled={busy || draft.trim().length < 3}
-            className="btn btn-primary btn-lg h-12 disabled:cursor-not-allowed disabled:border-graphite-line disabled:bg-graphite-panel disabled:text-dim sm:w-28"
+            aria-disabled={busy || draft.trim().length < 3}
+            className="btn btn-primary btn-lg h-12 aria-disabled:cursor-not-allowed aria-disabled:border-graphite-line aria-disabled:bg-graphite-panel aria-disabled:text-dim sm:w-28"
           >
             {busy ? "Asking" : "Ask"}
           </button>
@@ -88,9 +93,9 @@ export function AskClient({ maxLength, recordings, children }: { maxLength: numb
             <button
               key={q}
               type="button"
-              disabled={busy}
+              aria-disabled={busy}
               onClick={() => void submit(q)}
-              className="min-h-11 rounded-sm border border-graphite-line bg-graphite-panel px-3 py-2 text-left text-[13px] leading-snug text-silver transition-colors hover:border-royal-soft hover:text-bone disabled:cursor-not-allowed disabled:text-dim"
+              className="min-h-11 rounded-sm border border-graphite-line bg-graphite-panel px-3 py-2 text-left text-[13px] leading-snug text-silver transition-colors hover:border-royal-soft hover:text-bone aria-disabled:cursor-not-allowed aria-disabled:text-dim"
             >
               {q}
             </button>

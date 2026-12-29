@@ -12,11 +12,11 @@ import {
   TWO_WAY_SALARY,
 } from "@/engine/constants";
 import { usd } from "@/engine/format";
-import type { LeagueYear, Player, TeamCapSheet } from "@/engine/types";
+import type { LeagueYear, Player, TeamCapSheet, Verdict } from "@/engine/types";
 import { serializeTradeUrl, type TradeUrlState } from "@/lib/tradeUrl";
 import { findFixes } from "./fixes";
 import { lookUp, type Match } from "./players";
-import { MAX_CASH, gap, judge, toTradeState, tradeCard, tradeReport } from "./trade";
+import { MAX_CASH, gap, isNotChecked, judge, toTradeState, tradeCard, tradeReport } from "./trade";
 import type { League, ToolCall, ToolView } from "./types";
 
 const TEAM_CODES = [
@@ -26,10 +26,12 @@ const TEAM_CODES = [
 const YEARS: LeagueYear[] = ["2026-27", "2027-28", "2028-29"];
 
 const Team = z.enum(TEAM_CODES);
+/** The results repeat these names, so a name with a figure or a date in it would count as a fact. */
+const Name = z.string().min(1).max(60).regex(/^[^\d$]+$/, "A name has no digits.");
 const Side = z
   .object({
     team: Team.optional().describe("The team that sends this side. Always pass it when the question names it: the tool then checks that the players are really there. Leave it out only when the question names no team."),
-    players: z.array(z.string().min(1).max(60)).max(8).default([]).describe("Names of the players this team sends."),
+    players: z.array(Name).max(8).default([]).describe("Names of the players this team sends."),
     first_round_picks: z.array(z.number().int()).max(7).default([]).describe("Draft years of this team's own first-round picks it sends, such as 2027."),
     cash: z.number().int().min(0).max(MAX_CASH).default(0).describe("Cash this team sends, in dollars."),
   })
@@ -119,7 +121,8 @@ export const TOOLS = {
     run: ({ side_1, side_2 }, league) => {
       const state = toTradeState(side_1, side_2, league);
       if ("errors" in state) return refused(state.errors, "Could not set up the trade");
-      if (judge(state, league).legal) {
+      const asked = judge(state, league);
+      if (asked.legal) {
         return {
           result: { fixes: [], note: "The engine already passes this trade, so there is nothing to fix." },
           label: `Looked for fixes to ${sends(state, league)}`,
@@ -127,14 +130,22 @@ export const TOOLS = {
         };
       }
       const { fixes, tried } = findFixes(state, league);
+      const open = (verdict: Verdict) => verdict.checks.filter(isNotChecked).map((c) => `${c.team} ${c.headline}`);
+      const known = open(asked);
       return {
         result: {
           changes_tried: tried,
           fixes: fixes.map((f) => {
             const report = tradeReport(f.state, f.verdict, league);
-            return { change: f.change, verdict: report.verdict, flagged: report.flagged.map((c) => `${c.team} ${c.headline}`) };
+            const more = open(f.verdict).filter((line) => !known.includes(line));
+            return {
+              change: f.change,
+              verdict: report.verdict,
+              flagged: report.flagged.map((c) => `${c.team} ${c.headline}`),
+              ...(more.length ? { also_not_checked: more } : {}),
+            };
           }),
-          ...(fixes.length ? {} : { note: "No change of one or two items makes this trade legal." }),
+          ...(fixes.length ? {} : { note: "None of the changes tried makes this trade legal. The search keeps the best-paid player on each side." }),
         },
         label: `Tried ${tried} changes to ${sends(state, league)}`,
         view: { kind: "fixes", tried, fixes: fixes.map((f) => ({ change: f.change, url: serializeTradeUrl(f.state) })) },
@@ -143,7 +154,7 @@ export const TOOLS = {
   }),
   find_players: tool({
     description: "Looks up players by name: current team, position, contract type and salary for each season. Returns every player a name fits.",
-    input: z.object({ names: z.array(z.string().min(1).max(60)).min(1).max(8) }).strict(),
+    input: z.object({ names: z.array(Name).min(1).max(8) }).strict(),
     run: ({ names }, league) => ({
       result: {
         players: names.map((name) => {

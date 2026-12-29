@@ -48,7 +48,8 @@ export type AskEvent =
   | { type: "done"; status: "answered" | "withheld"; model: string; dataDate: string; ms: number }
   | { type: "failed"; reason: FailReason };
 
-export type FailReason = "limit" | "busy" | "timeout" | "unavailable";
+/** "stopped": Claude ended without an answer, such as a refusal or an answer that was too long. */
+export type FailReason = "limit" | "busy" | "timeout" | "stopped" | "unavailable";
 
 /** An answer saved from a real run, shown when Claude is not available. */
 export interface Recording {
