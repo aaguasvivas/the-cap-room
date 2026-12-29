@@ -35,8 +35,8 @@ All tools are plain functions over the same loaded data as the rest of the site 
 The server holds each sentence until it passes, then streams it.
 
 1. **Figures.** Each dollar figure and calendar date in the sentence must occur in this answer's tool results. A rounded figure such as `$49.0M` passes when a tool figure rounds to it. A date that only the question gives does not pass, because it can be wrong.
-2. **Verdict.** An answer about a trade starts with "Legal" or "Not legal". That word must match a verdict that the engine returned for this answer. The same holds for a later sentence such as "this trade is legal" or "the engine passes it", unless it speaks of another version of the trade. After two trade checks with different verdicts, code can't tell which one a sentence belongs to. The page then still shows both results of the engine.
-3. **Distances to a cap line.** A real figure can still carry a wrong label. An amount given as the distance to a cap line must be one that a tool returned for the line that the sentence names, on the same side of it.
+2. **Verdict.** An answer about a trade starts with "Legal" or "Not legal". That word must match a verdict that the engine returned for this answer. The same holds for a few plain phrases later in the text, such as "this trade is legal" or "the engine passes it". A sentence with a word such as "if", "with" or "after" is skipped, because it can speak of another version of the trade. So a wrong verdict in other words can pass. After two trade checks with different verdicts, code can't tell which one a sentence belongs to. The page then still shows both results of the engine.
+3. **Distances to a cap line.** A real figure can still carry a wrong label. An amount given as the distance to a cap line must be one that a tool returned for the line that the sentence names, on the same side of it. A sentence with no figure is not checked: "Minnesota is over the second apron" passes, also when that is true only after the trade.
 
 When a check fails, Claude gets one chance to rewrite. If the second text fails too, the page hides it, says so, and still shows the engine's result.
 

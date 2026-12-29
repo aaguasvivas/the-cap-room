@@ -6,6 +6,9 @@
  "commit": "252d08e",
  "dataDate": "2026-12-29",
  "parallel": 4,
+ "notes": [
+  "It found no false claim in the answers of Sonnet and Opus. One Sonnet answer gives five fixes as if there were no others, but the search stops at five."
+ ],
  "rows": [
   {
    "id": "h01",

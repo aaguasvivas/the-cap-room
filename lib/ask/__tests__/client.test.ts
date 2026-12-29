@@ -27,7 +27,9 @@ describe("the client of the public page", () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "not-a-real-key");
     const fake = vi.fn(async () => reply(429, { "retry-after": "600" }));
     vi.stubGlobal("fetch", fake);
-    await expect(send()).rejects.toMatchObject({ status: 429 });
+    const err = await send().catch((e: unknown) => e);
+    expect(err).toMatchObject({ status: 429 });
+    expect(failReason(err)).toBe("limit");
     expect(fake).toHaveBeenCalledTimes(1);
   });
 

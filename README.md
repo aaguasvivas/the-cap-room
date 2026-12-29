@@ -91,9 +91,10 @@ flowchart LR
   tool result. Claude writes only the explanation.
 - **Code checks each sentence before you see it.** Each dollar figure and date
   must occur in the tool results of that answer. A distance must belong to the cap
-  line that the sentence names, and to the right side of it. A sentence that calls
-  the trade legal or not legal must match a verdict that the engine returned.
-  After two failed texts the page shows the engine's result with no text.
+  line that the sentence names, and to the right side of it. The opening verdict
+  must be one that the engine returned, and so must a plain phrase such as "this
+  trade is legal" later in the text. After two failed texts the page shows the
+  engine's result with no text.
 - **Fixes come from a search in plain code.** `lib/ask/fixes.ts` tries small
   changes to an illegal trade and returns only versions that the engine passed.
 
@@ -116,7 +117,8 @@ perfect score on it is consistent with a true rate as low as 92% (95% interval).
 
 This is the second full run. After the first one (42, 42 and 39), reviewers found
 faults in the grader, in the check on the text and in two tools. Those were fixed,
-and all three models ran again. The first run is in `evals/results/first-run/`.
+and all three models ran again. The first answers had been read by then, so the
+second run is not a blind test. The first run is in `evals/results/first-run/`.
 [`/ask/scores`](https://the-cap-room.vercel.app/ask/scores) shows every question
 and each wrong answer.
 
@@ -126,8 +128,8 @@ and each wrong answer.
   before it.
 - Two-team trades only. No second-round picks, and none of the rules under
   [Known simplifications](#known-simplifications-named-on-purpose).
-- Code checks figures, dates and verdicts. It can miss another kind of wrong
-  claim in the explanation.
+- Code checks figures, dates and the plain ways to state a verdict. It can miss a
+  verdict in other words, and any other kind of wrong claim in the explanation.
 - The monthly spend limit on the API key is the only hard limit on use. When it
   is reached, the page shows recorded answers to the example questions, with
   their date. It drops a recording that was made on older data.

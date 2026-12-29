@@ -119,6 +119,9 @@ function Fixes({ answer }: { answer: Answer }) {
       <h3 className="border-b border-graphite-line px-4 py-2.5 font-display text-base font-semibold uppercase tracking-wideish text-silver">
         Changes the engine passes
       </h3>
+      <p className="border-b border-graphite-line/50 px-4 py-2.5 text-[13px] leading-relaxed text-silver">
+        At most five are listed. Open one for its rule lines and for what was not checked.
+      </p>
       <ul className="divide-y divide-graphite-line/50">
         {fixes.map((f) => (
           <li key={f.url}>
