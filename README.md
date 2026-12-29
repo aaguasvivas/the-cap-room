@@ -22,9 +22,9 @@ menu, or press ⌘K / Ctrl K anywhere to jump to a player.*
 
 ### At a glance
 
-- **A pure rules engine**: `/engine` is framework-free TypeScript with 44
+- **A pure rules engine**: `/engine` is framework-free TypeScript with 47
   golden-scenario tests, dollar-exact at every apron boundary.
-- **Data that can't drift**: every roster re-sums through the engine to its
+- **All 30 teams, and data that can't drift**: every roster re-sums through the engine to its
   source's published total, to the dollar, or the build fails.
 - **Explanations, not red X's**: each verdict itemizes every CBA check with the
   arithmetic in plain English.
@@ -53,8 +53,8 @@ Three modules over one pure rules engine:
   numbers. Legal trades that create hard caps say so. Proposals live in the
   URL, so any trade is a shareable link.
 - **Player Eval**: contract-aware cards with 2025-26 league percentiles
-  (computed against all qualified players, not just the seeded teams) and a
-  compare radar for 2–4 players.
+  (computed against all qualified players in the league) and a
+  compare radar for 2 to 4 players.
 
 ![The trade console: two rosters, cash sliders, pick chips, and the stamped verdict](docs/media/hero.png)
 
@@ -64,7 +64,8 @@ Three modules over one pure rules engine:
 flowchart LR
     subgraph offline["offline, run locally"]
         ETL["etl/pull_stats.py<br/>nba_api → league-wide stats"]
-        SEED["seed day: contracts + picks<br/>transcribed from public sources"]
+        SEED["etl/pull_contracts.py<br/>public cap sheets → 30 rosters"]
+        PICKS["SAC picks<br/>entered by hand from the same sources"]
     end
     subgraph repo["/data · committed, Zod-gated JSON"]
         R["rosters/*.json"]
@@ -72,13 +73,13 @@ flowchart LR
         S["stats/players-2025-26.json"]
     end
     subgraph app["Next.js 16 (single Vercel deploy)"]
-        ENGINE["/engine · pure TS CBA rules<br/>constants · capsheet · tradeRules · picks<br/>zero UI imports, 44 unit tests"]
+        ENGINE["/engine · pure TS CBA rules<br/>constants · capsheet · tradeRules · picks<br/>zero UI imports, 47 unit tests"]
         API["/api REST routes"]
         UI["Cap Sheet · Trade Machine · Player Eval"]
     end
     ETL --> S
     SEED --> R
-    SEED --> P
+    PICKS --> P
     R & P & S -->|"validate-data (build fails on drift)"| API
     ENGINE --> API
     API --> UI
@@ -90,21 +91,25 @@ tested without ceremony. The UI consumes the app's own REST API.
 
 ### The stats.nba.com gotcha
 
-stats.nba.com blocks cloud-provider IPs, and Spotrac has no public API. So the
-deployed demo makes **zero runtime calls** to either: `etl/pull_stats.py` runs
-locally (three rate-limited league-wide requests), writes a versioned snapshot
-with a `pulledAt` stamp, and the snapshot is committed. Same posture for
-contracts: transcribed from Spotrac on seed day with URL + access
-date recorded per team in [`docs/sources.md`](docs/sources.md).
+stats.nba.com blocks cloud-provider IPs, so the deployed demo makes **zero
+runtime calls** to it: `etl/pull_stats.py` runs locally (three rate-limited
+league-wide requests), writes a versioned snapshot with a `pulledAt` stamp, and
+the snapshot is committed. Contracts work the same way: `etl/pull_contracts.py`
+reads the public team pages of [Capsheets.com](https://www.capsheets.com) and
+[Fanspo](https://fanspo.com/nba/cap-sheets) and writes the 30 roster files. The
+pages, the read date and every difference between the two sources are in
+[`docs/sources.md`](docs/sources.md).
 
 ### Data honesty
 
 - Every roster file carries the source's **published team total**, and
   `npm run validate:data` re-sums the seeded players through the engine;
-  the build fails unless they match **to the dollar** (all 9 teams do).
-- Unknown values are surfaced as *unknown*, never invented; unsigned cap
-  holds and pending deals are excluded (see "Known gaps" in `docs/sources.md`).
-- The footer's "data as of" date is load-bearing: offseason rosters move fast.
+  the build fails unless they match **to the dollar** (all 30 teams do).
+- Unknown values are shown as unknown, never invented. A contract whose future
+  salary is not settled shows "TBD" and stays out of that year's total. Cap holds
+  are excluded (see "Known gaps" in `docs/sources.md`).
+- The "data as of" date matters: these are figures of one day, and rosters change
+  during the season.
 
 ## Run it
 
@@ -112,11 +117,23 @@ Node 22.12+ (CI runs Node 22).
 
 ```bash
 npm install
-npm test              # 44 engine tests: golden CBA scenarios
+npm test              # 47 engine tests: golden CBA scenarios
 npm run validate:data # schema + published-total gate (also runs pre-build)
 npm run lint          # ESLint (Next core-web-vitals + React hooks rules)
 npm run dev           # http://localhost:3000
 ```
+
+Refresh the rosters (standard-library Python and `curl`, about three minutes; the
+run stops if a team does not add up to its printed total). Pages are cached in
+`etl/.cache`, so delete that folder first to get new figures:
+
+```bash
+python3 etl/pull_contracts.py          # all 30 teams, or name some: SAC LAL
+npm run validate:data
+```
+
+Then set `seedDate` in `data/meta.json`, and update `docs/sources.md` with the
+differences the run prints.
 
 Refresh the stats snapshot (from a residential connection):
 
@@ -130,7 +147,7 @@ cd etl && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 The UI consumes these routes; they're plain REST and curl-able:
 
 ```bash
-# every seeded team with cap position
+# every team with its cap position
 curl -s localhost:3000/api/teams | jq '.teams[0]'
 
 # a full engine-computed cap sheet
@@ -161,7 +178,7 @@ curl -s -X POST localhost:3000/api/trade/validate \
 | First-apron teams | take back ≤ 100% of outgoing |
 | Second-apron teams | ≤ 100%, no aggregating two salaries, no sending cash |
 | Hard-cap triggers | >100% take-back → capped at apron 1; aggregation or cash → apron 2 (surfaced as warnings with the exact copy an analyst would want) |
-| Roster bounds | > 21 fails (offseason cap); 16-21 warns (over the regular-season 15); < 14 warns; ≤ 3 two-ways |
+| Roster bounds | > 15 standard contracts fails; < 14 warns; ≤ 3 two-ways |
 | Two-way contracts | tradeable, but excluded from matching and team salary; the ledger calls out when counting one would have made the math work |
 | Cash | $8,495,000 annual send/receive limits, tracked separately |
 | Stepien rule | no consecutive future drafts without a first; swap-encumbered years still count as having a pick |
@@ -175,9 +192,8 @@ exactly $209,015,000 is *not* a first-apron team; at $209,015,001 it is.
 Three-team trades · base-year compensation · existing TPEs · poison-pill
 provisions · aggregation waiting periods after acquisition · incentive/bonus
 cap-hit variance · sign-and-trade construction · pre-existing hard caps
-(e.g. LAL's from the Kessler S&T) · exception use already made this season
-(availability is by salary level) · future-cap projections · out-year salaries
-for ORL and PHI · pick ledgers for non-SAC teams. The aggregation test in v1: a team aggregates when its return
+(e.g. LAL's from the Kessler S&T) · trade freezes on newly signed players ·
+future-cap projections · pick ledgers for non-SAC teams. The aggregation test in v1: a team aggregates when its return
 exceeds the allowance generated by its largest single outgoing salary.
 
 ## Repo map
@@ -188,7 +204,7 @@ data/              rosters · picks · stats · Zod-gated snapshots
 lib/data/          schemas + loaders
 app/api/           REST routes over the engine
 app/ components/   the three modules + shell
-etl/               pull_stats.py + requirements.txt
+etl/               pull_contracts.py · pull_stats.py + requirements.txt
 docs/sources.md    every figure's URL + access date
 docs/production-notes.md   Postgres schema + ingestion DAG sketch
 ```
@@ -197,4 +213,4 @@ docs/production-notes.md   Postgres schema + ingestion DAG sketch
 
 Designed and built by [Adelson Aguasvivas](https://adelsonaguasvivas.com).
 Unofficial demo, not affiliated with the Sacramento Kings or the NBA. No team
-or league marks; data as of 2026-08-04.
+or league marks; data as of 2026-12-29.

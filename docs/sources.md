@@ -1,130 +1,198 @@
 # Data sources
 
 Every constant and contract figure in this repo traces to an entry here.
-Nothing is invented; where a value couldn't be sourced it is omitted and
-listed under **Known gaps** below. `scripts/validate-data.ts` re-sums every
-roster through the engine and fails the build if the seeded figures don't
-match the source's published team total to the dollar.
+Nothing is invented or estimated. Where a value could not be sourced it is left
+out, shown as "TBD" in the app, and listed under **Known gaps** below.
+`scripts/validate-data.ts` re-sums every roster through the engine and fails the
+build if the figures do not match the source's printed team total to the dollar.
 
-**Seed date for all roster figures: 2026-08-04** (footer date). Offseason
-rosters move fast. Re-verify before relying on any figure.
+**Read date for all roster figures: 2026-12-29** (the "data as of" date in the
+app). Rosters change during the season. Check a figure at the source before you
+rely on it.
 
-## Source of record
+## Rosters
 
-Rosters were first seeded 2026-07-12 from Basketball-Reference, re-seeded
-2026-07-13 from Spotrac after B-R's monthly cadence missed the July wave, and
-**re-seeded again 2026-08-04 from Spotrac** ahead of sharing: Draymond Green
-and De'Anthony Melton re-signed with GSW, Dort was traded out of OKC, LAL
-added Ziaire Williams/Thybulle/Looney (16-man offseason roster), BKN added
-Moritz Wagner, CLE added Hezonja, and Sharp (SAC) and Thomas (CLE) returned
-to Spotrac's active tables, resolving the July 13 known gap. Two teams were
-added for coverage and star power: **Orlando** and **Philadelphia** (LeBron
-James at the veteran minimum beside Embiid and Jaylen Brown). Notably, **no
-seeded team sits above the second apron in August**: contenders shed salary
-to duck it, which the league board makes visible.
-Cross-checks against news reports: [ESPN on Smart to HOU](https://www.espn.com/nba/story/_/id/49235334/sources-marcus-smart-agrees-2-year-13m-deal-rockets).
+All 30 files in `/data/rosters` are written by `etl/pull_contracts.py` from two
+public sources, both read on 2026-12-29:
 
-Per-team pages, all accessed **2026-08-04**, pattern
-`https://www.spotrac.com/nba/<team-slug>/cap/_/year/2026`:
-Kings, Cavaliers, Thunder, Knicks, Warriors, Lakers, Nets, Magic, 76ers.
+| Source | Used for | Page |
+|---|---|---|
+| [Capsheets.com](https://www.capsheets.com) (source of record) | 2026-27 and 2027-28 cap hits, dead money, the printed team totals, exceptions left | `https://www.capsheets.com/<team-slug>-cap-sheet-<season>-season/` |
+| [Fanspo](https://fanspo.com/nba/cap-sheets) | nba.com player ids, position, age, contract type, no-trade clauses, two-way players, 2028-29 cap hits | `https://fanspo.com/nba/cap-sheets/<team>/<n>` |
 
-`publishedTotal` per file = Spotrac's **Active Roster Cap total plus Dead
-Money total** for 2026-27. Validation recomputes it from the seeded players
-and requires an exact match. All 9 teams re-sum exactly. Cap holds and
-pending transactions are excluded (they are placeholders, not committed
-salary), which mirrors the engine's counting rules.
+The slugs are in the `TEAMS` table at the top of the script.
+
+**Access.** On 2026-12-29 the robots.txt of both sites allowed these pages to
+automated readers, and no terms page that forbids this use was found. The script
+reads 90 pages in total, one at a time with a pause, says that it is `curl`, and
+keeps a local copy so that a second run does not load the sites again. The
+figures are facts credited to the two sites; none of their text, layout or
+pictures is copied.
+
+**Why not Spotrac any more.** The seeds of July and August 2026 came from
+Basketball-Reference and Spotrac. By 2026-12-29 Spotrac answered automated
+requests, its robots.txt included, with "402 Payment Required", and
+the terms of Basketball-Reference do not permit this use. No figure in this
+refresh comes from either one.
+
+### Checks
+
+1. **To the dollar.** For all 30 teams, the player rows add up to the payroll,
+   the dead money and the team total that Capsheets prints, for 2026-27 and for
+   2027-28. The script stops if one of them is off. The build repeats the
+   2026-27 check through the engine.
+2. **Row counts.** The number of player rows must equal the count in the page
+   header. Two headers disagree with their own table and are listed in the
+   script: LAC 2026-27 and DEN 2027-28. Both tables still add up to their
+   printed totals.
+3. **Second source.** Each cap hit is compared with Fanspo. The differences are
+   listed below. The app shows the Capsheets figure, because that is the one
+   that adds up to the printed total.
+
+`publishedTotal` is the active payroll plus dead money. Cap holds and two-way
+contracts are not in it, which matches the engine's counting rules.
+
+| Team | Name | Active ($) | Dead ($) | Total, 2026-27 ($) |
+|---|---|---:|---:|---:|
+| ATL | Atlanta Hawks | 193,315,570 | 5,158,080 | 198,473,650 |
+| BKN | Brooklyn Nets | 164,794,850 | 0 | 164,794,850 |
+| BOS | Boston Celtics | 198,722,406 | 0 | 198,722,406 |
+| CHA | Charlotte Hornets | 161,691,873 | 9,040,237 | 170,732,110 |
+| CHI | Chicago Bulls | 164,694,624 | 1,490,885 | 166,185,509 |
+| CLE | Cleveland Cavaliers | 206,725,846 | 2,244,109 | 208,969,955 |
+| DAL | Dallas Mavericks | 177,194,562 | 11,871,533 | 189,066,095 |
+| DEN | Denver Nuggets | 206,079,594 | 3,116,088 | 209,195,682 |
+| DET | Detroit Pistons | 190,682,317 | 3,815,861 | 194,498,178 |
+| GSW | Golden State Warriors | 220,838,432 | 0 | 220,838,432 |
+| HOU | Houston Rockets | 200,413,923 | 0 | 200,413,923 |
+| IND | Indiana Pacers | 207,890,648 | 0 | 207,890,648 |
+| LAC | LA Clippers | 191,039,930 | 2,382,688 | 193,422,618 |
+| LAL | Los Angeles Lakers | 196,696,242 | 4,201,080 | 200,897,322 |
+| MEM | Memphis Grizzlies | 120,551,052 | 40,703,492 | 161,254,544 |
+| MIA | Miami Heat | 206,189,256 | 0 | 206,189,256 |
+| MIL | Milwaukee Bucks | 145,192,370 | 42,568,420 | 187,760,790 |
+| MIN | Minnesota Timberwolves | 213,345,684 | 2,055,000 | 215,400,684 |
+| NOP | New Orleans Pelicans | 194,948,652 | 148,828 | 195,097,480 |
+| NYK | New York Knicks | 220,861,653 | 15,000 | 220,876,653 |
+| OKC | Oklahoma City Thunder | 217,542,892 | 105,629 | 217,648,521 |
+| ORL | Orlando Magic | 212,297,090 | 8,000,000 | 220,297,090 |
+| PHI | Philadelphia 76ers | 207,186,472 | 0 | 207,186,472 |
+| PHX | Phoenix Suns | 187,112,939 | 23,197,050 | 210,309,989 |
+| POR | Portland Trail Blazers | 193,345,771 | 268,032 | 193,613,803 |
+| SAC | Sacramento Kings | 192,654,103 | 3,979,422 | 196,633,525 |
+| SAS | San Antonio Spurs | 198,279,967 | 0 | 198,279,967 |
+| TOR | Toronto Raptors | 201,188,889 | 0 | 201,188,889 |
+| UTA | Utah Jazz | 182,690,981 | 886,741 | 183,577,722 |
+| WAS | Washington Wizards | 194,462,525 | 0 | 194,462,525 |
+
+### Where the two sources differ
+
+2026-27 cap hits. Every other player on both lists matches to the dollar.
+
+| Player | Capsheets (used) | Fanspo |
+|---|---:|---:|
+| LaMelo Ball, MIN | 41,240,250 | 40,770,520 |
+| Aaron Wiggins, ATL | 8,831,776 | 9,028,038 |
+| Derrick Jones Jr., DEN | 10,828,407 | 10,825,396 |
+| Asa Newell, ATL | 3,399,880 | 3,399,480 |
+| Darius Acuff Jr., SAC | 8,021,520 | 8,021,640 |
+| Jarace Walker and Ben Sheppard, IND; Gradey Dick, LAC; Maxime Raynaud, SAC; Alijah Martin, TOR | $1 apart | |
+
+2027-28 cap hits that differ by more than $1,000:
+
+| Player | Capsheets (used) | Fanspo |
+|---|---:|---:|
+| Karl-Anthony Towns, NYK | 49,107,145 | 61,015,192 |
+| Ausar Thompson, DET | 27,724,138 | 26,724,138 |
+| LaMelo Ball, MIN | 44,052,010 | 43,582,280 |
+| Aaron Wiggins, ATL | 7,990,655 | 8,168,226 |
+| AJ Dybantsa, WAS | 15,537,720 | 15,485,760 |
+| Corey Kispert, ATL | 13,050,000 | 13,025,000 |
+
+Towns signed a four-year extension worth $220M, [reported by
+nba.com](https://www.nba.com/news/knicks-extend-karl-anthony-towns) on
+2026-12-24. With 8% raises its first year is $49,107,143, so the Capsheets
+figure is the current one.
+
+Players that only one source lists as active:
+
+- Fanspo only, so not in the app: Drew Peterson (CHI, $1,750,018) and DeMar
+  DeRozan (DEN, $2,449,421).
+- Capsheets only, so in the app: Blake Wesley (IND, $1,590,716).
+- Gary Trent Jr.: Fanspo still has him active in Milwaukee at $15,200,000.
+  Capsheets has him as dead money there and on a $1,520,330 contract in
+  Portland. The app follows Capsheets.
 
 ## League constants (`engine/constants.ts`)
 
-2026-27 league-year figures (set July 1, 2026), provided in the build spec and
-cross-checked against both B-R and Spotrac page headers ($164,961,000 cap;
-Spotrac shows the same $209,015,000 / $221,686,000 apron maxima):
+2026-27 league-year figures, set on 2026-07-01.
 
 | Constant | Value | Status |
 |---|---|---|
-| Salary cap | $164,961,000 | matches B-R and Spotrac, accessed 2026-07-13 |
-| Minimum team salary (floor) | $148,465,000 | 90% of cap, per spec |
-| Luxury tax line | $200,428,000 | per spec |
-| First apron | $209,015,000 | matches Spotrac "1st Apron Maximum" |
-| Second apron | $221,686,000 | matches Spotrac "2nd Apron Maximum" |
-| Non-taxpayer MLE | $15,044,000 | matches Spotrac exceptions tables (SAC, GSW) |
-| Taxpayer MLE | $6,064,000 | matches Spotrac exceptions table (NYK) |
-| Room MLE | $9,366,000 | per spec; Spotrac lists $9,369,000 on LAL/BKN. **Verify which is official.** Collin Sexton's LAL deal is exactly $9,366,000 |
-| Bi-annual exception | $5,477,000 | matches Spotrac: SAC's BAE shows used on Precious Achiuwa at exactly this figure |
-| Expanded TPE adder | $9,096,000 | per spec |
+| Salary cap | $164,961,000 | matches Capsheets, 2026-12-29 |
+| Minimum team salary (floor) | $148,465,000 | matches Capsheets, 2026-12-29; 90% of the cap |
+| Luxury tax line | $200,428,000 | matches Capsheets, 2026-12-29 |
+| First apron | $209,015,000 | matches Capsheets, 2026-12-29 |
+| Second apron | $221,686,000 | matches Capsheets, 2026-12-29 |
+| Non-taxpayer MLE | $15,044,000 | matches Capsheets, 2026-12-29 |
+| Taxpayer MLE | $6,064,000 | matches Capsheets, 2026-12-29 |
+| Room MLE | $9,366,000 | matches Capsheets (BKN and CHI), 2026-12-29. This settles the open question from August, when Spotrac listed $9,369,000 |
+| Bi-annual exception | $5,477,000 | matches Capsheets, 2026-12-29 |
+| Trade cash limit | $8,495,000 | matches Capsheets, 2026-12-29 |
+| Expanded TPE adder | $9,096,000 | from the build spec, not checked again |
 | TPE buffer | $250,000 | 2023 CBA, Art. VII |
-| Trade cash limit | $8,495,000 | per spec |
-| Two-way salary | $678,882 | per spec; Spotrac lists two-way cap HOLDS at $2,185,116 (a different concept). Display-only, excluded from totals |
-| MIN_ROOKIE / MIN_TWO_YR / MIN_VET | $1,350,000 / $2,440,000 / $3,870,000 | **approx, display-only; not used in any engine math.** Spotrac shows actual vet-min cap hits at $2,449,421 (e.g. Bryant, Drummond, Clarkson, Bassey) |
+| Two-way salary | $678,882 | from the build spec, not checked again. Display only, never in a total |
+| MIN_ROOKIE / MIN_TWO_YR / MIN_VET | $1,350,000 / $2,440,000 / $3,870,000 | **approximate and not used in any engine math** |
 
-## Roster seeds (`/data/rosters/*.json`), all accessed 2026-08-04
+## Exceptions left
 
-### Sacramento Kings
-- Published: Active $191,497,404 + Dead $10,000,000 (DeRozan) = **$201,497,404** ✓ re-summed exactly. SAC is now a **taxpayer**, $1,069,404 over the line, and Spotrac flags the hard cap at the first apron (BAE used on Achiuwa).
-- Emanuel Sharp restored to the active table (July 13 gap resolved); out-years carried from the 7/12 B-R seed.
-- Restrictions: Achiuwa, Plowden, Cardwell trade-eligible 2026-12-15. All 30-day rookie/two-way windows have lapsed.
+`exceptionsLeft` in each roster file is what Capsheets shows as unused on
+2026-12-29. The engine first decides which exceptions a team's salary level
+allows, then shows the amount that is left. An exception the source does not
+list for a team shows as unavailable.
 
-### Cleveland Cavaliers
-- Published: Active $185,725,384 + Dead $424,672 (Rubio) = **$186,150,056** ✓. Below the tax. Harden remains an unsigned $47.0M cap hold. Meleek Thomas restored; Mario Hezonja signed (vet min, Dec 15 restriction).
+## Sacramento Kings draft picks
 
-### Oklahoma City Thunder
-- Published: Active **$214,279,492** ✓. **Dort traded out** of the seeded league; OKC dropped below the second apron and is now a first-apron team.
+`/data/picks/SAC.json`, read on 2026-12-29. Capsheets and Fanspo agree:
 
-### New York Knicks
-- Published: Active **$218,412,232** ✓, unchanged since 7/13. The league's closest team to the second apron ($3.3M under), which the "apron wall" scenario uses.
+- Sacramento owns its 2027, 2028, 2029, 2030, 2032 and 2033 firsts.
+- San Antonio can swap its own 2031 first for Sacramento's. The swap comes from
+  the July 2024 trade between Chicago, Sacramento and San Antonio.
+- Incoming firsts (San Antonio's 2027 first if it lands 17 to 30, and
+  Minnesota's 2031 first) are not modeled. The pick chips cover a team's own
+  firsts only.
 
-### Golden State Warriors
-- Published: Active **$215,352,590** ✓. **Draymond Green re-signed** ($27,678,571) and **Melton's BAE deal is official** ($5,477,000); Gary Payton II added. GSW is a first-apron team. Note: Spotrac's own apron math adds $500K of unlikely incentives; this repo counts cap hits.
-- Bassey now partially guaranteed ($1.4M) → guaranteed: false.
-
-### Los Angeles Lakers
-- Published: Active **$200,897,322** ✓. LAL is a taxpayer by $469,322 and carries **16 standard contracts**, legal in the offseason (limit 21) but over the regular-season 15, which the engine now models. Added: Ziaire Williams, Matisse Thybulle, Kevon Looney (vet mins, Dec 15). Sexton's 27-28 player option published at $9,834,300. Two-ways now Mañon, Okereke, Kaluma (Suder off).
-
-### Brooklyn Nets
-- Published: Active **$160,324,651** ✓. Moritz Wagner signed ($9,268,293). Still the only under-cap team, now above the floor with a full 15.
-
-### Orlando Magic (added 2026-08-04)
-- Published: Active $209,865,321 + Dead $8,000,000 (Isaac, waived and re-signed at the minimum, both entries seeded) = **$217,865,321** ✓. First-apron team.
-- New seed: out-years not yet captured for most contracts (single-year figures; the multi-year strip's committed-only caveat applies). FA signings carry Dec 15 restrictions inferred from the July signing window.
-
-### Philadelphia 76ers (added 2026-08-04)
-- Published: Active **$204,737,051** ✓. Taxpayer, hard-capped at the first apron per Spotrac (NT-MLE split across Wade and Simons, BAE on Hukporti).
-- **LeBron James, age 42, on a veteran minimum** ($3,876,529 cap hit as listed), trade-restricted until Dec 15 like every July signee, which makes for an excellent ledger demonstration.
-- Jaylen Brown's cap hit ($57,736,350) exceeds his base salary per Spotrac (trade-bonus proration from the Boston trade); the cap hit is seeded. Same single-year caveat as ORL.
-
-## Sacramento Kings draft picks (`/data/picks/SAC.json`)
-
-Confirmed on Spotrac's SAC page (Future Draft Picks section, accessed
-2026-07-13), consistent with RealGM/ProSportsTransactions from the 7/12 seed:
-- SAC owns its 2027-2030, 2032, 2033 firsts. **The 2027 first is owed to OKC
-  only if it lands 17-30** (Nique Clifford draft trade); modeled as owned with
-  the protection noted, since SAC picks in 2027 either way if it conveys later.
-- 2031 first is swap-encumbered to San Antonio (unprotected swap, Fox trade).
-- Incoming firsts (SAS-conditional 2027, MIN 2031) are noted but not modeled;
-  v1 pick chips cover a team's own firsts only.
+Two notes in the August version were wrong and are fixed: the 2027 pick with
+top-16 protection is San Antonio's, not Sacramento's, and the 2031 swap did not
+come from the De'Aaron Fox trade.
 
 ## Stats (`/data/stats/players-2025-26.json`)
 
-Produced by `etl/pull_stats.py` against stats.nba.com (league-wide, 2025-26
-regular season), pulled 2026-07-12. The committed JSON is the snapshot the
-app reads; the deployed demo makes zero runtime calls to stats.nba.com (it
-blocks cloud-provider IPs). New July signees who changed teams keep their
-2025-26 stat rows under their prior team code; the app joins by player name.
+Written by `etl/pull_stats.py` from stats.nba.com (league-wide, 2025-26 regular
+season), pulled 2026-07-12 and **not changed in this refresh**. The app reads
+the committed file and makes no calls to stats.nba.com. A player who changed
+teams keeps the stat row of 2025-26; the app joins by player name. On
+2026-12-29, 438 of the 523 listed players have a row.
 
-## Known gaps (surfaced as unknown, never invented)
+## Known gaps (shown as unknown, never invented)
 
-- **James Harden (CLE)**: still an unsigned free agent ($47.0M cap hold).
-  Not seeded; holds aren't modeled. (July 13 gaps for Sharp, Thomas, Melton,
-  and Looney all resolved on 2026-08-04: the first two returned to the active
-  tables, the latter two signed.)
-- **ORL and PHI out-years**: mostly single-year seeds on their add date; see
-  team notes.
-- Out-year figures for a handful of new July deals (Shamet, Alvarado, Diawara
-  27-28; Porziņģis, Jefferson 27-28; Sexton beyond 26-27) aren't published on
-  the accessed pages and are omitted, per team notes above. Where an out-year
-  IS seeded for a new deal, it's either Spotrac's published option/guarantee
-  figure or equal-raise arithmetic exactly confirmed by one (LAL notes).
-- Out-years for Chet Holmgren / Jalen Williams maxes: standard 8% raises,
-  display-only, no anchor published.
-- nba.com person ids seeded only where confidently known; others use stable
-  slugs. The ETL joins stats by normalized name.
+- **Salaries shown as "TBD".** The player is under contract, but the figure is
+  not settled:
+  - The source prices a maximum contract on a projected cap: Brandon Miller
+    (CHA), Donovan Mitchell (CLE), Shai Gilgeous-Alexander (OKC) and Victor
+    Wembanyama (SAS) for 2027-28 and 2028-29; Devin Booker (PHX) for 2028-29.
+  - The sources disagree on 2027-28, so Fanspo's 2028-29 figure is not used:
+    Kispert, Wiggins, Ausar Thompson, Ball, Towns and Dybantsa.
+  - An option that only Fanspo lists, for 2027-28: Justin Edwards (PHI) and
+    Justin Champagnie (WAS).
+  - Dead money that only Capsheets lists, for 2028-29: Jonas Valančiūnas (DEN),
+    Gary Trent Jr. and Vasilije Micić (MIL), John Konchar (MIN), Didi Louzada
+    (POR).
+- **2028-29 has one source** (Fanspo), so it has no printed total to check
+  against.
+- **No listed position**: Alpha Diallo (DEN) and Karim Lopez (MEM).
+- **Trade freezes** on newly signed players (three months, or until January 15)
+  are not in the data. The ledger says so.
+- **Pick ledgers** exist for Sacramento only.
+- **Hard caps already triggered**, existing trade exceptions and unlikely
+  bonuses are not modeled. Apron status counts cap hits only.
