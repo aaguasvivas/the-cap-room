@@ -15,6 +15,8 @@
     "typecheck": "tsc --noEmit",
     "ask": "tsx --conditions=react-server evals/ask-one.ts",
     "evals:freeze": "tsx --conditions=react-server evals/freeze.ts",
+    "evals:regrade": "tsx --conditions=react-server evals/regrade.ts",
+    "evals:record": "tsx --conditions=react-server evals/record.ts",
     "evals": "tsx --conditions=react-server evals/run.ts"
   },
   "dependencies": {

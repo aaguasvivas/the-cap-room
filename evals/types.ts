@@ -97,6 +97,8 @@ export interface ResultFile {
   /** Questions sent at the same time. Affects the response times. */
   parallel: number;
   rows: ResultRow[];
+  /** Facts about this run that the rows do not show. Written by hand. */
+  notes?: string[];
   /** Questions that got no answer because the request failed. Not scored. */
   errors: { id: string; error: string }[];
 }

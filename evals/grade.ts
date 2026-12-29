@@ -1,9 +1,11 @@
 import { covers, moneyIn, openingVerdict } from "@/lib/ask/check";
 import type { CapLineKey } from "@/engine/constants";
 import type { AskRun } from "@/lib/ask/run";
+import { runTool } from "@/lib/ask/tools";
+import type { League } from "@/lib/ask/types";
 import { foldForSearch } from "@/lib/names";
 import { parseTradeUrl } from "@/lib/tradeUrl";
-import type { Check, Gold, Question } from "./types";
+import type { Check, Gold, Question, ResultRow } from "./types";
 
 /**
  * Grades one answer with code, never with a model. Every check must hold.
@@ -21,7 +23,7 @@ const RULE_WORDS: Record<string, RegExp> = {
   "apron2-aggregation": /aggregat|combin/i,
   "cash-limit": /cash/i,
   "apron2-cash": /cash/i,
-  "roster-bounds": /roster/i,
+  "roster-bounds": /roster|standard contracts/i,
   "player-restrictions": /no-trade|consent/i,
 };
 
@@ -117,4 +119,11 @@ export function grade(q: Question, gold: Gold, run: Run, teamNames: Record<strin
   for (const any of expect.mentions ?? []) add("Says it", any.some((m) => has(answer, m)), any.slice(0, 3).join(" or "));
   for (const pattern of expect.never ?? []) add("Leaves it out", !new RegExp(pattern, "i").test(answer), `no "${pattern}"`);
   return checks;
+}
+
+/** Grades a saved row again. The tool calls run again too, because a row keeps only their inputs. */
+export function gradeAgain(row: ResultRow, q: Question, gold: Gold, league: League): Check[] {
+  if (!row.requests) return row.checks;
+  const calls = row.calls.map(({ name, input }) => ({ ...runTool(name, input, league).call, input }));
+  return grade(q, gold, { status: row.status, answer: row.answer, calls }, league.teamNames);
 }

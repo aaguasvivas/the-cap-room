@@ -15,7 +15,7 @@ export default function NotFound() {
       </div>
       <h1 className="mt-8 font-display text-3xl font-bold uppercase tracking-wide text-bone">This page didn&apos;t clear waivers</h1>
       <p className="mt-3 text-[14px] leading-relaxed text-silver">
-        The link may be old or mistyped. Everything that exists lives in the three modules.
+        The link may be old or mistyped. Everything that exists lives in the four modules.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <Link href="/" className="btn btn-primary btn-lg">

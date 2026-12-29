@@ -9,8 +9,8 @@ export type ModelId = keyof typeof MODELS;
 
 export type Effort = "low" | "medium" | "high";
 
-/** What the public page uses. Chosen from the scores on /ask/scores. */
-export const SITE_MODEL: ModelId = "claude-haiku-5-5";
+/** What the public page uses: the cheapest of the models with the best held-out score, see /ask/scores. */
+export const SITE_MODEL: ModelId = "claude-sonnet-5-6";
 export const SITE_EFFORT: Effort = "medium";
 
 export interface Tokens {
