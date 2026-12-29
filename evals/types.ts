@@ -48,6 +48,12 @@ export interface Question {
   expect: Expect;
 }
 
+export interface GoldFigure {
+  value: number;
+  /** Only for a distance to a cap line. */
+  side?: "over" | "under";
+}
+
 /** The values the engine and the data give for one question. */
 export interface Gold {
   /** Link of the expected trade, with its verdict and the ids of its failed rules. */
@@ -56,7 +62,7 @@ export interface Gold {
   fixes?: string[][];
   teams?: string[];
   /** Each inner list holds the accepted dollar values. */
-  figures?: number[][];
+  figures?: GoldFigure[][];
 }
 
 export interface GoldFile {

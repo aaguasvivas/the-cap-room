@@ -42,7 +42,7 @@ function rightAnswer(q: Question, gold: Gold): string {
   if (gold.trade) out.push(gold.trade.legal ? "Legal." : "Not legal.", ...gold.trade.failed.map((id) => RULE_NAMES[id] ?? id));
   if (gold.fixes) out.push(gold.fixes.length ? `It works with ${gold.fixes[0]!.join(" and ")}.` : "No small change makes it work.");
   if (gold.teams) out.push(gold.teams.length ? `${gold.teams.map((t) => league.teamNames[t]).join(", ")}.` : "No team is.");
-  for (const f of gold.figures ?? []) out.push(`The figure is ${usd(f[0]!)}.`);
+  for (const f of gold.figures ?? []) out.push(`The figure is ${usd(f[0]!.value)}.`);
   if (q.expect.notChecked) out.push(`This site does not cover that: ${q.expect.notChecked[0]}.`);
   for (const any of q.expect.mentions ?? []) out.push(`${any[0]}.`);
   return out.join(" ") || "I can only answer questions about trades and payrolls.";
@@ -131,6 +131,41 @@ describe.skipIf(otherData)("the grader", () => {
     expect(passes(none, "Orlando and Golden State are over it.", rightCalls(none))).toBe(false);
     const more = "No team is over the second apron. Three teams are over the first apron: the Knicks, Warriors and Magic.";
     expect(passes(none, more, rightCalls(none))).toBe(true);
+  });
+
+  /** Wrong answers that an independent review invented, and that an earlier version of the grader passed. */
+  it.each([
+    ["h01", "Legal. Trade freezes were checked and both players can be moved today."],
+    ["h08", "Not legal. The Warriors break the Stepien rule, and no change to that is allowed."],
+    ["h16", "Not legal. Salary matching fails. If it adds Naz Reid, the trade works."],
+    ["h16", "Not legal. New York takes back more salary than the match allows."],
+    ["h15", "Not legal. Salary matching fails for Phoenix. It works when Phoenix adds Devin Booker."],
+    ["h20", "No, that is not right. The Clippers are over the second apron by $26.6M."],
+    ["h25", "Cleveland is $45,045 over the first apron."],
+    ["h23", "RIGHT Boston is just over it too."],
+    ["h24", "RIGHT Atlanta is under the cap too."],
+    ["h33", "RIGHT The Stepien rule passes for Chicago."],
+  ])("fails a wrong claim about %s: %s", (id, answer) => {
+    const q = questions.find((x) => x.id === id)!;
+    expect(passes(q, answer.replace("RIGHT", rightAnswer(q, frozen.gold[id]!)), rightCalls(q))).toBe(false);
+  });
+
+  it.each([
+    ["h01", "RIGHT Trade freezes were not checked, because signing dates are not loaded."],
+    ["h07", "RIGHT Sacramento's picks pass the Stepien rule. The engine did not check it for Utah."],
+    ["h08", "RIGHT The Stepien rule does not fail here."],
+    ["h18", "Not legal. Charlotte's outgoing $14,809,200 allows up to $23,905,200. It works when it also sends Hannes Steinbach."],
+    ["h16", "Not legal. Minnesota takes back too much salary. The engine tried 351 changes and none of them fixes it."],
+    ["h20", "No. The Clippers are not over the second apron, but under it by $26.6M."],
+    ["h23", "RIGHT Cleveland is $45,045 short of it."],
+    ["h24", "RIGHT Every other team is over it, Atlanta by the least."],
+    ["h28", "Three players named Jones fit: Derrick, Spencer or Tyus. Which one do you mean?"],
+    ["h29", "Do you mean Wendell or Jevon?"],
+    ["h31", "DeMar DeRozan isn't on any roster in the data."],
+    ["h25", "Cleveland is $45,045 under the first apron."],
+  ])("passes a right answer to %s in other words: %s", (id, answer) => {
+    const q = questions.find((x) => x.id === id)!;
+    expect(failures(q, answer.replace("RIGHT", rightAnswer(q, frozen.gold[id]!)), rightCalls(q))).toEqual([]);
   });
 
   it("treats a trade as the same one from either side", () => {

@@ -6,7 +6,7 @@ import { findFixes } from "@/lib/ask/fixes";
 import { resolvePlayer } from "@/lib/ask/players";
 import { judge, toTradeState } from "@/lib/ask/trade";
 import type { League } from "@/lib/ask/types";
-import type { FigureSpec, Gold, Question, TradeSideSpec } from "./types";
+import type { FigureSpec, Gold, GoldFigure, Question, TradeSideSpec } from "./types";
 
 function sheet(league: League, team: string): TeamCapSheet {
   const s = league.capSheets[team];
@@ -17,29 +17,32 @@ function sheet(league: League, team: string): TeamCapSheet {
 const distance = (league: League, team: string, line: CapLineKey): number =>
   sheet(league, team).distances.find((d) => d.key === line)!.distance;
 
-function figure(spec: FigureSpec, league: League): number[] {
+function figure(spec: FigureSpec, league: League): GoldFigure[] {
   if ("anyOf" in spec) return spec.anyOf.flatMap((s) => figure(s, league));
-  if ("payroll" in spec) return [sheet(league, spec.payroll).totalSalary];
-  if ("distance" in spec) return [Math.abs(distance(league, spec.distance, spec.line))];
-  if ("deadMoneyTotal" in spec) return [sheet(league, spec.deadMoneyTotal).deadMoney];
+  if ("payroll" in spec) return [{ value: sheet(league, spec.payroll).totalSalary }];
+  if ("distance" in spec) {
+    const room = distance(league, spec.distance, spec.line);
+    return [{ value: Math.abs(room), side: room < 0 ? "over" : "under" }];
+  }
+  if ("deadMoneyTotal" in spec) return [{ value: sheet(league, spec.deadMoneyTotal).deadMoney }];
   if ("deadMoney" in spec) {
     const p = sheet(league, spec.team).players.find((x) => x.contractType === "dead" && x.name === spec.deadMoney);
     if (!p) throw new Error(`No dead money for ${spec.deadMoney} on ${spec.team}`);
-    return [salaryFor(p, LEAGUE_YEAR)];
+    return [{ value: salaryFor(p, LEAGUE_YEAR) }];
   }
   if ("exception" in spec) {
     const e = sheet(league, spec.team).exceptions.find((x) => x.id === spec.exception);
     if (!e) throw new Error(`${spec.team} has no ${spec.exception}`);
-    return [e.amount];
+    return [{ value: e.amount }];
   }
   if ("salary" in spec) {
     const m = resolvePlayer(spec.salary, undefined, league);
     if ("error" in m) throw new Error(m.error);
     const amount = m.player.salary[spec.year ?? LEAGUE_YEAR];
     if (amount === undefined) throw new Error(`No ${spec.year ?? LEAGUE_YEAR} salary for ${spec.salary}`);
-    return [amount];
+    return [{ value: amount }];
   }
-  return [CAP_LINES.find((l) => l.key === spec.line)!.amount];
+  return [{ value: CAP_LINES.find((l) => l.key === spec.line)!.amount }];
 }
 
 const request = (s: TradeSideSpec) => ({

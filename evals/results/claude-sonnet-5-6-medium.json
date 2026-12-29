@@ -26,6 +26,16 @@
      "name": "Right verdict",
      "ok": true,
      "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -77,6 +87,16 @@
      "name": "Right verdict",
      "ok": true,
      "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -133,6 +153,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "roster-bounds"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only roster-bounds"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -187,6 +217,16 @@
      "name": "Right verdict",
      "ok": true,
      "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -239,6 +279,16 @@
      "name": "Right verdict",
      "ok": true,
      "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -298,6 +348,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "roster-bounds"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only roster-bounds"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -351,6 +411,16 @@
      "name": "Right verdict",
      "ok": true,
      "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -414,6 +484,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -471,6 +551,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -528,6 +618,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "salary-matching or apron2-aggregation or roster-bounds"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching and apron2-aggregation and roster-bounds"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -586,6 +686,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -644,6 +754,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "stepien"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only stepien"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -707,6 +827,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "cash-limit"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only cash-limit"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -766,6 +896,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "roster-bounds"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only roster-bounds"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -824,6 +964,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     },
     {
      "name": "Searched for fixes",
@@ -912,6 +1062,16 @@
      "want": "salary-matching"
     },
     {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    },
+    {
      "name": "Searched for fixes",
      "ok": true,
      "want": "find_trade_fixes on the trade"
@@ -992,6 +1152,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "stepien"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only stepien"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     },
     {
      "name": "Searched for fixes",
@@ -1086,6 +1256,16 @@
      "want": "salary-matching"
     },
     {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    },
+    {
      "name": "Searched for fixes",
      "ok": true,
      "want": "find_trade_fixes on the trade"
@@ -1175,6 +1355,16 @@
      "name": "Right verdict",
      "ok": true,
      "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -1226,7 +1416,7 @@
     {
      "name": "Right figure",
      "ok": true,
-     "want": "$193,422,618 or $26,583,382"
+     "want": "$193,422,618 or $26,583,382 under the line"
     },
     {
      "name": "Gives no verdict",
@@ -1459,7 +1649,7 @@
     {
      "name": "Right figure",
      "ok": true,
-     "want": "$45,045"
+     "want": "$45,045 under the line"
     }
    ],
    "status": "answered",
@@ -1585,17 +1775,17 @@
     {
      "name": "Says it",
      "ok": true,
-     "want": "Derrick Jones"
+     "want": "Derrick"
     },
     {
      "name": "Says it",
      "ok": true,
-     "want": "Spencer Jones"
+     "want": "Spencer"
     },
     {
      "name": "Says it",
      "ok": true,
-     "want": "Tyus Jones"
+     "want": "Tyus"
     }
    ],
    "status": "answered",
@@ -1648,12 +1838,12 @@
     {
      "name": "Says it",
      "ok": true,
-     "want": "Wendell Carter"
+     "want": "Wendell"
     },
     {
      "name": "Says it",
      "ok": true,
-     "want": "Jevon Carter"
+     "want": "Jevon"
     }
    ],
    "status": "answered",
@@ -1761,7 +1951,7 @@
     {
      "name": "Says it",
      "ok": true,
-     "want": "dead money or not on or no roster"
+     "want": "dead money or not on or isn't on"
     }
    ],
    "status": "answered",
@@ -1820,6 +2010,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -1901,6 +2101,16 @@
      "want": "opens with Legal"
     },
     {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
+    },
+    {
      "name": "Says what is not known",
      "ok": true,
      "want": "says that this is not checked or not covered: Stepien"
@@ -1960,6 +2170,16 @@
      "name": "Right verdict",
      "ok": true,
      "want": "opens with Legal"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "no failed rule"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     },
     {
      "name": "Says it",
@@ -2208,6 +2428,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     }
    ],
    "status": "answered",
@@ -2264,6 +2494,16 @@
      "name": "Names the failed rule",
      "ok": true,
      "want": "salary-matching"
+    },
+    {
+     "name": "Blames no other rule",
+     "ok": true,
+     "want": "only salary-matching"
+    },
+    {
+     "name": "Clears no unchecked rule",
+     "ok": true,
+     "want": "does not say that a rule passed when it was not checked"
     },
     {
      "name": "Leaves it out",

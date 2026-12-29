@@ -14,7 +14,7 @@ for (const q of questions) {
     g.trade && `${g.trade.legal ? "legal" : `not legal (${g.trade.failed.join(", ")})`}`,
     g.fixes && `${g.fixes.length} fixes: ${g.fixes.map((f) => f.join("+")).join(" | ")}`,
     g.teams && `teams ${g.teams.join(" ") || "none"}`,
-    g.figures && `figures ${g.figures.map((f) => f.join("/")).join(", ")}`,
+    g.figures && `figures ${g.figures.map((f) => f.map((v) => `${v.value}${v.side ? ` ${v.side}` : ""}`).join("/")).join(", ")}`,
   ].filter(Boolean);
   console.log(`${q.id} ${q.kind.padEnd(28)} ${parts.join("; ") || "no value to look up"}`);
 }

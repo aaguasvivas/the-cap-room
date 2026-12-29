@@ -34,7 +34,7 @@ async function main() {
   if (!(model in MODELS)) throw new Error(`Unknown model ${model}`);
   const out = `evals/results/${split === "dev" ? "dev/" : ""}${model}-${effort}.json`;
   if (split === "held-out" && existsSync(out) && !args.again) {
-    throw new Error(`${out} exists. The held-out part runs once per model. Pass --again to replace it.`);
+    throw new Error(`${out} exists. The held-out part runs once per version of the assistant. Pass --again to replace it.`);
   }
 
   const league = loadLeague();

@@ -5,11 +5,15 @@
  * tool gave as such, and the first word must match the engine.
  */
 
-const UNIT: Record<string, number> = { k: 1e3, thousand: 1e3, m: 1e6, million: 1e6, b: 1e9, billion: 1e9 };
+const UNIT: Record<string, number> = { dollars: 1, k: 1e3, thousand: 1e3, m: 1e6, million: 1e6, b: 1e9, billion: 1e9 };
 
-/** "$48,967,380", "$49.0M", "49.5 million", "12,345,678". Not "125%", "2027" or "15 players". */
+/** "$48,967,380", "$49.0M", "49.5 million", "49.5M", "12,345,678". Not "125%", "2027" or "15 players". */
 const MONEY =
-  /\$\s?(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?:\s?(thousand|million|billion|k|m|b)\b)?|\b(\d{1,3}(?:,\d{3})+)\b|\b(\d+(?:\.\d+)?)\s?(million|billion)\b/gi;
+  /\$\s?(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?:\s?(thousand|million|billion|k|m|b)\b)?|\b(\d{1,3}(?:,\d{3})+)\b|\b(\d+(?:\.\d+)?)\s?(thousand|million|billion|dollars|k|m|b)\b/gi;
+
+/** "fifty million". Code can't compare it, so the answer must use digits. */
+const MONEY_IN_WORDS =
+  /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\s(?:thousand|million|billion)\b/gi;
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const DAY = new RegExp(`\\b(${MONTHS.join("|")}|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\\.?\\s+(\\d{1,2})\\b`, "gi");
@@ -48,21 +52,25 @@ function yearsIn(text: string): string[] {
 }
 
 const FIGURE = String.raw`\$\s?\d+(?:,\d{3})*(?:\.\d+)?(?:\s?(?:thousand|million|billion|k|m|b)\b)?`;
+const SIDE = String.raw`(?:over|above|past|exceeds?|under|below|short of)`;
 /** "over the second apron by $5.2M" or "$64,480 under the line". */
-const GAP = new RegExp(
-  String.raw`\b(?:over|above|under|below|past|exceeds?)\b((?:[^.;]|\.\d){0,60}?)\bby\s(${FIGURE})|(${FIGURE})\s(?:over|above|under|below|short of)\b(.{0,30})`,
-  "gi",
-);
+const GAP = new RegExp(String.raw`\b(${SIDE}\b(?:[^.;]|\.\d){0,60}?)\bby\s(${FIGURE})|(${FIGURE})\s(${SIDE}\b.{0,30})`, "gi");
 /** A cap line, or the limit of the matching rule. The word closest to a gap tells which one it is measured from. */
 const MEASURED_FROM = /(aprons?|salary cap|luxury tax|tax line|the line)|(limit|match\w*|allow\w*|outgoing|incoming|sen[dt]s?|maximum)/gi;
 
-/** Figures a text gives as the distance to a cap line. */
-function gapsToLines(text: string): string[] {
+type LineSide = "over" | "under";
+
+/** Figures a text gives as the distance to a cap line, and the side of the line it puts them on. */
+export function gapsToLines(text: string): (Money & { side: LineSide })[] {
   return [...text.matchAll(GAP)].flatMap((m) => {
-    const near = [...(m[1] ?? m[4] ?? "").matchAll(MEASURED_FROM)];
+    const words = (m[1] ?? m[4])!;
+    const near = [...words.matchAll(MEASURED_FROM)];
     const before = [...text.slice(0, m.index).matchAll(MEASURED_FROM)];
-    const closest = (m[4] !== undefined ? near[0] : near.at(-1)) ?? before.at(-1);
-    return closest?.[1] ? [(m[2] ?? m[3])!] : [];
+    // The words next to the figure count: "not over the apron, but under it by $5.2M" is a figure under the line.
+    const next = m[4] !== undefined ? 0 : -1;
+    const closest = near.at(next) ?? before.at(-1);
+    const side = [...words.matchAll(new RegExp(SIDE, "gi"))].at(next)![0];
+    return closest?.[1] ? [{ ...moneyIn((m[2] ?? m[3])!)[0]!, side: /under|below|short/i.test(side) ? "under" : "over" }] : [];
   });
 }
 
@@ -70,7 +78,7 @@ function gapsToLines(text: string): string[] {
 export class Sources {
   private money: number[] = [];
   /** Values the tools give as "$X over" or "$X under" a cap line. */
-  private gaps: number[] = [];
+  private gaps: { value: number; side: string }[] = [];
   private days = new Set<string>();
   private years: Set<string>;
   readonly verdicts: boolean[] = [];
@@ -82,15 +90,17 @@ export class Sources {
 
   add(toolResult: string, verdict?: boolean): void {
     this.money.push(...moneyIn(toolResult).map((m) => m.value));
-    this.gaps.push(...[...toolResult.matchAll(/"(\$[\d,]+) (?:over|under)"/g)].flatMap((m) => moneyIn(m[1]!)).map((m) => m.value));
+    this.gaps.push(...[...toolResult.matchAll(/"(\$[\d,]+) (over|under)"/g)].map((m) => ({ value: moneyIn(m[1]!)[0]!.value, side: m[2]! })));
     for (const d of daysIn(toolResult)) this.days.add(d);
     for (const y of yearsIn(toolResult)) this.years.add(y);
     if (verdict !== undefined) this.verdicts.push(verdict);
   }
 
-  /** Real figures that the text gives as the distance to a cap line, though they measure something else. */
+  /** Real figures that the text gives as the distance to a cap line, though they measure something else or lie on the other side. */
   misplaced(text: string): string[] {
-    return gapsToLines(text).filter((g) => !this.gaps.some((v) => covers(moneyIn(g)[0]!, v)));
+    return gapsToLines(text)
+      .filter((g) => !this.gaps.some((v) => covers(g, v.value) && g.side === v.side))
+      .map((g) => `${g.text} ${g.side}`);
   }
 
   /** Figures, dates and years in the text that no tool returned. */
@@ -100,7 +110,8 @@ export class Sources {
       .map((m) => m.text);
     const days = daysIn(text).some((d) => !this.days.has(d)) ? [...text.matchAll(DAY)].map((m) => m[0]) : [];
     const years = yearsIn(text).filter((y) => !this.years.has(y));
-    return [...new Set([...money, ...days, ...years])];
+    const inWords = [...text.matchAll(MONEY_IN_WORDS)].map((m) => m[0]);
+    return [...new Set([...money, ...inWords, ...days, ...years])];
   }
 }
 
@@ -127,7 +138,7 @@ export function problemWith(sentence: string, isFirst: boolean, sources: Sources
   if (bad.length) return `These figures or dates are not in the tool results: ${bad.join(", ")}.`;
   const misplaced = sources.misplaced(sentence);
   return misplaced.length
-    ? `${misplaced.join(", ")} is not the distance to a cap line. The tool results give those distances as "over" or "under".`
+    ? `The tool results give no distance to a cap line as ${misplaced.join(", ")}. Copy those distances with their "over" or "under".`
     : null;
 }
 

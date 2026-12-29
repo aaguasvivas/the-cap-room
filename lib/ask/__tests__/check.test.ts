@@ -17,7 +17,7 @@ describe("figures in an answer", () => {
   });
 
   it("rejects any other figure, however it is written", () => {
-    for (const bad of ["$48,967,381", "$48.9M", "$50M", "$49.1 million", "48,000,000", "51 million", "$5"]) {
+    for (const bad of ["$48,967,381", "$48.9M", "$50M", "$49.1 million", "48,000,000", "51 million", "$5", "77.7M", "77777777 dollars", "seventy-seven million dollars"]) {
       expect(s.unsupported(`He earns ${bad} this season.`), bad).not.toEqual([]);
     }
   });
@@ -77,11 +77,21 @@ describe("a distance to a cap line", () => {
   const s = sources('{"over_by":"$16,233,512","after_the_trade":{"first_apron":"$28,095,165 over","second_apron":"$15,424,165 over"},"apron":"$221,686,000","allowed":"$3,956,523"}');
 
   it("must be one that a tool gave as such", () => {
-    expect(s.misplaced("That puts NYK over the apron by $16,233,512.")).toEqual(["$16,233,512"]);
-    expect(s.misplaced("It would finish against a second-apron line of $221,686,000, which is $16.2M over.")).toEqual(["$16.2M"]);
-    expect(s.misplaced("They end $16,233,512 above the second apron.")).toEqual(["$16,233,512"]);
+    expect(s.misplaced("That puts NYK over the apron by $16,233,512.")).toEqual(["$16,233,512 over"]);
+    expect(s.misplaced("It would finish against a second-apron line of $221,686,000, which is $16.2M over.")).toEqual(["$16.2M over"]);
+    expect(s.misplaced("They end $16,233,512 above the second apron.")).toEqual(["$16,233,512 over"]);
     expect(s.misplaced("That puts NYK over the second apron by $15,424,165.")).toEqual([]);
     expect(s.misplaced("They end $15.4M above the second apron.")).toEqual([]);
+  });
+
+  it("must be on the side of the line that the tool gave", () => {
+    const cle = sources('{"distance_to_lines":{"luxury_tax":"$8,541,955 over","first_apron":"$45,045 under"}}');
+    expect(cle.misplaced("The Cavaliers are $45,045 over the first apron.")).toEqual(["$45,045 over"]);
+    expect(cle.misplaced("They exceed the first apron by $45,045.")).toEqual(["$45,045 over"]);
+    expect(cle.misplaced("They are $8.5M below the tax line.")).toEqual(["$8.5M under"]);
+    expect(cle.misplaced("The Cavaliers are $45,045 under the first apron, and $8.5M over the luxury tax.")).toEqual([]);
+    expect(cle.misplaced("They are not over the first apron, but under it by $45,045.")).toEqual([]);
+    expect(cle.misplaced("That is $45,045 short of the first apron.")).toEqual([]);
   });
 
   it("is not confused with the amount over the matching limit", () => {
